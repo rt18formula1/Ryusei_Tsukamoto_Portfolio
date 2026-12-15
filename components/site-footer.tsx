@@ -10,6 +10,7 @@ export function SiteFooter() {
           <div>
             <p className="text-sm font-black tracking-tight">Ryusei Tsukamoto</p>
             <p className="mt-3 max-w-xs text-xs leading-6 text-black/50">F1、写真、音楽、イラスト、Web開発を横断するPortfolio。</p>
+            <p className="mt-3 text-xs leading-6 text-black/50">お問い合わせ：<a href="mailto:contact@meteora-cs.com" className="font-medium text-black/65 underline-offset-4 hover:text-blue-600 hover:underline">contact@meteora-cs.com</a></p>
           </div>
           <FooterColumn title="Explore" links={[
             ["Portfolio Map", "/"], ["Profile", "/profile"], ["Links", "/links"], ["Portfolio", "/portfolio"],

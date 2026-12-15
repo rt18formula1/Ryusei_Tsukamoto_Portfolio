@@ -74,7 +74,7 @@ const ja = {
       "ご請求はサイト内のお問い合わせフォームよりご連絡ください。本人確認を行ったうえで、法令の範囲内で対応いたします。",
     ]},
     { id: "s10", title: "10. お問い合わせ", body: [
-      "本ポリシーに関するご質問・個人情報の開示・訂正・削除のご依頼は、サイト内のお問い合わせフォームよりご連絡ください。",
+      "本ポリシーに関するご質問・個人情報の開示・訂正・削除のご依頼は、サイト内のお問い合わせフォーム、または contact@meteora-cs.com よりご連絡ください。",
       "なお、法令下の義務に基づく場合を除き、ご本人確認後に対応いたします。",
     ]},
     { id: "s11", title: "11. ポリシーの変更", body: [
@@ -152,7 +152,7 @@ const en = {
       "Contact us via the contact form. We will respond after verifying your identity.",
     ]},
     { id: "s10", title: "10. Contact", body: [
-      "For questions or requests about your personal information, please use the contact form on the Site.",
+      "For questions or requests about your personal information, please use the contact form on the Site or email contact@meteora-cs.com.",
       "We will respond after verifying your identity, except where required by law.",
     ]},
     { id: "s11", title: "11. Changes to This Policy", body: [

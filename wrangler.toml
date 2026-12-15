@@ -4,6 +4,7 @@ compatibility_date = "2025-09-15"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
+NEXT_PUBLIC_SITE_URL = "https://portfolio.meteora-cs.com"
 NEXT_PUBLIC_SUPABASE_URL = "https://ipyoybforulvshtpgosa.supabase.co"
 NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_CV3OewS0VqkaM4h7qt2Ubw_VtmzO8YR"
 ADMIN_EMAIL = "rb18vcarb@gmail.com"

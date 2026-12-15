@@ -7,6 +7,26 @@ function getEnvVar(key: string): string {
 }
 
 export async function middleware(request: NextRequest) {
+  // Canonical domain migration: send the legacy workers.dev host to the
+  // custom domain, preserving path and query string.
+  if (request.nextUrl.hostname === 'ryusei-tsukamoto-portfolio.rb18vcarb.workers.dev') {
+    const url = request.nextUrl.clone();
+    url.protocol = 'https:';
+    url.hostname = 'portfolio.meteora-cs.com';
+    url.port = '';
+    return NextResponse.redirect(url, 301);
+  }
+
+  // Keep the previous matcher exclusions for the Supabase session refresh
+  // below; the matcher itself now covers every path so the redirect above
+  // also applies to static assets.
+  if (
+    /^\/(?:_next\/static|_next\/image|favicon\.ico|portfolio)/.test(request.nextUrl.pathname) ||
+    /\.(?:svg|png|jpg|jpeg|gif|webp)$/.test(request.nextUrl.pathname)
+  ) {
+    return NextResponse.next({ request });
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabaseUrl = getEnvVar('NEXT_PUBLIC_SUPABASE_URL');
@@ -46,7 +66,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp)$|portfolio).*)',
-  ],
+  matcher: ['/:path*'],
 };

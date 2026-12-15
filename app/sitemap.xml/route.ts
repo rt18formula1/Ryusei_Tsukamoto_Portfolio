@@ -9,7 +9,7 @@ interface SitemapPage {
 }
 
 export async function GET() {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ryusei-tsukamoto-portfolio.rb18vcarb.workers.dev/').replace(/\/$/, '');
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio.meteora-cs.com/').replace(/\/$/, '');
   
   try {
     // データベースから全コンテンツを取得

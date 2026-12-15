@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   other: {
     'google-site-verification': 'G-7V8FYG7SDB',
   },
-  title: "Ryusei Tsukamoto Portfolio",
+  title: "塚本隆正（Ryusei Tsukamoto）ポートフォリオ｜開発・イラスト・音楽・投資",
   description:
-    "Official Personal Portfolio of Ryusei Tsukamoto. Featuring Developer Projects, Illustrations, Music, Blog Articles, and Investment Research.",
+    "塚本隆正（Ryusei Tsukamoto）のポートフォリオサイトです。開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめています。",
   keywords: [
     "Ryusei Tsukamoto",
     "Developer Portfolio",
@@ -30,19 +30,19 @@ export const metadata: Metadata = {
     "Next.js",
   ],
   openGraph: {
-    title: "Ryusei Tsukamoto Portfolio",
+    title: "塚本隆正（Ryusei Tsukamoto）ポートフォリオ",
     description:
-      "Official Personal Portfolio of Ryusei Tsukamoto across Developer Projects, Art, Music, Writing, and Investment.",
+      "塚本隆正の開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめたポートフォリオサイトです。",
     url: "/",
-    siteName: "Ryusei Tsukamoto Portfolio",
+    siteName: "塚本隆正ポートフォリオ",
     locale: "ja_JP",
     type: "website",
     images: ["/icon.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryusei Tsukamoto Portfolio",
-    description: "Official Personal Portfolio of Ryusei Tsukamoto.",
+    title: "塚本隆正（Ryusei Tsukamoto）ポートフォリオ",
+    description: "塚本隆正の開発・イラスト・音楽・記事・投資リサーチのポートフォリオです。",
     images: ["/icon.png"],
   },
   appleWebApp: {
@@ -61,6 +61,42 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+};
+
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ryusei-tsukamoto.meteora-cs.com/#website",
+      name: "塚本隆正ポートフォリオ",
+      alternateName: "Ryusei Tsukamoto Portfolio",
+      url: "https://ryusei-tsukamoto.meteora-cs.com/",
+      inLanguage: "ja",
+      description:
+        "塚本隆正（Ryusei Tsukamoto）の開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめたポートフォリオサイトです。",
+      author: { "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person",
+      name: "塚本隆正",
+      alternateName: "Ryusei Tsukamoto",
+      url: "https://ryusei-tsukamoto.meteora-cs.com/",
+      email: "contact@meteora-cs.com",
+      sameAs: ["https://github.com/rt18formula1"],
+      knowsAbout: ["Web開発", "イラスト", "音楽", "投資リサーチ", "Formula 1"],
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ryusei-tsukamoto.meteora-cs.com/#profilepage",
+      url: "https://ryusei-tsukamoto.meteora-cs.com/",
+      name: "塚本隆正（Ryusei Tsukamoto）ポートフォリオ",
+      isPartOf: { "@id": "https://ryusei-tsukamoto.meteora-cs.com/#website" },
+      mainEntity: { "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person" },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -87,6 +123,10 @@ export default function RootLayout({
             gtag('config', 'G-7V8FYG7SDB');
           `}
         </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <DomainMigrationBanner />
         <LanguageProvider>
           <CartProvider>

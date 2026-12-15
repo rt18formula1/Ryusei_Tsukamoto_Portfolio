@@ -26,6 +26,8 @@ export async function GET() {
       { url: '/news', priority: '0.8', changefreq: 'daily' },
       { url: '/portfolio', priority: '0.8', changefreq: 'weekly' },
       { url: '/calendar', priority: '0.7', changefreq: 'daily' },
+      { url: '/profile', priority: '0.8', changefreq: 'monthly' },
+      { url: '/links', priority: '0.6', changefreq: 'monthly' },
     ];
 
     // 動的ページを生成

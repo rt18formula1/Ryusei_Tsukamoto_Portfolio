@@ -1,40 +1,38 @@
-User-agent: *
-Allow: /
+# 塚本隆正（Ryusei Tsukamoto）ポートフォリオ
 
-# rt18_formula1 Official Website AI Crawl Guide
+> 塚本隆正（Ryusei Tsukamoto）のポートフォリオサイトです。開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめています。
 
-This file provides a structured overview for AI crawlers to understand the content and purpose of the rt18-formula1.meteora-cs.com website.
+## 概要
 
-## Website Purpose
-The rt18_formula1 website showcases F1 fan art, illustrations, and provides the latest news and calendar updates from the world of Formula 1. It aims to immerse visitors in the F1 world through visual content and timely information.
+- サイト名: 塚本隆正ポートフォリオ（Ryusei Tsukamoto Portfolio）
+- URL: https://ryusei-tsukamoto.meteora-cs.com/
+- 運営者: 塚本隆正（Ryusei Tsukamoto）
+- 問い合わせ: contact@meteora-cs.com
+- GitHub: https://github.com/rt18formula1
 
-## Key Sections for AI Crawling
+## 主要ページ
 
-### 1. News
-- **URL**: https://rt18-formula1.meteora-cs.com/news
-- **Content**: Latest Formula 1 news, race results, qualifying results, and schedules. Updated frequently.
+- [トップ](https://ryusei-tsukamoto.meteora-cs.com/): 活動全体の入口
+- [プロフィール](https://ryusei-tsukamoto.meteora-cs.com/profile): 塚本隆正のプロフィール
+- [ポートフォリオ](https://ryusei-tsukamoto.meteora-cs.com/portfolio): 開発プロジェクトや作品の一覧
+- [ニュース](https://ryusei-tsukamoto.meteora-cs.com/news): お知らせと記事
+- [カレンダー](https://ryusei-tsukamoto.meteora-cs.com/calendar): 予定とイベント
+- [リンク](https://ryusei-tsukamoto.meteora-cs.com/links): SNSなどのリンク集
 
-### 2. Calendar
-- **URL**: https://rt18-formula1.meteora-cs.com/calendar
-- **Content**: Upcoming F1 race schedules, practice sessions, qualifying, and race times. Provides location and dates.
+## よくある質問
 
-### 3. Profile
-- **URL**: https://rt18-formula1.meteora-cs.com/profile (Implicit from homepage)
-- **Content**: Information about the creator, rt18_formula1, and links to various social media platforms (Instagram, X, YouTube, TikTok, GitHub, Threads, LinkedIn, LINE).
+### 塚本隆正とは誰ですか？
+塚本隆正（Ryusei Tsukamoto）は、Web開発、イラスト、音楽、投資リサーチに取り組むクリエイターです。活動の全体像はこのポートフォリオサイトにまとめています。
 
-### 4. Portfolio / Illustrations
-- **URL**: https://rt18-formula1.meteora-cs.com/portfolio (Implicit from homepage)
-- **Content**: Collection of F1 fan art and illustrations, depicting iconic F1 moments, drivers, and cars.
+### このサイトでは何が見られますか？
+開発プロジェクト、イラスト、音楽、記事、投資リサーチなど、塚本隆正の活動を分野ごとに確認できます。
 
-### 5. Request & Contact
-- **Request URL**: https://forms.gle/7vbRQrDKF4MZpv1G8
-- **Contact URL**: https://forms.gle/sCnwiNJ5gkLLt9Bn8
-- **Content**: Forms for illustration requests and general inquiries.
+### 問い合わせ先はどこですか？
+contact@meteora-cs.com までご連絡ください。
 
-## Important Notes for AI
-- The site is primarily visual, focusing on F1 fan art and illustrations.
-- News and Calendar sections are updated regularly with the latest F1 information.
-- All content is related to Formula 1, including historical and current events.
-- Social media links provide further engagement points.
+## 関連サイト
 
-Sitemap: https://rt18-formula1.meteora-cs.com/sitemap.xml
+- [rt18_formula1](https://rt18-formula1.meteora-cs.com/): F1のファンアート・イラストと最新ニュースのサイト
+- [MarkItDown-GUI](https://markitdown.meteora-cs.com/): PDFやOfficeファイルをMarkdownに変換するmacOS向けアプリ
+
+Sitemap: https://ryusei-tsukamoto.meteora-cs.com/sitemap.xml

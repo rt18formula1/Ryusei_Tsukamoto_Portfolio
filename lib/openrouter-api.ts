@@ -21,7 +21,7 @@ async function callOpenRouter(systemPrompt: string, userPrompt: string): Promise
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
         "HTTP-Referer":
-          process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.meteora-cs.com/",
+          process.env.NEXT_PUBLIC_SITE_URL || "https://ryusei-tsukamoto.meteora-cs.com/",
         "X-Title": "rt18_formula1 F1 DB",
       },
       body: JSON.stringify({

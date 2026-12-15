@@ -94,7 +94,7 @@ export function activityHref(disciplineId: DisciplineId, activitySlug: string): 
   // Keep this as the one intentional external activity route; other hierarchy
   // nodes continue to resolve to the portfolio's internal pages.
   if (disciplineId === "illustrator" && activitySlug === "rt18-formula1") {
-    return "https://rt18-formula1-official-site.vercel.app";
+    return "https://rt18-formula1.meteora-cs.com/";
   }
   if (disciplineId === "developer") {
     return `/portfolio/developer/${activitySlug}`;

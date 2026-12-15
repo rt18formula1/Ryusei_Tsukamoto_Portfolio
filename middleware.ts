@@ -12,7 +12,7 @@ export async function middleware(request: NextRequest) {
   if (request.nextUrl.hostname === 'ryusei-tsukamoto-portfolio.rb18vcarb.workers.dev') {
     const url = request.nextUrl.clone();
     url.protocol = 'https:';
-    url.hostname = 'portfolio.meteora-cs.com';
+    url.hostname = 'ryusei-tsukamoto.meteora-cs.com';
     url.port = '';
     return NextResponse.redirect(url, 301);
   }

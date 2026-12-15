@@ -10,7 +10,7 @@ export type LinktreeLink = {
 
 /** Ordered to match the public Linktree profile at linktr.ee/rt18_formula1. */
 export const linktreeLinks: LinktreeLink[] = [
-  { slug: "official-web", title: "Official Web : rt18_formula1", url: "https://rt18-formula1-official-site.vercel.app", group: "featured" },
+  { slug: "official-web", title: "Official Web : rt18_formula1", url: "https://rt18-formula1.meteora-cs.com/", group: "featured" },
   { slug: "instagram", title: "Instagram : rt18_formula1", url: "https://www.instagram.com/rt18_formula1/", group: "social" },
   { slug: "instagram-photo", title: "Instagram : rt18_photo", url: "https://www.instagram.com/rt18_photo/", group: "social" },
   { slug: "x-main", title: "X(Twitter)：rt18_formula1_x", url: "https://x.com/rt18_formula1_x", group: "social" },

@@ -5,7 +5,7 @@ const AICrawlPage = () => {
     <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
       <h1>rt18_formula1 Official Website - AI Crawl Guide</h1>
       <p>
-        このページは、AIクローラーがrt18-formula1-official-site.vercel.appウェブサイトのコンテンツと目的を理解するための構造化された概要を提供します。
+        このページは、AIクローラーがrt18-formula1.meteora-cs.comウェブサイトのコンテンツと目的を理解するための構造化された概要を提供します。
       </p>
 
       <h2>ウェブサイトの目的</h2>
@@ -17,13 +17,13 @@ const AICrawlPage = () => {
 
       <h3>1. ニュース</h3>
       <ul>
-        <li><strong>URL</strong>: <a href="https://rt18-formula1-official-site.vercel.app/news">https://rt18-formula1-official-site.vercel.app/news</a></li>
+        <li><strong>URL</strong>: <a href="https://rt18-formula1.meteora-cs.com/news">https://rt18-formula1.meteora-cs.com/news</a></li>
         <li><strong>コンテンツ</strong>: 最新のフォーミュラ1ニュース、レース結果、予選結果、スケジュール。頻繁に更新されます。</li>
       </ul>
 
       <h3>2. カレンダー</h3>
       <ul>
-        <li><strong>URL</strong>: <a href="https://rt18-formula1-official-site.vercel.app/calendar">https://rt18-formula1-official-site.vercel.app/calendar</a></li>
+        <li><strong>URL</strong>: <a href="https://rt18-formula1.meteora-cs.com/calendar">https://rt18-formula1.meteora-cs.com/calendar</a></li>
         <li><strong>コンテンツ</strong>: 今後のF1レーススケジュール、練習セッション、予選、レース時間。場所と日付を提供します。</li>
       </ul>
 
@@ -54,7 +54,7 @@ const AICrawlPage = () => {
         <li>ソーシャルメディアリンクは、さらなるエンゲージメントポイントを提供します。</li>
       </ul>
 
-      <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1-official-site.vercel.app/sitemap.xml">https://rt18-formula1-official-site.vercel.app/sitemap.xml</a></p>
+      <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1.meteora-cs.com/sitemap.xml">https://rt18-formula1.meteora-cs.com/sitemap.xml</a></p>
     </div>
   );
 };

@@ -5,7 +5,7 @@ import QRCode from "react-qr-code";
 import { ArrowLeft, Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
 
-const cardUrl = "https://portfolio.meteora-cs.com/links";
+const cardUrl = "https://ryusei-tsukamoto.meteora-cs.com/links";
 
 export function QrCardClient() {
   const [copied, setCopied] = useState(false);

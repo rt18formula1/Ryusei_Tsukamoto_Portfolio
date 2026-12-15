@@ -6,10 +6,11 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CartProvider } from "@/components/shop/cart-context";
 import { CookieBanner } from "@/components/cookie-banner";
+import { DomainMigrationBanner } from "@/components/domain-migration-banner";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio.meteora-cs.com/"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://ryusei-tsukamoto.meteora-cs.com/"
   ),
   other: {
     'google-site-verification': 'G-7V8FYG7SDB',
@@ -86,6 +87,7 @@ export default function RootLayout({
             gtag('config', 'G-7V8FYG7SDB');
           `}
         </Script>
+        <DomainMigrationBanner />
         <LanguageProvider>
           <CartProvider>
             {children}

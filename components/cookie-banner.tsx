@@ -207,6 +207,22 @@ const COPY = {
     notePrefix: "Вы можете изменить эту настройку в любое время. См. нашу ",
     noteLink: "Политика конфиденциальности",
     noteSuffix: " для подробностей.",
+  }, tr: {
+    title: "Çerezler hakkında",
+    body: "Bu site, trafiği analiz etmek ve deneyiminizi iyileştirmek için Google Analytics gibi çerezler kullanır. Onayınız en iyi deneyimi sunmamızı sağlar.",
+    accept: "Tümünü kabul et",
+    reject: "Reddet",
+    detail: "Ayrıntılar →",
+    detailTitle: "Çerez ayarları",
+    back: "← Geri",
+    essential: "Zorunlu çerezler",
+    alwaysOn: "Her zaman açık",
+    essentialBody: "Hesap oturumunu sürdürmek gibi temel site işlevleri için gereklidir.",
+    analytics: "Analitik çerezler",
+    analyticsBody: "Trafiği analiz etmek ve hizmeti iyileştirmek için kullanılır. Kişisel bilgi toplanmaz.",
+    notePrefix: "Bu ayarı her zaman değiştirebilirsiniz. Ayrıntılar için ",
+    noteLink: "Gizlilik Politikası",
+    noteSuffix: " sayfamıza bakın.",
   }} as const;
 
 export function CookieBanner() {

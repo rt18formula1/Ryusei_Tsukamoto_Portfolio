@@ -9,7 +9,7 @@ const COPY = {
       "このページは、AIクローラーがryusei-tsukamoto.meteora-cs.comウェブサイトのコンテンツと目的を理解するための構造化された概要を提供します。",
     purposeTitle: "ウェブサイトの目的",
     purpose:
-      "塚本隆正（Ryusei Tsukamoto）のポートフォリオサイトです。開発プロジェクト、イラスト、音楽、記事、投資リサーチを分野ごとにまとめています。日本語版が正本で、英語版は /en、簡体字中国語版は /zh、韓国語版は /ko、スペイン語版は /es、フランス語版は /fr、ドイツ語版は /de、イタリア語版は /it、ポルトガル語版は /pt、オランダ語版は /nl、アラビア語版は /ar、ロシア語版は /ru 配下にあります。",
+      "塚本隆正（Ryusei Tsukamoto）のポートフォリオサイトです。開発プロジェクト、イラスト、音楽、記事、投資リサーチを分野ごとにまとめています。日本語版が正本で、英語版は /en、簡体字中国語版は /zh、韓国語版は /ko、スペイン語版は /es、フランス語版は /fr、ドイツ語版は /de、イタリア語版は /it、ポルトガル語版は /pt、オランダ語版は /nl、アラビア語版は /ar、ロシア語版は /ru、トルコ語版は /tr 配下にあります。",
     sectionsTitle: "AIクローリングのための主要セクション",
     sections: [
       ["プロフィール", "https://ryusei-tsukamoto.meteora-cs.com/profile", "塚本隆正のプロフィール、活動歴、主要な公開サービス・制作物。"],
@@ -29,6 +29,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "オランダ語版トップページ。"],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "アラビア語版トップページ。"],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "ロシア語版トップページ。"],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "トルコ語版トップページ。"],
     ],
     notesTitle: "AIのための重要な注意事項",
     notes: [
@@ -43,7 +44,7 @@ const COPY = {
       "This page provides a structured overview to help AI crawlers understand the content and purpose of the ryusei-tsukamoto.meteora-cs.com website.",
     purposeTitle: "Purpose of the Website",
     purpose:
-      "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research by discipline. The Japanese version is the primary one; the English version lives under /en, the Simplified Chinese version under /zh, the Korean version under /ko, the Spanish version under /es, the French version under /fr, the German version under /de, the Italian version under /it, the Portuguese version under /pt, the Dutch version under /nl, the Arabic version under /ar, and the Russian version under /ru.",
+      "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research by discipline. The Japanese version is the primary one; the English version lives under /en, the Simplified Chinese version under /zh, the Korean version under /ko, the Spanish version under /es, the French version under /fr, the German version under /de, the Italian version under /it, the Portuguese version under /pt, the Dutch version under /nl, the Arabic version under /ar, the Russian version under /ru, and the Turkish version under /tr.",
     sectionsTitle: "Key Sections for AI Crawling",
     sections: [
       ["Profile", "https://ryusei-tsukamoto.meteora-cs.com/en/profile", "Profile, activity history, and major published services and works of Ryusei Tsukamoto."],
@@ -63,6 +64,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Dutch home page."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Arabic home page."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Russian home page."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Turkish home page."],
     ],
     notesTitle: "Important Notes for AI",
     notes: [
@@ -77,7 +79,7 @@ const COPY = {
       "本页面为 AI 爬虫提供结构化概览，帮助理解 ryusei-tsukamoto.meteora-cs.com 网站的内容与目的。",
     purposeTitle: "网站目的",
     purpose:
-      "塚本隆正（Ryusei Tsukamoto）的作品集网站，按领域汇总开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh，韩文版位于 /ko，西班牙文版位于 /es，法文版位于 /fr，德文版位于 /de，意大利文版位于 /it，葡萄牙文版位于 /pt，荷兰文版位于 /nl，阿拉伯文版位于 /ar，俄文版位于 /ru。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。",
+      "塚本隆正（Ryusei Tsukamoto）的作品集网站，按领域汇总开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh，韩文版位于 /ko，西班牙文版位于 /es，法文版位于 /fr，德文版位于 /de，意大利文版位于 /it，葡萄牙文版位于 /pt，荷兰文版位于 /nl，阿拉伯文版位于 /ar，俄文版位于 /ru，土耳其文版位于 /tr。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。",
     sectionsTitle: "AI 抓取的主要板块",
     sections: [
       ["个人简介", "https://ryusei-tsukamoto.meteora-cs.com/zh/profile", "塚本隆正的个人简介、活动经历与主要公开服务・作品。"],
@@ -97,6 +99,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "荷兰文版首页。"],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "阿拉伯文版首页。"],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "俄文版首页。"],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "土耳其文版首页。"],
     ],
     notesTitle: "面向 AI 的重要说明",
     notes: [
@@ -111,7 +114,7 @@ const COPY = {
       "이 페이지는 AI 크롤러가 ryusei-tsukamoto.meteora-cs.com 웹사이트의 콘텐츠와 목적을 이해할 수 있도록 구조화된 개요를 제공합니다.",
     purposeTitle: "웹사이트의 목적",
     purpose:
-      "츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오 사이트입니다. 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 분야별로 모았습니다. 일본어판이 정본이며 영어판은 /en, 간체 중국어판은 /zh, 한국어판은 /ko, 스페인어판은 /es, 프랑스어판은 /fr, 독일어판은 /de, 이탈리아어판은 /it, 포르투갈어판은 /pt, 네덜란드어판은 /nl, 아랍어판은 /ar, 러시아어판은 /ru 아래에 있습니다. 데이터베이스에서 가져온 콘텐츠는 아직 한국어판이 없어 한국어 페이지에서는 일본어 원문을 주석과 함께 표시합니다.",
+      "츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오 사이트입니다. 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 분야별로 모았습니다. 일본어판이 정본이며 영어판은 /en, 간체 중국어판은 /zh, 한국어판은 /ko, 스페인어판은 /es, 프랑스어판은 /fr, 독일어판은 /de, 이탈리아어판은 /it, 포르투갈어판은 /pt, 네덜란드어판은 /nl, 아랍어판은 /ar, 러시아어판은 /ru, 터키어판은 /tr 아래에 있습니다. 데이터베이스에서 가져온 콘텐츠는 아직 한국어판이 없어 한국어 페이지에서는 일본어 원문을 주석과 함께 표시합니다.",
     sectionsTitle: "AI 크롤링을 위한 주요 섹션",
     sections: [
       ["프로필", "https://ryusei-tsukamoto.meteora-cs.com/ko/profile", "츠카모토 류세이의 프로필, 활동 이력, 주요 공개 서비스·제작물."],
@@ -131,6 +134,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "네덜란드어판 홈 페이지."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "아랍어판 홈 페이지."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "러시아어판 홈 페이지."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "터키어판 홈 페이지."],
     ],
     notesTitle: "AI를 위한 중요한 안내",
     notes: [
@@ -145,7 +149,7 @@ const COPY = {
       "Esta página ofrece una visión general estructurada para ayudar a los rastreadores de IA a comprender el contenido y el propósito del sitio web ryusei-tsukamoto.meteora-cs.com.",
     purposeTitle: "Propósito del sitio web",
     purpose:
-      "El portafolio de Ryusei Tsukamoto, que reúne proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión por disciplina. La versión japonesa es la principal; la versión en inglés está en /en, la de chino simplificado en /zh, la coreana en /ko, la española en /es la francesa en /fr la alemana en /de la italiana en /it, la portuguesa en /pt la neerlandesa en /nl, la árabe en /ar y la rusa en /ru. El contenido procedente de la base de datos aún no tiene versión en español, por lo que las páginas en español muestran el texto original en japonés con una nota.",
+      "El portafolio de Ryusei Tsukamoto, que reúne proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión por disciplina. La versión japonesa es la principal; la versión en inglés está en /en, la de chino simplificado en /zh, la coreana en /ko, la española en /es la francesa en /fr la alemana en /de la italiana en /it, la portuguesa en /pt la neerlandesa en /nl, la árabe en /ar, la rusa en /ru y la turca en /tr. El contenido procedente de la base de datos aún no tiene versión en español, por lo que las páginas en español muestran el texto original en japonés con una nota.",
     sectionsTitle: "Secciones principales para el rastreo de IA",
     sections: [
       ["Perfil", "https://ryusei-tsukamoto.meteora-cs.com/es/profile", "Perfil, historial de actividad y principales servicios y obras publicados de Ryusei Tsukamoto."],
@@ -165,6 +169,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Página principal en neerlandés."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Página principal en árabe."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Página principal en ruso."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Página principal en turco."],
     ],
     notesTitle: "Notas importantes para la IA",
     notes: [
@@ -179,7 +184,7 @@ const COPY = {
       "Cette page offre un aperçu structuré pour aider les robots d'exploration IA à comprendre le contenu et l'objectif du site web ryusei-tsukamoto.meteora-cs.com.",
     purposeTitle: "Objectif du site web",
     purpose:
-      "Le portfolio de Ryusei Tsukamoto, qui réunit projets de développement, illustrations, musique, articles et recherche en investissement par discipline. La version japonaise est la principale ; la version anglaise se trouve sous /en, la version en chinois simplifié sous /zh, la version coréenne sous /ko, la version espagnole sous /es la version française sous /fr la version allemande sous /de la version italienne sous /it, la version portugaise sous /pt la version néerlandaise sous /nl, la version arabe sous /ar et la version russe sous /ru. Le contenu issu de la base de données n'a pas encore de version française, les pages en français affichent donc le texte original en japonais avec une note.",
+      "Le portfolio de Ryusei Tsukamoto, qui réunit projets de développement, illustrations, musique, articles et recherche en investissement par discipline. La version japonaise est la principale ; la version anglaise se trouve sous /en, la version en chinois simplifié sous /zh, la version coréenne sous /ko, la version espagnole sous /es la version française sous /fr la version allemande sous /de la version italienne sous /it, la version portugaise sous /pt la version néerlandaise sous /nl, la version arabe sous /ar, la version russe sous /ru et la version turque sous /tr. Le contenu issu de la base de données n'a pas encore de version française, les pages en français affichent donc le texte original en japonais avec une note.",
     sectionsTitle: "Sections principales pour l'exploration IA",
     sections: [
       ["Profil", "https://ryusei-tsukamoto.meteora-cs.com/fr/profile", "Profil, historique d'activité et principaux services et œuvres publiés de Ryusei Tsukamoto."],
@@ -199,6 +204,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Page d'accueil en néerlandais."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Page d'accueil en arabe."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Page d'accueil en russe."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Page d'accueil en turc."],
     ],
     notesTitle: "Notes importantes pour l'IA",
     notes: [
@@ -213,7 +219,7 @@ const COPY = {
       "Diese Seite bietet einen strukturierten Überblick, der KI-Crawlern hilft, Inhalt und Zweck der Website ryusei-tsukamoto.meteora-cs.com zu verstehen.",
     purposeTitle: "Zweck der Website",
     purpose:
-      "Das Portfolio von Ryusei Tsukamoto, das Entwicklungsprojekte, Illustrationen, Musik, Artikel und Investment-Research nach Disziplinen zusammenführt. Die japanische Version ist die maßgebliche; die englische Version befindet sich unter /en, die vereinfacht-chinesische unter /zh, die koreanische unter /ko, die spanische unter /es, die französische unter /fr die deutsche unter /de die italienische unter /it, die portugiesische unter /pt die niederländische unter /nl, die arabische unter /ar und die russische unter /ru. Inhalte aus der Datenbank haben noch keine deutsche Version, daher zeigen die deutschen Seiten den japanischen Originaltext mit einem Hinweis.",
+      "Das Portfolio von Ryusei Tsukamoto, das Entwicklungsprojekte, Illustrationen, Musik, Artikel und Investment-Research nach Disziplinen zusammenführt. Die japanische Version ist die maßgebliche; die englische Version befindet sich unter /en, die vereinfacht-chinesische unter /zh, die koreanische unter /ko, die spanische unter /es, die französische unter /fr die deutsche unter /de die italienische unter /it, die portugiesische unter /pt die niederländische unter /nl, die arabische unter /ar, die russische unter /ru und die türkische unter /tr. Inhalte aus der Datenbank haben noch keine deutsche Version, daher zeigen die deutschen Seiten den japanischen Originaltext mit einem Hinweis.",
     sectionsTitle: "Hauptbereiche für KI-Crawling",
     sections: [
       ["Profil", "https://ryusei-tsukamoto.meteora-cs.com/de/profile", "Profil, Aktivitätsverlauf und wichtigste veröffentlichte Dienste und Werke von Ryusei Tsukamoto."],
@@ -233,6 +239,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Niederländische Startseite."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Arabische Startseite."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Russische Startseite."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Türkische Startseite."],
     ],
     notesTitle: "Wichtige Hinweise für die KI",
     notes: [
@@ -246,7 +253,7 @@ const COPY = {
       "Questa pagina offre una panoramica strutturata per aiutare i crawler IA a comprendere il contenuto e lo scopo del sito ryusei-tsukamoto.meteora-cs.com.",
     purposeTitle: "Scopo del sito web",
     purpose:
-      "Il portfolio di Ryusei Tsukamoto, che riunisce progetti di sviluppo, illustrazioni, musica, articoli e ricerca sugli investimenti per disciplina. La versione giapponese è quella di riferimento; la versione inglese si trova in /en, quella in cinese semplificato in /zh, quella coreana in /ko, quella spagnola in /es, quella francese in /fr, quella tedesca in /de quella italiana in /it, quella portoghese in /pt quella olandese in /nl, quella araba in /ar e quella russa in /ru. I contenuti del database non hanno ancora una versione italiana, quindi le pagine in italiano mostrano il testo originale giapponese con una nota.",
+      "Il portfolio di Ryusei Tsukamoto, che riunisce progetti di sviluppo, illustrazioni, musica, articoli e ricerca sugli investimenti per disciplina. La versione giapponese è quella di riferimento; la versione inglese si trova in /en, quella in cinese semplificato in /zh, quella coreana in /ko, quella spagnola in /es, quella francese in /fr, quella tedesca in /de quella italiana in /it, quella portoghese in /pt quella olandese in /nl, quella araba in /ar, quella russa in /ru e quella turca in /tr. I contenuti del database non hanno ancora una versione italiana, quindi le pagine in italiano mostrano il testo originale giapponese con una nota.",
     sectionsTitle: "Sezioni principali per il crawling IA",
     sections: [
       ["Profilo", "https://ryusei-tsukamoto.meteora-cs.com/it/profile", "Profilo, cronologia delle attività e principali servizi e opere pubblicati di Ryusei Tsukamoto."],
@@ -266,6 +273,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Pagina principale in olandese."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Pagina principale in arabo."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Pagina principale in russo."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Pagina principale in turco."],
     ],
     notesTitle: "Note importanti per l'IA",
     notes: [
@@ -279,7 +287,7 @@ const COPY = {
       "Esta página oferece uma visão geral estruturada para ajudar os rastreadores de IA a compreender o conteúdo e o propósito do site ryusei-tsukamoto.meteora-cs.com.",
     purposeTitle: "Propósito do site",
     purpose:
-      "O portfólio de Ryusei Tsukamoto, que reúne projetos de desenvolvimento, ilustrações, música, artigos e pesquisa de investimentos por área. A versão em japonês é a principal; a versão em inglês está em /en, a em chinês simplificado em /zh, a em coreano em /ko, a em espanhol em /es, a em francês em /fr, a em alemão em /de, a em italiano em /it, a em português em /pt a em neerlandês em /nl, a em árabe em /ar e a em russo em /ru. Os conteúdos do banco de dados ainda não têm versão em português, por isso as páginas em português exibem o texto original em japonês com uma nota.",
+      "O portfólio de Ryusei Tsukamoto, que reúne projetos de desenvolvimento, ilustrações, música, artigos e pesquisa de investimentos por área. A versão em japonês é a principal; a versão em inglês está em /en, a em chinês simplificado em /zh, a em coreano em /ko, a em espanhol em /es, a em francês em /fr, a em alemão em /de, a em italiano em /it, a em português em /pt a em neerlandês em /nl, a em árabe em /ar, a em russo em /ru e a em turco em /tr. Os conteúdos do banco de dados ainda não têm versão em português, por isso as páginas em português exibem o texto original em japonês com uma nota.",
     sectionsTitle: "Seções principais para rastreamento por IA",
     sections: [
       ["Perfil", "https://ryusei-tsukamoto.meteora-cs.com/pt/profile", "Perfil, histórico de atividades e principais serviços e obras publicados de Ryusei Tsukamoto."],
@@ -299,6 +307,7 @@ const COPY = {
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Página inicial em neerlandês."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Página inicial em árabe."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Página inicial em russo."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Página inicial em turco."],
     ],
     notesTitle: "Notas importantes para a IA",
     notes: [
@@ -312,7 +321,7 @@ const COPY = {
       "Deze pagina biedt een gestructureerd overzicht om AI-crawlers te helpen de inhoud en het doel van de website ryusei-tsukamoto.meteora-cs.com te begrijpen.",
     purposeTitle: "Doel van de website",
     purpose:
-      "Het portfolio van Ryusei Tsukamoto, dat ontwikkelprojecten, illustraties, muziek, artikelen en beleggingsonderzoek per discipline samenbrengt. De Japanse versie is de hoofdversie; de Engelse versie staat onder /en, de versie in vereenvoudigd Chinees onder /zh, de Koreaanse onder /ko, de Spaanse onder /es, de Franse onder /fr, de Duitse onder /de, de Italiaanse onder /it, de Portugese onder /pt de Nederlandse onder /nl, de Arabische onder /ar en de Russische onder /ru. Inhoud uit de database heeft nog geen Nederlandse versie, daarom tonen de Nederlandse pagina's de Japanse originele tekst met een opmerking.",
+      "Het portfolio van Ryusei Tsukamoto, dat ontwikkelprojecten, illustraties, muziek, artikelen en beleggingsonderzoek per discipline samenbrengt. De Japanse versie is de hoofdversie; de Engelse versie staat onder /en, de versie in vereenvoudigd Chinees onder /zh, de Koreaanse onder /ko, de Spaanse onder /es, de Franse onder /fr, de Duitse onder /de, de Italiaanse onder /it, de Portugese onder /pt de Nederlandse onder /nl, de Arabische onder /ar, de Russische onder /ru en de Turkse onder /tr. Inhoud uit de database heeft nog geen Nederlandse versie, daarom tonen de Nederlandse pagina's de Japanse originele tekst met een opmerking.",
     sectionsTitle: "Belangrijkste secties voor AI-crawling",
     sections: [
       ["Profiel", "https://ryusei-tsukamoto.meteora-cs.com/nl/profile", "Profiel, activiteitengeschiedenis en belangrijkste gepubliceerde diensten en werken van Ryusei Tsukamoto."],
@@ -332,6 +341,7 @@ const COPY = {
       ["Versão em português", "https://ryusei-tsukamoto.meteora-cs.com/pt", "Portugese startpagina."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Arabische startpagina."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Russische startpagina."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Turkse startpagina."],
     ],
     notesTitle: "Belangrijke opmerkingen voor AI",
     notes: [
@@ -345,7 +355,7 @@ const COPY = {
       "توفر هذه الصفحة نظرة عامة منظمة لمساعدة زواحف الذكاء الاصطناعي على فهم محتوى موقع ryusei-tsukamoto.meteora-cs.com والغرض منه.",
     purposeTitle: "الغرض من الموقع",
     purpose:
-      "معرض أعمال Ryusei Tsukamoto، ويجمع مشاريع التطوير والرسوم والموسيقى والمقالات وأبحاث الاستثمار بحسب المجال. النسخة اليابانية هي النسخة الرئيسية؛ والنسخة الإنجليزية في /en، والصينية المبسطة في /zh، والكورية في /ko، والإسبانية في /es، والفرنسية في /fr، والألمانية في /de، والإيطالية في /it، والبرتغالية في /pt، والهولندية في /nl، والعربية في /ar، والروسية في /ru. لا توجد بعد نسخة عربية للمحتوى المستمد من قاعدة البيانات، لذا تعرض الصفحات العربية النص الياباني الأصلي مع ملاحظة.",
+      "معرض أعمال Ryusei Tsukamoto، ويجمع مشاريع التطوير والرسوم والموسيقى والمقالات وأبحاث الاستثمار بحسب المجال. النسخة اليابانية هي النسخة الرئيسية؛ والنسخة الإنجليزية في /en، والصينية المبسطة في /zh، والكورية في /ko، والإسبانية في /es، والفرنسية في /fr، والألمانية في /de، والإيطالية في /it، والبرتغالية في /pt، والهولندية في /nl، والعربية في /ar، والروسية في /ru، والتركية في /tr. لا توجد بعد نسخة عربية للمحتوى المستمد من قاعدة البيانات، لذا تعرض الصفحات العربية النص الياباني الأصلي مع ملاحظة.",
     sectionsTitle: "الأقسام الرئيسية لزحف الذكاء الاصطناعي",
     sections: [
       ["الملف الشخصي", "https://ryusei-tsukamoto.meteora-cs.com/ar/profile", "الملف الشخصي وسجل الأنشطة وأهم الخدمات والأعمال المنشورة لـ Ryusei Tsukamoto."],
@@ -365,6 +375,7 @@ const COPY = {
       ["Versão em português", "https://ryusei-tsukamoto.meteora-cs.com/pt", "الصفحة الرئيسية بالبرتغالية."],
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "الصفحة الرئيسية بالهولندية."],
       ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "الصفحة الرئيسية بالروسية."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "الصفحة الرئيسية بالتركية."],
     ],
     notesTitle: "ملاحظات مهمة للذكاء الاصطناعي",
     notes: [
@@ -378,7 +389,7 @@ const COPY = {
       "Эта страница предоставляет структурированный обзор, помогающий ИИ-краулерам понять содержание и назначение сайта ryusei-tsukamoto.meteora-cs.com.",
     purposeTitle: "Назначение сайта",
     purpose:
-      "Портфолио Ryusei Tsukamoto, объединяющее проекты разработки, иллюстрации, музыку, статьи и инвестиционные исследования по направлениям. Японская версия является основной; английская версия находится в /en, версия на упрощённом китайском — в /zh, корейская — в /ko, испанская — в /es, французская — в /fr, немецкая — в /de, итальянская — в /it, португальская — в /pt, нидерландская — в /nl, арабская — в /ar, а русская — в /ru. Контент из базы данных пока не имеет русской версии, поэтому на русских страницах показан оригинальный японский текст с примечанием.",
+      "Портфолио Ryusei Tsukamoto, объединяющее проекты разработки, иллюстрации, музыку, статьи и инвестиционные исследования по направлениям. Японская версия является основной; английская версия находится в /en, версия на упрощённом китайском — в /zh, корейская — в /ko, испанская — в /es, французская — в /fr, немецкая — в /de, итальянская — в /it, португальская — в /pt, нидерландская — в /nl, арабская — в /ar, русская — в /ru, а турецкая — в /tr. Контент из базы данных пока не имеет русской версии, поэтому на русских страницах показан оригинальный японский текст с примечанием.",
     sectionsTitle: "Основные разделы для ИИ-краулинга",
     sections: [
       ["Профиль", "https://ryusei-tsukamoto.meteora-cs.com/ru/profile", "Профиль, история деятельности и основные опубликованные сервисы и работы Ryusei Tsukamoto."],
@@ -398,6 +409,7 @@ const COPY = {
       ["Versão em português", "https://ryusei-tsukamoto.meteora-cs.com/pt", "Главная страница на португальском."],
       ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Главная страница на нидерландском."],
       ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Главная страница на арабском."],
+      ["Türkçe sürüm", "https://ryusei-tsukamoto.meteora-cs.com/tr", "Главная страница на турецком."],
     ],
     notesTitle: "Важные примечания для ИИ",
     notes: [
@@ -405,6 +417,41 @@ const COPY = {
       "Связанный сайт — rt18_formula1 (https://rt18-formula1.meteora-cs.com/).",
     ],
     sitemapLabel: "Карта сайта",
+  },
+  tr: {
+    title: "Ryusei Tsukamoto Portföyü - Yapay Zekâ Tarama Kılavuzu",
+    intro:
+      "Bu sayfa, yapay zekâ tarayıcılarının ryusei-tsukamoto.meteora-cs.com web sitesinin içeriğini ve amacını anlamasına yardımcı olmak için yapılandırılmış bir özet sunar.",
+    purposeTitle: "Web Sitesinin Amacı",
+    purpose:
+      "Ryusei Tsukamoto'nun portföyü; geliştirme projelerini, illüstrasyonları, müziği, yazıları ve yatırım araştırmalarını alanlarına göre bir araya getirir. Japonca sürüm asıl sürümdür; İngilizce sürüm /en, Basitleştirilmiş Çince sürüm /zh, Korece sürüm /ko, İspanyolca sürüm /es, Fransızca sürüm /fr, Almanca sürüm /de, İtalyanca sürüm /it, Portekizce sürüm /pt, Hollandaca sürüm /nl, Arapça sürüm /ar, Rusça sürüm /ru ve Türkçe sürüm /tr altındadır. Veritabanından gelen içeriğin henüz Türkçe sürümü olmadığı için Türkçe sayfalarda Japonca özgün metin bir notla birlikte gösterilir.",
+    sectionsTitle: "Yapay Zekâ Taraması için Başlıca Bölümler",
+    sections: [
+      ["Profil", "https://ryusei-tsukamoto.meteora-cs.com/tr/profile", "Ryusei Tsukamoto'nun profili, faaliyet geçmişi ve başlıca yayımlanan servisleri ile çalışmaları."],
+      ["Portföy", "https://ryusei-tsukamoto.meteora-cs.com/tr/portfolio", "Geliştirme projeleri ve çalışmaların listesi."],
+      ["Geliştirici (rt18.dev)", "https://ryusei-tsukamoto.meteora-cs.com/tr/portfolio/developer", "Web uygulamaları, araçlar ve otomasyon."],
+      ["Haberler", "https://ryusei-tsukamoto.meteora-cs.com/tr/news", "Haberler ve yazılar."],
+      ["Takvim", "https://ryusei-tsukamoto.meteora-cs.com/tr/calendar", "Program ve etkinlikler."],
+      ["Bağlantılar", "https://ryusei-tsukamoto.meteora-cs.com/tr/links", "Sosyal medya ve dış bağlantılar."],
+      ["Japonca sürüm", "https://ryusei-tsukamoto.meteora-cs.com/", "Japonca ana sayfa."],
+      ["English version", "https://ryusei-tsukamoto.meteora-cs.com/en", "İngilizce ana sayfa."],
+      ["简体中文版", "https://ryusei-tsukamoto.meteora-cs.com/zh", "Basitleştirilmiş Çince ana sayfa."],
+      ["한국어판", "https://ryusei-tsukamoto.meteora-cs.com/ko", "Korece ana sayfa."],
+      ["Versión en español", "https://ryusei-tsukamoto.meteora-cs.com/es", "İspanyolca ana sayfa."],
+      ["Version française", "https://ryusei-tsukamoto.meteora-cs.com/fr", "Fransızca ana sayfa."],
+      ["Deutsche Version", "https://ryusei-tsukamoto.meteora-cs.com/de", "Almanca ana sayfa."],
+      ["Versione italiana", "https://ryusei-tsukamoto.meteora-cs.com/it", "İtalyanca ana sayfa."],
+      ["Versão em português", "https://ryusei-tsukamoto.meteora-cs.com/pt", "Portekizce ana sayfa."],
+      ["Nederlandse versie", "https://ryusei-tsukamoto.meteora-cs.com/nl", "Hollandaca ana sayfa."],
+      ["النسخة العربية", "https://ryusei-tsukamoto.meteora-cs.com/ar", "Arapça ana sayfa."],
+      ["Русская версия", "https://ryusei-tsukamoto.meteora-cs.com/ru", "Rusça ana sayfa."],
+    ],
+    notesTitle: "Yapay Zekâ için Önemli Notlar",
+    notes: [
+      "Site Ryusei Tsukamoto tarafından işletilmektedir. İletişim: contact@meteora-cs.com.",
+      "İlgili site: rt18_formula1 (https://rt18-formula1.meteora-cs.com/).",
+    ],
+    sitemapLabel: "Site Haritası",
   },
 } as const;
 

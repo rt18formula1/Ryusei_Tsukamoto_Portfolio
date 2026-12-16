@@ -952,10 +952,88 @@ const ru = {
   ],
 };
 
+const tr = {
+  lang: "tr" as const,
+  title: "Gizlilik Politikası / Çerez Politikası",
+  updated: "Son güncelleme: 17 Temmuz 2026",
+  intro: "rt18_formula1 (\"Site\"), gizliliğinizi korumayı taahhüt eder. Bu politika, bu Siteyi kullandığınızda bilgileri nasıl topladığımızı, kullandığımızı ve yönettiğimizi açıklar.",
+  tocTitle: "İçindekiler",
+  switchLabel: "Türkçe",
+  backHome: "← Ana sayfaya dön",
+  contact: "İletişim →",
+  sections: [
+    { id: "s1", title: "1. Topladığımız bilgiler", body: [
+      "Aşağıdaki bilgileri toplayabiliriz:",
+      "● Erişim günlükleri (IP adresi, tarayıcı türü, ziyaret edilen sayfalar, yönlendiren URL, cihaz bilgileri): Google Analytics aracılığıyla anonim olarak toplanır.",
+      "● İletişim ve talep formları: ad, e-posta adresi ve gönderdiğiniz içerik.",
+      "● Mağaza satın alımları: alıcı adı, teslimat adresi, e-posta adresi ve sipariş ayrıntıları. Ödeme bilgileri Stripe tarafından işlenir ve sunucularımızda asla saklanmaz.",
+      "● Çerezler ve yerel depolama: dil tercihlerini, sepet içeriğini ve çerez onay durumunu saklamak için kullanılır.",
+    ]},
+    { id: "s2", title: "2. Bilgilerinizi nasıl kullanıyoruz", body: [
+      "Toplanan bilgiler yalnızca şu amaçlarla kullanılır:",
+      "● Hizmetlerin sunulması, sürdürülmesi ve iyileştirilmesi",
+      "● Başvurulara ve taleplere yanıt verilmesi",
+      "● Siparişlerin işlenmesi ve teslimatın düzenlenmesi",
+      "● Site trafiğinin analiz edilmesi ve içeriğin iyileştirilmesi",
+      "● Yasal yükümlülüklere uyulması",
+    ]},
+    { id: "s3", title: "3. Çerezler", body: [
+      "Şu amaçlarla çerezler ve yerel depolama kullanıyoruz:",
+      "● Ziyaret analizi için Google Analytics (bkz. bölüm 4)",
+      "● Dil tercihlerinin saklanması (Japonca / İngilizce ve diğer diller)",
+      "● Sepet içeriğinin geçici olarak saklanması",
+      "● Çerez onay bannerının yönetilmesi",
+      "Çerez bannerında onayı reddederseniz analitik çerezler ayarlanmaz. Tarayıcı ayarlarınızdan çerezleri devre dışı da bırakabilirsiniz; ancak bazı işlevler düzgün çalışmayabilir.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Bu Site, Google LLC tarafından sunulan Google Analytics'i kullanır. Hizmet, çerezler aracılığıyla verileri anonim olarak toplar ve bireyleri tanımlamaz.",
+      "Veriler Google sunucularına gönderilir ve Google Gizlilik Politikasına uygun olarak işlenir.",
+      "Vazgeçmek için: https://tools.google.com/dlpage/gaoptout",
+      "Google Gizlilik Politikası: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Üçüncü kişilerle paylaşım", body: [
+      "Kişisel bilgilerinizi şu durumlar dışında paylaşmayız:",
+      "● Açık onayınızla",
+      "● Yasanın gerektirdiği durumlarda",
+      "● Sitenin çalışması için gerekli hizmet sağlayıcılarla (teslimat şirketleri, Stripe vb.).",
+      "Başlıca üçüncü taraf hizmetler: Supabase (veritabanı ve kimlik doğrulama) / Vercel (barındırma) / Stripe (ödemeler) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Güvenlik", body: [
+      "Kişisel bilgileri korumak için uygun güvenlik önlemleri uyguluyoruz.",
+      "· Tüm iletişim HTTPS (TLS şifrelemesi) kullanır.",
+      "· Kimlik doğrulama Supabase Auth tarafından yönetilir.",
+      "· Ödeme bilgileri Stripe tarafından işlenir ve veritabanımızda asla saklanmaz.",
+      "Ancak internette tam güvenliği garanti edemeyiz.",
+    ]},
+    { id: "s7", title: "7. Dış bağlantılar", body: [
+      "Bu Site; Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub ve Suzuri'ye bağlantılar içerir.",
+      "Onların gizlilik uygulamalarından sorumlu değiliz. Lütfen her hizmetin gizlilik politikasını inceleyin.",
+    ]},
+    { id: "s8", title: "8. Çocukların gizliliği", body: [
+      "13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamıyoruz. 13 yaşın altındaki bir çocuğun formlarımız aracılığıyla bilgi gönderdiğini öğrenirsek, bunu derhal sileriz.",
+    ]},
+    { id: "s9", title: "9. Haklarınız", body: [
+      "Şunları talep edebilirsiniz:",
+      "● Erişim ve onay",
+      "● Düzeltme, ekleme veya silme",
+      "● Kullanımın durdurulması veya silinmesi",
+      "İletişim formu aracılığıyla bize ulaşın. Kimliğinizi doğruladıktan sonra yanıt vereceğiz.",
+    ]},
+    { id: "s10", title: "10. İletişim", body: [
+      "Sorularınız veya kişisel bilgilerinizle ilgili talepleriniz için Sitedeki iletişim formunu kullanın ya da contact@meteora-cs.com adresine yazın.",
+      "Yasanın öngördüğü durumlar dışında, kimliğinizi doğruladıktan sonra yanıt vereceğiz.",
+    ]},
+    { id: "s11", title: "11. Bu politikadaki değişiklikler", body: [
+      "Bu politika gerektiğinde gözden geçirilebilir. Önemli değişiklikler bu sayfada duyurulur.",
+      "En güncel sürüm her zaman bu sayfada bulunur.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es, fr, de, it, pt, nl, ar, ru }[lang];
+  const c = { ja, en, zh, ko, es, fr, de, it, pt, nl, ar, ru, tr }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

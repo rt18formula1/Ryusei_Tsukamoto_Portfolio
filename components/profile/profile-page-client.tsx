@@ -9,7 +9,7 @@ import { HierarchyBreadcrumb } from "@/components/portfolio/hierarchy-breadcrumb
 import { SiteFooter } from "@/components/site-footer";
 import type { LinktreeLink } from "@/lib/content";
 
-type Locale = "ja" | "en" | "zh" | "ko" | "es" | "fr" | "de" | "it" | "pt";
+type Locale = "ja" | "en" | "zh" | "ko" | "es" | "fr" | "de" | "it" | "pt" | "nl";
 type Localized = { ja: string; en: string; zh: string; ko: string; es: string; fr: string; de: string; it: string; pt: string , nl: string};
 
 const milestones: Array<{ date: string; title: Localized; body: Localized; href: string }> = [

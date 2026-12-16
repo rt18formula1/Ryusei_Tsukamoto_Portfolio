@@ -39,7 +39,7 @@ Sitemap: https://ryusei-tsukamoto.meteora-cs.com/sitemap.xml
 
 ## English
 
-> Portfolio of Ryusei Tsukamoto: development projects, illustrations, music, articles, and investment research. The Japanese version is the primary one; the English version lives under /en.
+> Portfolio of Ryusei Tsukamoto: development projects, illustrations, music, articles, and investment research. The Japanese version is the primary one; the English version lives under /en, the Simplified Chinese version under /zh, and the Korean version under /ko.
 
 - Site name: Ryusei Tsukamoto Portfolio
 - URL: https://ryusei-tsukamoto.meteora-cs.com/en
@@ -70,7 +70,7 @@ Please email contact@meteora-cs.com.
 
 ## 简体中文
 
-> 塚本隆正（Ryusei Tsukamoto）的作品集：开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。
+> 塚本隆正（Ryusei Tsukamoto）的作品集：开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh，韩文版位于 /ko。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。
 
 - 网站名：塚本隆正作品集
 - URL：https://ryusei-tsukamoto.meteora-cs.com/zh
@@ -98,3 +98,34 @@ Please email contact@meteora-cs.com.
 
 #### 如何联系？
 请发送邮件至 contact@meteora-cs.com。
+
+## 한국어
+
+> 츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오: 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치. 일본어판이 정본이며 영어판은 /en, 간체 중국어판은 /zh, 한국어판은 /ko 아래에 있습니다. 데이터베이스에서 가져온 콘텐츠는 아직 한국어판이 없어 한국어 페이지에서는 일본어 원문을 주석과 함께 표시합니다.
+
+- 사이트명: 츠카모토 류세이 포트폴리오
+- URL: https://ryusei-tsukamoto.meteora-cs.com/ko
+- 운영자: 츠카모토 류세이(Ryusei Tsukamoto)
+- 문의: contact@meteora-cs.com
+- GitHub: https://github.com/rt18formula1
+
+### 주요 페이지(한국어)
+
+- [홈](https://ryusei-tsukamoto.meteora-cs.com/ko): 모든 활동의 입구
+- [프로필](https://ryusei-tsukamoto.meteora-cs.com/ko/profile): 츠카모토 류세이의 프로필과 활동 이력
+- [포트폴리오](https://ryusei-tsukamoto.meteora-cs.com/ko/portfolio): 개발 프로젝트와 작품
+- [개발자(rt18.dev)](https://ryusei-tsukamoto.meteora-cs.com/ko/portfolio/developer): 웹 애플리케이션, 도구와 자동화
+- [뉴스](https://ryusei-tsukamoto.meteora-cs.com/ko/news): 뉴스와 기사
+- [캘린더](https://ryusei-tsukamoto.meteora-cs.com/ko/calendar): 일정과 이벤트
+- [링크](https://ryusei-tsukamoto.meteora-cs.com/ko/links): SNS와 외부 링크
+
+### 자주 묻는 질문(한국어)
+
+#### 츠카모토 류세이는 누구인가요?
+츠카모토 류세이(Ryusei Tsukamoto)는 웹 개발(rt18.dev), 일러스트, 음악, 투자 리서치를 하는 크리에이터입니다. 이 포트폴리오에 그의 모든 활동을 모았습니다.
+
+#### 이 사이트에서는 무엇을 볼 수 있나요?
+분야별로 정리한 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 볼 수 있습니다.
+
+#### 어떻게 연락할 수 있나요?
+contact@meteora-cs.com으로 메일을 보내 주세요.

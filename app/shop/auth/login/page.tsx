@@ -68,6 +68,26 @@ const t = {
     sending: "发送中...",
     errCredentials: "邮箱或密码不正确。",
   },
+  ko: {
+    back: "숍으로 돌아가기",
+    title: "로그인",
+    sub: "계정에 로그인",
+    email: "이메일 주소",
+    password: "비밀번호",
+    forgot: "비밀번호를 잊으셨나요?",
+    signIn: "로그인",
+    signingIn: "로그인 중...",
+    noAccount: "계정이 없으신가요?",
+    createOne: "신규 등록",
+    resetTitle: "비밀번호 재설정",
+    resetSub: "이메일을 입력하면 재설정 링크를 보내드립니다",
+    backToLogin: "로그인으로 돌아가기",
+    resetSent: "재설정 링크를 보냈습니다!",
+    checkInbox: "받은편지함을 확인해 주세요.",
+    send: "재설정 링크 보내기",
+    sending: "전송 중...",
+    errCredentials: "이메일 주소 또는 비밀번호가 올바르지 않습니다.",
+  },
 };
 
 function LoginForm() {

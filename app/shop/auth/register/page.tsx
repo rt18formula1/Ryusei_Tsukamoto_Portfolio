@@ -160,6 +160,56 @@ const t = {
     errDuplicate: "该邮箱已注册，请直接登录。",
     prefixAt: "@",
   },
+  ko: {
+    alreadyHave: "이미 계정이 있으신가요? 로그인",
+    title: "계정 만들기",
+    steps: {
+      account: "계정 정보",
+      profile: "프로필",
+      address: "주소",
+      agree: "개인정보처리방침",
+    },
+    email: "이메일 주소",
+    password: "비밀번호",
+    passwordNote: "8자 이상",
+    passwordConfirm: "비밀번호(확인)",
+    passwordConfirmNote: "비밀번호 재입력",
+    next: "다음",
+    back: "돌아가기",
+    lastName: "성",
+    firstName: "이름",
+    userId: "사용자 ID",
+    userIdNote: "선택. 비워 두면 익명 ID가 자동 발급됩니다. 나중에 변경할 수 있습니다.",
+    postalCode: "우편번호",
+    prefecture: "도도부현",
+    city: "시구정촌",
+    address1: "주소(1)",
+    address2: "주소(2)",
+    address2Note: "선택",
+    country: "국가",
+    search: "검색",
+    skip: "건너뛰기(디지털 전용)",
+    privacyTitle: "개인정보처리방침 / 이용약관",
+    privacyBody: [
+      "이 숍은 주문 처리와 상품 배송을 위해 이름, 이메일 주소, 주소 등의 개인정보를 취급합니다.",
+      "개인정보는 주문 이행에 필요한 범위를 제외하고 제3자에게 제공하지 않습니다.",
+      "데이터는 안전하게 보관되며, 문의를 통해 삭제를 요청할 수 있습니다.",
+      "계정을 만들면 주문 확인 및 발송 알림 메일 수신에 동의한 것으로 간주합니다.",
+      "반품·환불은 상품의 하자나 설명과의 차이가 있는 경우에 한해 대응합니다.",
+      "디지털 상품은 콘텐츠 배송 후 환불할 수 없습니다.",
+      "실물 상품에 문제가 있으면 도착 후 7일 이내에 연락해 주세요.",
+    ],
+    agreeCheck: "개인정보처리방침과 이용약관을 읽고 동의합니다.",
+    createAccount: "계정 만들기",
+    creating: "만드는 중...",
+    doneTitle: "이메일을 확인해 주세요",
+    doneBody1: "다음 이메일로 확인 링크를 보냈습니다:",
+    backToShop: "숍으로 돌아가기",
+    errMismatch: "비밀번호가 일치하지 않습니다",
+    errShort: "비밀번호는 8자 이상이어야 합니다",
+    errDuplicate: "이 이메일은 이미 등록되어 있습니다. 로그인해 주세요.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -237,7 +287,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : ". Please click the link to verify your account."}</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : lang === "ko" ? ". 링크를 클릭해 계정을 활성화해 주세요." : ". Please click the link to verify your account."}</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -298,16 +348,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田", "야마다")} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎", "다로")} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选")})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选", "선택")})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

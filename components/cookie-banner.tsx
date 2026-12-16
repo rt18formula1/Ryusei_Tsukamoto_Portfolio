@@ -59,6 +59,23 @@ const COPY = {
     noteLink: "隐私政策",
     noteSuffix: "。",
   },
+  ko: {
+    title: "쿠키에 대하여",
+    body: "이 사이트는 Google Analytics 등의 쿠키를 사용해 접속 분석과 편의성 향상을 하고 있습니다. 동의하시면 최적의 경험을 제공할 수 있습니다.",
+    accept: "모두 동의",
+    reject: "동의하지 않음",
+    detail: "자세히 →",
+    detailTitle: "쿠키 상세 설정",
+    back: "← 돌아가기",
+    essential: "필수 쿠키",
+    alwaysOn: "항상 활성화",
+    essentialBody: "사이트의 기본 기능(로그인 상태 유지 등)에 필요합니다.",
+    analytics: "분석 쿠키",
+    analyticsBody: "접속 현황 파악과 서비스 개선을 위해 사용합니다. 개인을 특정하는 정보는 수집하지 않습니다.",
+    notePrefix: "설정은 언제든지 변경할 수 있습니다. 자세한 내용은 ",
+    noteLink: "개인정보처리방침",
+    noteSuffix: "을 확인해 주세요.",
+  },
 } as const;
 
 export function CookieBanner() {

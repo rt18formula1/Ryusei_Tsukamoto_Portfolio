@@ -42,7 +42,7 @@ export function QrCardClient() {
             <a href={cardUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3 text-xs font-black uppercase tracking-widest transition hover:bg-white/10"><ExternalLink size={14} /> Open</a>
           </div>
         </section>
-        <p className="mt-6 text-center text-xs leading-5 text-black/50">{tr(language, "Apple Walletの正式なパス（.pkpass）はApple Developer証明書で署名する必要があります。証明書設定後、このQRカードをWalletパスへ拡張できます。", "An official Apple Wallet pass (.pkpass) must be signed with an Apple Developer certificate. Once that is set up, this QR card can be extended into a Wallet pass.", "正式的 Apple Wallet 通行证（.pkpass）需要使用 Apple Developer 证书签名。完成设置后，这张 QR 卡片即可扩展为 Wallet 通行证。")}</p>
+        <p className="mt-6 text-center text-xs leading-5 text-black/50">{tr(language, "Apple Walletの正式なパス（.pkpass）はApple Developer証明書で署名する必要があります。証明書設定後、このQRカードをWalletパスへ拡張できます。", "An official Apple Wallet pass (.pkpass) must be signed with an Apple Developer certificate. Once that is set up, this QR card can be extended into a Wallet pass.", "正式的 Apple Wallet 通行证（.pkpass）需要使用 Apple Developer 证书签名。完成设置后，这张 QR 卡片即可扩展为 Wallet 通行证。", "Apple Wallet의 정식 패스(.pkpass)는 Apple Developer 인증서로 서명해야 합니다. 인증서 설정 후 이 QR 카드를 Wallet 패스로 확장할 수 있습니다.")}</p>
       </div>
     </main>
   );

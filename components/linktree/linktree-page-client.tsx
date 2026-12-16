@@ -42,6 +42,7 @@ export function LinktreePageClient({ links }: { links: LinktreeLink[] }) {
     ja: "RT18が制作したF1イラストを投稿するアカウントです。フォロー、いいね、シェアをしていただけると嬉しいです。",
     en: "This account is dedicated to posting F1 illustrations created by RT18. We would greatly appreciate it if you could follow, like, and share!",
     zh: "本账号用于发布 RT18 创作的 F1 插画。欢迎关注、点赞与分享！",
+    ko: "RT18이 제작한 F1 일러스트를 게시하는 계정입니다. 팔로우, 좋아요, 공유해 주시면 감사하겠습니다.",
   }[language];
   return (
     <main className="min-h-screen bg-[#dfe4e8] px-4 py-8 text-black sm:px-6 sm:py-12">
@@ -50,7 +51,7 @@ export function LinktreePageClient({ links }: { links: LinktreeLink[] }) {
           <Link href={localize("/")} className="transition hover:text-black">← Portfolio Map</Link>
           <div className="flex items-center gap-4">
             <LanguageSwitcher />
-            <Link href={localize("/wallet")} className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> {language === "zh" ? "QR 卡片" : "QR Card"}</Link>
+            <Link href={localize("/wallet")} className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> {language === "zh" ? "QR 卡片" : language === "ko" ? "QR 카드" : "QR Card"}</Link>
           </div>
         </div>
         <section className="rounded-[2rem] bg-white/65 px-4 py-8 shadow-sm backdrop-blur sm:px-12 sm:py-12">

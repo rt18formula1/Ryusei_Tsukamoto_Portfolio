@@ -27,13 +27,13 @@ export function CartClient() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-24 text-center">
         <div className="text-6xl mb-8">🛒</div>
-        <h1 className="text-3xl font-black tracking-tighter mb-4">{lang === "zh" ? "购物车是空的" : "Your cart is empty"}</h1>
-        <p className="text-gray-500 mb-10">{lang === "zh" ? "为您的收藏添一份 F1 热情。" : "Add some F1 passion to your collection."}</p>
+        <h1 className="text-3xl font-black tracking-tighter mb-4">{lang === "zh" ? "购物车是空的" : lang === "ko" ? "장바구니가 비어 있습니다" : "Your cart is empty"}</h1>
+        <p className="text-gray-500 mb-10">{lang === "zh" ? "为您的收藏添一份 F1 热情。" : lang === "ko" ? "컬렉션에 F1의 열정을 더해 보세요." : "Add some F1 passion to your collection."}</p>
         <Link
           href={localize("/shop")}
           className="inline-block px-8 py-4 bg-black text-white rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg"
         >
-          {lang === "zh" ? "浏览商店" : "Explore Shop"}
+          {lang === "zh" ? "浏览商店" : lang === "ko" ? "숍 둘러보기" : "Explore Shop"}
         </Link>
       </div>
     );
@@ -43,7 +43,7 @@ export function CartClient() {
     <div className="max-w-4xl mx-auto px-4 py-12">
       {/* Header */}
       <div className="flex items-center justify-between mb-10">
-        <h1 className="text-4xl font-black tracking-tighter">{lang === "zh" ? "购物车" : "Cart"}</h1>
+        <h1 className="text-4xl font-black tracking-tighter">{lang === "zh" ? "购物车" : lang === "ko" ? "장바구니" : "Cart"}</h1>
         <p className="text-sm text-gray-400">{totalCount} item{totalCount !== 1 ? "s" : ""}</p>
       </div>
 
@@ -75,7 +75,7 @@ export function CartClient() {
                   <div className="flex items-center gap-4">
                     {isDigital ? (
                       <span className="text-[10px] font-black text-gray-400 border border-black/10 rounded-full px-3 py-1 uppercase tracking-widest">
-                        {lang === "zh" ? "数量：1（数字商品）" : "Qty: 1 (Digital)"}
+                        {lang === "zh" ? "数量：1（数字商品）" : lang === "ko" ? "수량: 1(디지털 상품)" : "Qty: 1 (Digital)"}
                       </span>
                     ) : (
                       <div className="flex items-center border border-black/10 rounded-full px-1 py-0.5">
@@ -122,11 +122,11 @@ export function CartClient() {
               <span className="font-bold">&yen;{totalPrice.toLocaleString()}</span>
             </div>
             <div className="flex justify-between items-center text-sm">
-              <span className="text-gray-500">{lang === "zh" ? "配送" : "Shipping"}</span>
-              <span className="text-gray-400">{lang === "zh" ? "结账时计算" : "Calculated at checkout"}</span>
+              <span className="text-gray-500">{lang === "zh" ? "配送" : lang === "ko" ? "배송" : "Shipping"}</span>
+              <span className="text-gray-400">{lang === "zh" ? "结账时计算" : lang === "ko" ? "결제 시 계산" : "Calculated at checkout"}</span>
             </div>
             <div className="pt-4 border-t border-black/10 flex justify-between items-center">
-              <span className="font-black text-lg">{lang === "zh" ? "合计" : "Total"}</span>
+              <span className="font-black text-lg">{lang === "zh" ? "合计" : lang === "ko" ? "합계" : "Total"}</span>
               <span className="font-black text-2xl">&yen;{totalPrice.toLocaleString()}</span>
             </div>
           </div>
@@ -136,7 +136,7 @@ export function CartClient() {
               href={localize("/shop/checkout")}
               className="w-full block py-4 bg-black text-white text-center rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg active:scale-[0.98]"
             >
-              {lang === "zh" ? "前往结账 →" : "Proceed to Checkout \u2192"}
+              {lang === "zh" ? "前往结账 →" : lang === "ko" ? "결제로 이동 →" : "Proceed to Checkout \u2192"}
             </Link>
           ) : (
             <div className="space-y-3">
@@ -146,18 +146,18 @@ export function CartClient() {
               >
                 Login to Purchase
               </Link>
-              <p className="text-[10px] text-center text-gray-400">{lang === "zh" ? "登录或创建账户以完成购买" : "Login or create an account to complete your purchase"}</p>
+              <p className="text-[10px] text-center text-gray-400">{lang === "zh" ? "登录或创建账户以完成购买" : lang === "ko" ? "구매를 완료하려면 로그인하거나 계정을 만드세요" : "Login or create an account to complete your purchase"}</p>
             </div>
           )}
 
           <p className="text-[10px] text-center text-gray-400 uppercase tracking-widest font-bold mt-4">
-            {lang === "zh" ? "通过 Stripe 安全支付" : "Secure Payments via Stripe"}
+            {lang === "zh" ? "通过 Stripe 安全支付" : lang === "ko" ? "Stripe로 안전하게 결제" : "Secure Payments via Stripe"}
           </p>
         </div>
 
         <div className="text-center">
           <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors font-bold">
-            {lang === "zh" ? "← 继续购物" : "\u2190 Continue Shopping"}
+            {lang === "zh" ? "← 继续购物" : lang === "ko" ? "← 쇼핑 계속하기" : "\u2190 Continue Shopping"}
           </Link>
         </div>
       </div>

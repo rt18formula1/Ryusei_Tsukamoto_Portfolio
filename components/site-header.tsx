@@ -24,9 +24,9 @@ export function SiteHeader() {
     { href: "/disciplines/musician",      label: "Musician" },
     { href: "/disciplines/blogger",       label: "Blogger" },
     { href: "/disciplines/investor",      label: "Investor" },
-    { href: "/portfolio",                 label: tr(language, "ポートフォリオ全一覧", "All Portfolio", "全部作品") },
-    { href: "/profile",                   label: tr(language, "プロフィール", "Profile", "个人简介") },
-    { href: "/links",                     label: tr(language, "リンク一覧", "Links", "链接列表") },
+    { href: "/portfolio",                 label: tr(language, "ポートフォリオ全一覧", "All Portfolio", "全部作品", "포트폴리오 전체 목록") },
+    { href: "/profile",                   label: tr(language, "プロフィール", "Profile", "个人简介", "프로필") },
+    { href: "/links",                     label: tr(language, "リンク一覧", "Links", "链接列表", "링크 목록") },
   ];
 
   return (
@@ -63,7 +63,7 @@ export function SiteHeader() {
             Investor
           </Link>
           <Link href={localize("/portfolio")} className="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors border-l border-black/10 pl-6">
-            {language === "zh" ? "全部作品 →" : "All Works →"}
+            {language === "zh" ? "全部作品 →" : language === "ko" ? "전체 작품 →" : "All Works →"}
           </Link>
         </nav>
 

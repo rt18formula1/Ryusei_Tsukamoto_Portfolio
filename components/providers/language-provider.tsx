@@ -19,7 +19,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
   // The URL is the source of truth: /en/* is English, /zh/* is Simplified
-  // Chinese, everything else is Japanese. No localStorage preference
+  // Chinese, /ko/* is Korean, everything else is Japanese. No localStorage preference
   // overrides the URL.
   const language: Language = languageFromPathname(pathname);
 

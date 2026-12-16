@@ -71,6 +71,27 @@ const t = {
     backToShop: "返回商店",
     newRequest: "再次委托",
   },
+  ko: {
+    back: "숍으로 돌아가기",
+    title: "일러스트 커미션",
+    subtitle: "F1 오리지널 일러스트 맞춤 제작",
+    howTitle: "진행 순서",
+    steps: ["의뢰","확인","견적","승인","계약","제작","확인","결제","납품"],
+    loginPrompt: "커미션을 의뢰하려면 로그인이 필요합니다.",
+    loginBtn: "로그인하고 계속하기",
+    detailLabel: "의뢰 내용 *",
+    detailPlaceholder: "드라이버, 레이스, 스타일 등 원하는 일러스트를 적어 주세요",
+    budgetLabel: "예산(엔)",
+    budgetNote: "선택",
+    budgetPlaceholder: "예: 5000",
+    submit: "의뢰 전송하기",
+    submitting: "전송 중...",
+    successTitle: "의뢰를 접수했습니다!",
+    successBody: "커미션 의뢰 감사합니다. 내용을 확인한 뒤 며칠 이내에 연락드리겠습니다.",
+    mypage: "마이페이지 보기",
+    backToShop: "숍으로 돌아가기",
+    newRequest: "새로 의뢰하기",
+  },
 };
 
 export default function CommissionPage() {
@@ -99,7 +120,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容")); return; }
+    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요")); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

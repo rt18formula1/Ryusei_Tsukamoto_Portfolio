@@ -56,6 +56,18 @@ const SITE_COPY = {
     siteName: "塚本隆正作品集",
     locale: "zh_CN",
   },
+  ko: {
+    title: "츠카모토 류세이(Ryusei Tsukamoto) 포트폴리오｜개발·일러스트·음악·투자",
+    description:
+      "츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오 사이트입니다. 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 모았습니다.",
+    ogTitle: "츠카모토 류세이(Ryusei Tsukamoto) 포트폴리오",
+    ogDescription:
+      "츠카모토 류세이의 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 모은 포트폴리오 사이트입니다.",
+    twitterDescription:
+      "츠카모토 류세이의 개발·일러스트·음악·기사·투자 리서치 포트폴리오입니다.",
+    siteName: "츠카모토 류세이 포트폴리오",
+    locale: "ko_KR",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -76,6 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
           ja: basePath,
           en: pathInLanguage(basePath, "en"),
           "zh-CN": pathInLanguage(basePath, "zh"),
+          ko: pathInLanguage(basePath, "ko"),
           "x-default": basePath,
         },
       }
@@ -142,17 +155,20 @@ function jsonLdFor(language: Language) {
     ja: "塚本隆正ポートフォリオ",
     en: "Ryusei Tsukamoto Portfolio",
     zh: "塚本隆正作品集",
+    ko: "츠카모토 류세이 포트폴리오",
   }[language];
   const description = {
     ja: "塚本隆正（Ryusei Tsukamoto）の開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめたポートフォリオサイトです。",
     en: "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research.",
     zh: "塚本隆正（Ryusei Tsukamoto）的作品集网站，汇总开发项目、插画、音乐、文章与投资研究。",
+    ko: "츠카모토 류세이(Ryusei Tsukamoto)의 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 모은 포트폴리오 사이트입니다.",
   }[language];
   const personName = language === "en" ? "Ryusei Tsukamoto" : "塚本隆正";
   const knowsAbout = {
     ja: ["Web開発", "イラスト", "音楽", "投資リサーチ", "Formula 1"],
     en: ["Web development", "Illustration", "Music", "Investment research", "Formula 1"],
     zh: ["Web开发", "插画", "音乐", "投资研究", "Formula 1"],
+    ko: ["웹 개발", "일러스트", "음악", "투자 리서치", "Formula 1"],
   }[language];
   return {
     "@context": "https://schema.org",
@@ -161,7 +177,7 @@ function jsonLdFor(language: Language) {
         "@type": "WebSite",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#website",
         name: siteName,
-        alternateName: ["塚本隆正ポートフォリオ", "Ryusei Tsukamoto Portfolio", "塚本隆正作品集"].filter(
+        alternateName: ["塚本隆正ポートフォリオ", "Ryusei Tsukamoto Portfolio", "塚本隆正作品集", "츠카모토 류세이 포트폴리오"].filter(
           (name) => name !== siteName
         ),
         url: homeUrl,

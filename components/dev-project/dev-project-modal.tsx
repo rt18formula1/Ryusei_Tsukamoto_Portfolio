@@ -65,7 +65,7 @@ export function DevProjectModal({ project, isOpen, onClose }: DevProjectModalPro
           </div>
         );
       case "Highlight":
-        return <div key={block.id} className="bg-black text-white px-4 py-4 rounded-xl my-6 font-semibold text-xs sm:text-sm md:text-base leading-relaxed border-l-4 border-yellow-400">{block.content}</div>;
+        return <div key={block.id} className="bg-black text-white px-4 py-4 rounded-xl my-6 font-semibold text-xs sm:text-sm md:text-base leading-relaxed border-s-4 border-yellow-400">{block.content}</div>;
       default:
         return null;
     }
@@ -161,7 +161,7 @@ export function DevProjectModal({ project, isOpen, onClose }: DevProjectModalPro
               </section>
             )}
           </div>
-          <div className="lg:w-[300px] xl:w-[340px] shrink-0 px-4 md:px-6 lg:px-8 pb-8 md:pb-12 pt-0 lg:pt-12 lg:border-l border-black/8">
+          <div className="lg:w-[300px] xl:w-[340px] shrink-0 px-4 md:px-6 lg:px-8 pb-8 md:pb-12 pt-0 lg:pt-12 lg:border-s border-black/8">
             <div className="lg:sticky lg:top-20">
               <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-6 md:mb-8">Project Information</h3>
               <div className="space-y-6 md:space-y-8">
@@ -172,7 +172,7 @@ export function DevProjectModal({ project, isOpen, onClose }: DevProjectModalPro
                       {info.items.map((item, i) => (
                         <div key={i} className="flex justify-between items-start gap-2 md:gap-3">
                           <dt className="text-[11px] md:text-[12px] text-gray-500 font-medium shrink-0">{item.label}</dt>
-                          <dd className="text-[11px] md:text-[12px] font-bold text-black text-right">
+                          <dd className="text-[11px] md:text-[12px] font-bold text-black text-end">
                             {item.type === "Multiple Values" && Array.isArray(item.value) ? (
                               <span>{item.value.join(" / ")}</span>
                             ) : item.type === "URL" ? (

@@ -32,3 +32,8 @@ body { min-height: 100vh; }
 @media print {
   .screen-only { display: none !important; }
 }
+
+/* Arabic (RTL): letter-spacing breaks Arabic letter joining, so disable
+   tracking utilities; keep a readable Arabic font stack. */
+html[dir="rtl"] [class*="tracking-"] { letter-spacing: normal !important; }
+html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; }

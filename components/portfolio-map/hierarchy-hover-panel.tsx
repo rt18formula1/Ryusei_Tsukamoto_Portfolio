@@ -10,7 +10,7 @@ export function HierarchyHoverPanel({ discipline }: { discipline: Discipline | n
 
   return (
     <div
-      className="absolute bottom-0 left-0 right-0 z-10 max-h-[45%] overflow-y-auto border-t-2 bg-white/95 px-4 py-4 backdrop-blur-md sm:px-8 sm:py-5"
+      className="absolute bottom-0 start-0 end-0 z-10 max-h-[45%] overflow-y-auto border-t-2 bg-white/95 px-4 py-4 backdrop-blur-md sm:px-8 sm:py-5"
       style={{ borderTopColor: discipline.color }}
     >
       <div className="mx-auto max-w-3xl">
@@ -21,7 +21,7 @@ export function HierarchyHoverPanel({ discipline }: { discipline: Discipline | n
           </h3>
           <Link
             href={disciplineHref(discipline.id as DisciplineId)}
-            className="ml-auto text-[10px] font-bold uppercase tracking-widest text-black/40 hover:text-black"
+            className="ms-auto text-[10px] font-bold uppercase tracking-widest text-black/40 hover:text-black"
           >
             View all →
           </Link>
@@ -40,7 +40,7 @@ export function HierarchyHoverPanel({ discipline }: { discipline: Discipline | n
                   {activity.name}
                 </Link>
                 {activity.contents.length > 0 && (
-                  <ul className="mt-1.5 space-y-1 border-l border-black/10 pl-3">
+                  <ul className="mt-1.5 space-y-1 border-s border-black/10 ps-3">
                     {activity.contents.map((content) => (
                       <li key={content.id}>
                         <Link

@@ -24,9 +24,9 @@ export function SiteHeader() {
     { href: "/disciplines/musician",      label: "Musician" },
     { href: "/disciplines/blogger",       label: "Blogger" },
     { href: "/disciplines/investor",      label: "Investor" },
-    { href: "/portfolio",                 label: tr(language, "ポートフォリオ全一覧", "All Portfolio", "全部作品", "포트폴리오 전체 목록", "Todo el portafolio", "Tout le portfolio", "Gesamtes Portfolio", "Portfolio completo", "Portfólio completo", "Volledig portfolio") },
-    { href: "/profile",                   label: tr(language, "プロフィール", "Profile", "个人简介", "프로필", "Perfil", "Profil", "Profil", "Profilo", "Perfil", "Profiel") },
-    { href: "/links",                     label: tr(language, "リンク一覧", "Links", "链接列表", "링크 목록", "Enlaces", "Liens", "Links", "Link", "Links", "Links") },
+    { href: "/portfolio",                 label: tr(language, "ポートフォリオ全一覧", "All Portfolio", "全部作品", "포트폴리오 전체 목록", "Todo el portafolio", "Tout le portfolio", "Gesamtes Portfolio", "Portfolio completo", "Portfólio completo", "Volledig portfolio", "معرض الأعمال كاملًا") },
+    { href: "/profile",                   label: tr(language, "プロフィール", "Profile", "个人简介", "프로필", "Perfil", "Profil", "Profil", "Profilo", "Perfil", "Profiel", "الملف الشخصي") },
+    { href: "/links",                     label: tr(language, "リンク一覧", "Links", "链接列表", "링크 목록", "Enlaces", "Liens", "Links", "Link", "Links", "Links", "الروابط") },
   ];
 
   return (
@@ -62,8 +62,8 @@ export function SiteHeader() {
           <Link href={localize("/disciplines/investor")} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
             Investor
           </Link>
-          <Link href={localize("/portfolio")} className="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors border-l border-black/10 pl-6">
-            {language === "zh" ? "全部作品 →" : language === "ko" ? "전체 작품 →" : language === "es" ? "Todas las obras →" : language === "fr" ? "Toutes les œuvres →" : language === "de" ? "Alle Werke →" : language === "it" ? "Tutte le opere →" : language === "pt" ? "Todas as obras →" : language === "nl" ? "Alle werken →" : "All Works →"}
+          <Link href={localize("/portfolio")} className="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors border-s border-black/10 ps-6">
+            {language === "zh" ? "全部作品 →" : language === "ko" ? "전체 작품 →" : language === "es" ? "Todas las obras →" : language === "fr" ? "Toutes les œuvres →" : language === "de" ? "Alle Werke →" : language === "it" ? "Tutte le opere →" : language === "pt" ? "Todas as obras →" : language === "nl" ? "Alle werken →" : language === "ar" ? "جميع الأعمال ←" : "All Works →"}
           </Link>
         </nav>
 
@@ -103,7 +103,7 @@ export function SiteHeader() {
                     </span>
                   )}
                 </div>
-                <span className="text-gray-300 text-base">→</span>
+                <span className="inline-block text-gray-300 text-base rtl:-scale-x-100">→</span>
               </Link>
             ))}
           </nav>

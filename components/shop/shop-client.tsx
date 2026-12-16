@@ -77,8 +77,8 @@ export function ShopClient() {
       {/* Header */}
       <div className="flex items-start justify-between mb-10">
         <div>
-          <h1 className="text-4xl font-black tracking-tighter mb-1">{lang === "zh" ? "商店" : lang === "ko" ? "숍" : lang === "es" ? "Tienda" : lang === "fr" ? "Boutique" : lang === "de" ? "Shop" : lang === "it" ? "Shop" : lang === "pt" ? "Loja" : lang === "nl" ? "Winkel" : "Shop"}</h1>
-          <p className="text-gray-400 text-sm">{lang === "zh" ? "数字内容、周边商品与委托" : lang === "ko" ? "디지털 콘텐츠, 굿즈와 커미션" : lang === "es" ? "Contenido digital, productos y encargos" : lang === "fr" ? "Contenu numérique, produits et commandes" : lang === "de" ? "Digitale Inhalte, Produkte und Aufträge" : lang === "it" ? "Contenuti digitali, prodotti e commissioni" : lang === "pt" ? "Conteúdos digitais, produtos e encomendas" : lang === "nl" ? "Digitale inhoud, producten en opdrachten" : "Digital contents, goods &amp; commissions"}</p>
+          <h1 className="text-4xl font-black tracking-tighter mb-1">{lang === "zh" ? "商店" : lang === "ko" ? "숍" : lang === "es" ? "Tienda" : lang === "fr" ? "Boutique" : lang === "de" ? "Shop" : lang === "it" ? "Shop" : lang === "pt" ? "Loja" : lang === "nl" ? "Winkel" : lang === "ar" ? "المتجر" : "Shop"}</h1>
+          <p className="text-gray-400 text-sm">{lang === "zh" ? "数字内容、周边商品与委托" : lang === "ko" ? "디지털 콘텐츠, 굿즈와 커미션" : lang === "es" ? "Contenido digital, productos y encargos" : lang === "fr" ? "Contenu numérique, produits et commandes" : lang === "de" ? "Digitale Inhalte, Produkte und Aufträge" : lang === "it" ? "Contenuti digitali, prodotti e commissioni" : lang === "pt" ? "Conteúdos digitais, produtos e encomendas" : lang === "nl" ? "Digitale inhoud, producten en opdrachten" : lang === "ar" ? "محتوى رقمي ومنتجات وطلبات خاصة" : "Digital contents, goods &amp; commissions"}</p>
         </div>
         <div className="flex items-center gap-2">
           {user ? (
@@ -87,12 +87,12 @@ export function ShopClient() {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
-              {lang === "zh" ? "我的页面" : lang === "ko" ? "마이페이지" : lang === "es" ? "Mi página" : lang === "fr" ? "Mon compte" : lang === "de" ? "Mein Konto" : lang === "it" ? "Il mio account" : lang === "pt" ? "Minha página" : lang === "nl" ? "Mijn pagina" : "My Page"}
+              {lang === "zh" ? "我的页面" : lang === "ko" ? "마이페이지" : lang === "es" ? "Mi página" : lang === "fr" ? "Mon compte" : lang === "de" ? "Mein Konto" : lang === "it" ? "Il mio account" : lang === "pt" ? "Minha página" : lang === "nl" ? "Mijn pagina" : lang === "ar" ? "صفحتي" : "My Page"}
             </Link>
           ) : (
             <Link href={localize("/shop/auth/login")}
               className="px-3 py-2 border border-black/20 rounded-xl text-sm font-bold hover:border-black transition-all">
-              {lang === "zh" ? "登录" : lang === "ko" ? "로그인" : lang === "es" ? "Iniciar sesión" : lang === "fr" ? "Se connecter" : lang === "de" ? "Anmelden" : lang === "it" ? "Accedi" : lang === "pt" ? "Entrar" : lang === "nl" ? "Inloggen" : "Login"}
+              {lang === "zh" ? "登录" : lang === "ko" ? "로그인" : lang === "es" ? "Iniciar sesión" : lang === "fr" ? "Se connecter" : lang === "de" ? "Anmelden" : lang === "it" ? "Accedi" : lang === "pt" ? "Entrar" : lang === "nl" ? "Inloggen" : lang === "ar" ? "تسجيل الدخول" : "Login"}
             </Link>
           )}
           <Link href={localize("/shop/cart")}
@@ -100,9 +100,9 @@ export function ShopClient() {
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
-            {lang === "zh" ? "购物车" : lang === "ko" ? "장바구니" : lang === "es" ? "Carrito" : lang === "fr" ? "Panier" : lang === "de" ? "Warenkorb" : lang === "it" ? "Carrello" : lang === "pt" ? "Carrinho" : lang === "nl" ? "Winkelwagen" : "Cart"}
+            {lang === "zh" ? "购物车" : lang === "ko" ? "장바구니" : lang === "es" ? "Carrito" : lang === "fr" ? "Panier" : lang === "de" ? "Warenkorb" : lang === "it" ? "Carrello" : lang === "pt" ? "Carrinho" : lang === "nl" ? "Winkelwagen" : lang === "ar" ? "سلة التسوق" : "Cart"}
             {mounted && totalCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center">
+              <span className="absolute -top-1.5 -end-1.5 w-5 h-5 bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center">
                 {totalCount > 9 ? "9+" : totalCount}
               </span>
             )}
@@ -114,8 +114,8 @@ export function ShopClient() {
       <Link href={localize("/shop/commission")}
         className="flex items-center justify-between mb-8 bg-black text-white rounded-2xl px-6 py-4 hover:bg-gray-900 transition-colors group">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5">{lang === "zh" ? "插画委托" : lang === "ko" ? "일러스트 커미션" : lang === "es" ? "Encargo de ilustración" : lang === "fr" ? "Commande d'illustration" : lang === "de" ? "Illustrationsauftrag" : lang === "it" ? "Commissione di illustrazione" : lang === "pt" ? "Encomenda de ilustração" : lang === "nl" ? "Illustratieopdracht" : "Illustration Commission"}</p>
-          <h2 className="text-base font-black">{lang === "zh" ? "订制原创插画 →" : lang === "ko" ? "오리지널 일러스트 주문하기 →" : lang === "es" ? "Encargar una ilustración original →" : lang === "fr" ? "Commander une illustration originale →" : lang === "de" ? "Originalillustration beauftragen →" : lang === "it" ? "Commissiona un'illustrazione originale →" : lang === "pt" ? "Encomendar uma ilustração original →" : lang === "nl" ? "Bestel een originele illustratie →" : "Order Original Illustration \u2192"}</h2>
+          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5">{lang === "zh" ? "插画委托" : lang === "ko" ? "일러스트 커미션" : lang === "es" ? "Encargo de ilustración" : lang === "fr" ? "Commande d'illustration" : lang === "de" ? "Illustrationsauftrag" : lang === "it" ? "Commissione di illustrazione" : lang === "pt" ? "Encomenda de ilustração" : lang === "nl" ? "Illustratieopdracht" : lang === "ar" ? "طلب رسم" : "Illustration Commission"}</p>
+          <h2 className="text-base font-black">{lang === "zh" ? "订制原创插画 →" : lang === "ko" ? "오리지널 일러스트 주문하기 →" : lang === "es" ? "Encargar una ilustración original →" : lang === "fr" ? "Commander une illustration originale →" : lang === "de" ? "Originalillustration beauftragen →" : lang === "it" ? "Commissiona un'illustrazione originale →" : lang === "pt" ? "Encomendar uma ilustração original →" : lang === "nl" ? "Bestel een originele illustratie →" : lang === "ar" ? "طلب رسم أصلي ←" : "Order Original Illustration \u2192"}</h2>
         </div>
         <span className="text-2xl group-hover:translate-x-1 transition-transform">🏎️</span>
       </Link>
@@ -130,7 +130,7 @@ export function ShopClient() {
                 : "bg-white text-black border-black/15 hover:border-black/40"
             }`}>
             <span className="text-base leading-none">{f.icon}</span>
-            {lang === "zh" ? ({ all: "全部", digital: "数字", physical: "周边", skill: "技能" } as Record<string,string>)[f.value] ?? f.label : lang === "ko" ? ({ all: "전체", digital: "디지털", physical: "굿즈", skill: "스킬" } as Record<string,string>)[f.value] ?? f.label : lang === "es" ? ({ all: "Todo", digital: "Digital", physical: "Productos", skill: "Habilidad" } as Record<string,string>)[f.value] ?? f.label : lang === "fr" ? ({ all: "Tout", digital: "Numérique", physical: "Produits", skill: "Compétence" } as Record<string,string>)[f.value] ?? f.label : lang === "de" ? ({ all: "Alle", digital: "Digital", physical: "Produkte", skill: "Fähigkeit" } as Record<string,string>)[f.value] ?? f.label : lang === "it" ? ({ all: "Tutti", digital: "Digitale", physical: "Prodotti", skill: "Abilità" } as Record<string,string>)[f.value] ?? f.label : lang === "pt" ? ({ all: "Tudo", digital: "Digital", physical: "Produtos", skill: "Habilidade" } as Record<string,string>)[f.value] ?? f.label : lang === "nl" ? ({ all: "Alles", digital: "Digitaal", physical: "Producten", skill: "Vaardigheid" } as Record<string,string>)[f.value] ?? f.label : f.label}
+            {lang === "zh" ? ({ all: "全部", digital: "数字", physical: "周边", skill: "技能" } as Record<string,string>)[f.value] ?? f.label : lang === "ko" ? ({ all: "전체", digital: "디지털", physical: "굿즈", skill: "스킬" } as Record<string,string>)[f.value] ?? f.label : lang === "es" ? ({ all: "Todo", digital: "Digital", physical: "Productos", skill: "Habilidad" } as Record<string,string>)[f.value] ?? f.label : lang === "fr" ? ({ all: "Tout", digital: "Numérique", physical: "Produits", skill: "Compétence" } as Record<string,string>)[f.value] ?? f.label : lang === "de" ? ({ all: "Alle", digital: "Digital", physical: "Produkte", skill: "Fähigkeit" } as Record<string,string>)[f.value] ?? f.label : lang === "it" ? ({ all: "Tutti", digital: "Digitale", physical: "Prodotti", skill: "Abilità" } as Record<string,string>)[f.value] ?? f.label : lang === "pt" ? ({ all: "Tudo", digital: "Digital", physical: "Produtos", skill: "Habilidade" } as Record<string,string>)[f.value] ?? f.label : lang === "nl" ? ({ all: "Alles", digital: "Digitaal", physical: "Producten", skill: "Vaardigheid" } as Record<string,string>)[f.value] ?? f.label  : lang === "ar" ? ({ all: "الكل", digital: "رقمي", physical: "منتجات", skill: "مهارة" } as Record<string,string>)[f.value] ?? f.label: f.label}
           </button>
         ))}
       </div>
@@ -149,8 +149,8 @@ export function ShopClient() {
       ) : products.length === 0 ? (
         <div className="text-center py-24 text-gray-400">
           <p className="text-4xl mb-4">🏁</p>
-          <p className="font-bold text-lg mb-2">{lang === "zh" ? "即将上架" : lang === "ko" ? "곧 출시" : lang === "es" ? "Próximamente" : lang === "fr" ? "Bientôt disponible" : lang === "de" ? "Demnächst verfügbar" : lang === "it" ? "Prossimamente" : lang === "pt" ? "Em breve" : lang === "nl" ? "Binnenkort" : "Coming soon"}</p>
-          <p className="text-sm">{lang === "zh" ? "商品即将上架。" : lang === "ko" ? "상품이 곧 출시됩니다." : lang === "es" ? "Los productos estarán disponibles próximamente." : lang === "fr" ? "Les produits seront bientôt disponibles." : lang === "de" ? "Die Produkte sind bald verfügbar." : lang === "it" ? "I prodotti saranno presto disponibili." : lang === "pt" ? "Os produtos estarão disponíveis em breve." : lang === "nl" ? "De producten zijn binnenkort beschikbaar." : "Products will be available soon."}</p>
+          <p className="font-bold text-lg mb-2">{lang === "zh" ? "即将上架" : lang === "ko" ? "곧 출시" : lang === "es" ? "Próximamente" : lang === "fr" ? "Bientôt disponible" : lang === "de" ? "Demnächst verfügbar" : lang === "it" ? "Prossimamente" : lang === "pt" ? "Em breve" : lang === "nl" ? "Binnenkort" : lang === "ar" ? "قريبًا" : "Coming soon"}</p>
+          <p className="text-sm">{lang === "zh" ? "商品即将上架。" : lang === "ko" ? "상품이 곧 출시됩니다." : lang === "es" ? "Los productos estarán disponibles próximamente." : lang === "fr" ? "Les produits seront bientôt disponibles." : lang === "de" ? "Die Produkte sind bald verfügbar." : lang === "it" ? "I prodotti saranno presto disponibili." : lang === "pt" ? "Os produtos estarão disponíveis em breve." : lang === "nl" ? "De producten zijn binnenkort beschikbaar." : lang === "ar" ? "ستتوفر المنتجات قريبًا." : "Products will be available soon."}</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -165,12 +165,12 @@ export function ShopClient() {
                     {(product.type || "item").toUpperCase()}
                   </div>
                 )}
-                <span className={`absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${TYPE_COLORS[product.type] || "bg-gray-100 text-gray-700"}`}>
-                  {lang === "zh" ? ({ digital: "数字", physical: "周边", skill: "技能" } as Record<string,string>)[product.type] ?? product.type : lang === "ko" ? ({ digital: "디지털", physical: "굿즈", skill: "스킬" } as Record<string,string>)[product.type] ?? product.type : lang === "es" ? ({ digital: "Digital", physical: "Productos", skill: "Habilidad" } as Record<string,string>)[product.type] ?? product.type : lang === "fr" ? ({ digital: "Numérique", physical: "Produits", skill: "Compétence" } as Record<string,string>)[product.type] ?? product.type : lang === "de" ? ({ digital: "Digital", physical: "Produkte", skill: "Fähigkeit" } as Record<string,string>)[product.type] ?? product.type : lang === "it" ? ({ digital: "Digitale", physical: "Prodotti", skill: "Abilità" } as Record<string,string>)[product.type] ?? product.type : lang === "pt" ? ({ digital: "Digital", physical: "Produtos", skill: "Habilidade" } as Record<string,string>)[product.type] ?? product.type : lang === "nl" ? ({ digital: "Digitaal", physical: "Producten", skill: "Vaardigheid" } as Record<string,string>)[product.type] ?? product.type : TYPE_LABELS[product.type] || product.type}
+                <span className={`absolute top-2 start-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${TYPE_COLORS[product.type] || "bg-gray-100 text-gray-700"}`}>
+                  {lang === "zh" ? ({ digital: "数字", physical: "周边", skill: "技能" } as Record<string,string>)[product.type] ?? product.type : lang === "ko" ? ({ digital: "디지털", physical: "굿즈", skill: "스킬" } as Record<string,string>)[product.type] ?? product.type : lang === "es" ? ({ digital: "Digital", physical: "Productos", skill: "Habilidad" } as Record<string,string>)[product.type] ?? product.type : lang === "fr" ? ({ digital: "Numérique", physical: "Produits", skill: "Compétence" } as Record<string,string>)[product.type] ?? product.type : lang === "de" ? ({ digital: "Digital", physical: "Produkte", skill: "Fähigkeit" } as Record<string,string>)[product.type] ?? product.type : lang === "it" ? ({ digital: "Digitale", physical: "Prodotti", skill: "Abilità" } as Record<string,string>)[product.type] ?? product.type : lang === "pt" ? ({ digital: "Digital", physical: "Produtos", skill: "Habilidade" } as Record<string,string>)[product.type] ?? product.type : lang === "nl" ? ({ digital: "Digitaal", physical: "Producten", skill: "Vaardigheid" } as Record<string,string>)[product.type] ?? product.type  : lang === "ar" ? ({ digital: "رقمي", physical: "منتجات", skill: "مهارة" } as Record<string,string>)[product.type] ?? product.type: TYPE_LABELS[product.type] || product.type}
                 </span>
                 {product.status === "sold_out" && (
                   <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <span className="text-white font-black text-xs tracking-widest">{lang === "zh" ? "已售罄" : lang === "ko" ? "품절" : lang === "es" ? "AGOTADO" : lang === "fr" ? "ÉPUISÉ" : lang === "de" ? "AUSVERKAUFT" : lang === "it" ? "ESAURITO" : lang === "pt" ? "ESGOTADO" : lang === "nl" ? "UITVERKOCHT" : "SOLD OUT"}</span>
+                    <span className="text-white font-black text-xs tracking-widest">{lang === "zh" ? "已售罄" : lang === "ko" ? "품절" : lang === "es" ? "AGOTADO" : lang === "fr" ? "ÉPUISÉ" : lang === "de" ? "AUSVERKAUFT" : lang === "it" ? "ESAURITO" : lang === "pt" ? "ESGOTADO" : lang === "nl" ? "UITVERKOCHT" : lang === "ar" ? "نفدت الكمية" : "SOLD OUT"}</span>
                   </div>
                 )}
               </div>
@@ -184,10 +184,10 @@ export function ShopClient() {
       )}
 
       <div className="mt-16 pt-8 border-t border-black/10 text-center">
-        <p className="text-sm text-gray-500 mb-3">{lang === "zh" ? "如有任何问题，欢迎联系我们" : lang === "ko" ? "궁금한 점이 있으면 편하게 문의해 주세요" : lang === "es" ? "No dudes en contactarnos si tienes alguna pregunta" : lang === "fr" ? "N'hésitez pas à nous contacter si vous avez des questions" : lang === "de" ? "Zögern Sie nicht, uns bei Fragen zu kontaktieren" : lang === "it" ? "Non esitare a contattarci per qualsiasi domanda" : lang === "pt" ? "Não hesite em falar conosco para qualquer pergunta" : lang === "nl" ? "Neem gerust contact met ons op als je vragen hebt" : "Feel free to contact us with any questions"}</p>
+        <p className="text-sm text-gray-500 mb-3">{lang === "zh" ? "如有任何问题，欢迎联系我们" : lang === "ko" ? "궁금한 점이 있으면 편하게 문의해 주세요" : lang === "es" ? "No dudes en contactarnos si tienes alguna pregunta" : lang === "fr" ? "N'hésitez pas à nous contacter si vous avez des questions" : lang === "de" ? "Zögern Sie nicht, uns bei Fragen zu kontaktieren" : lang === "it" ? "Non esitare a contattarci per qualsiasi domanda" : lang === "pt" ? "Não hesite em falar conosco para qualquer pergunta" : lang === "nl" ? "Neem gerust contact met ons op als je vragen hebt" : lang === "ar" ? "لا تتردد في التواصل معنا إذا كانت لديك أي أسئلة" : "Feel free to contact us with any questions"}</p>
         <Link href={localize("/shop/inquiry")}
           className="inline-block px-6 py-3 border border-black rounded-full text-sm font-bold hover:bg-black hover:text-white transition-colors">
-          {lang === "zh" ? "联系我们" : lang === "ko" ? "문의하기" : lang === "es" ? "Contacto" : lang === "fr" ? "Contact" : lang === "de" ? "Kontakt" : lang === "it" ? "Contatti" : lang === "pt" ? "Contacto" : lang === "nl" ? "Contact" : "Contact"}
+          {lang === "zh" ? "联系我们" : lang === "ko" ? "문의하기" : lang === "es" ? "Contacto" : lang === "fr" ? "Contact" : lang === "de" ? "Kontakt" : lang === "it" ? "Contatti" : lang === "pt" ? "Contacto" : lang === "nl" ? "Contact" : lang === "ar" ? "تواصل" : "Contact"}
         </Link>
       </div>
     </div>

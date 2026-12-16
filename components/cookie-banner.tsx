@@ -175,6 +175,22 @@ const COPY = {
     notePrefix: "Je kunt deze instelling op elk moment wijzigen. Zie ons ",
     noteLink: "Privacybeleid",
     noteSuffix: " voor meer details.",
+  }, ar: {
+    title: "حول ملفات تعريف الارتباط",
+    body: "يستخدم هذا الموقع ملفات تعريف الارتباط، مثل ملفات Google Analytics، لتحليل حركة الزيارات وتحسين تجربتك. وبموافقتك يمكننا تقديم أفضل تجربة ممكنة.",
+    accept: "قبول الكل",
+    reject: "رفض",
+    detail: "التفاصيل ←",
+    detailTitle: "إعدادات ملفات تعريف الارتباط",
+    back: "رجوع →",
+    essential: "ملفات تعريف الارتباط الأساسية",
+    alwaysOn: "مفعّلة دائمًا",
+    essentialBody: "ضرورية للوظائف الأساسية للموقع، مثل البقاء مسجلًا للدخول.",
+    analytics: "ملفات تعريف الارتباط التحليلية",
+    analyticsBody: "تُستخدم لفهم حركة الزيارات وتحسين الخدمة. ولا تُجمع أي معلومات تحدد هوية الأفراد.",
+    notePrefix: "يمكنك تغيير هذا الإعداد في أي وقت. راجع ",
+    noteLink: "سياسة الخصوصية",
+    noteSuffix: " لمزيد من التفاصيل.",
   }} as const;
 
 export function CookieBanner() {
@@ -203,7 +219,7 @@ export function CookieBanner() {
   if (!mounted || consent !== null) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6">
+    <div className="fixed bottom-0 start-0 end-0 z-50 p-4 md:p-6">
       <div className="max-w-2xl mx-auto bg-white border border-black/10 rounded-2xl shadow-2xl overflow-hidden">
         {!showDetail ? (
           // Main banner

@@ -200,7 +200,7 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                     .filter((s) => ["Qualifying", "Sprint", "Race"].some((label) => s.session_name.toLowerCase().includes(label.toLowerCase())))
                     .map((session) => (
                       <tr key={session.session_key} className="border-b last:border-0">
-                        <td className="py-2 pr-3">{session.session_name}</td>
+                        <td className="py-2 pe-3">{session.session_name}</td>
                         <td className="py-2">{toJapanTime(session.date_start, session.gmt_offset || meeting?.gmt_offset)}</td>
                       </tr>
                     ))}
@@ -231,9 +231,9 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                 <table className="w-full text-sm">
                   <thead className="bg-gray-50">
                     <tr>
-                      <th className="text-left px-2 py-1">Pos</th>
-                      <th className="text-left px-2 py-1">Driver</th>
-                      <th className="text-left px-2 py-1">Team</th>
+                      <th className="text-start px-2 py-1">Pos</th>
+                      <th className="text-start px-2 py-1">Driver</th>
+                      <th className="text-start px-2 py-1">Team</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -252,7 +252,7 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                   </tbody>
                 </table>
               ) : (
-                <div className="py-6 text-center text-sm text-gray-500">{language === "es" ? "Sin resultados" : language === "fr" ? "Aucun résultat" : language === "de" ? "Keine Ergebnisse" : language === "it" ? "Nessun risultato" : language === "pt" ? "Sem resultados" : language === "nl" ? "Geen resultaten" : "結果なし"}</div>
+                <div className="py-6 text-center text-sm text-gray-500">{language === "es" ? "Sin resultados" : language === "fr" ? "Aucun résultat" : language === "de" ? "Keine Ergebnisse" : language === "it" ? "Nessun risultato" : language === "pt" ? "Sem resultados" : language === "nl" ? "Geen resultaten" : language === "ar" ? "لا توجد نتائج" : "結果なし"}</div>
               )}
             </div>
           </section>
@@ -267,7 +267,7 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                 }}
                 className="px-3 py-1.5 text-sm border rounded hover:bg-gray-50"
               >
-                {language === "es" ? "Copiar TEXT" : language === "fr" ? "Copier le TEXT" : language === "de" ? "TEXT kopieren" : language === "it" ? "Copia il TEXT" : language === "pt" ? "Copiar TEXT" : language === "nl" ? "TEXT kopiëren" : "TEXT コピー"}
+                {language === "es" ? "Copiar TEXT" : language === "fr" ? "Copier le TEXT" : language === "de" ? "TEXT kopieren" : language === "it" ? "Copia il TEXT" : language === "pt" ? "Copiar TEXT" : language === "nl" ? "TEXT kopiëren" : language === "ar" ? "نسخ TEXT" : "TEXT コピー"}
               </button>
               <button
                 onClick={() => {
@@ -276,18 +276,18 @@ export default function OpenF1RoundModal({ year, round, raceName, onClose }: Ope
                 }}
                 className="px-3 py-1.5 text-sm border rounded hover:bg-gray-50"
               >
-                {language === "es" ? "Copiar HTML" : language === "fr" ? "Copier le HTML" : language === "de" ? "HTML kopieren" : language === "it" ? "Copia l'HTML" : language === "pt" ? "Copiar HTML" : language === "nl" ? "HTML kopiëren" : "HTML コピー"}
+                {language === "es" ? "Copiar HTML" : language === "fr" ? "Copier le HTML" : language === "de" ? "HTML kopieren" : language === "it" ? "Copia l'HTML" : language === "pt" ? "Copiar HTML" : language === "nl" ? "HTML kopiëren" : language === "ar" ? "نسخ HTML" : "HTML コピー"}
               </button>
             </div>
             {copied && <p className="mt-1 text-xs text-gray-500">Copied: {copied}</p>}
           </section>
 
           <section className="pt-2">
-            <h3 className="font-semibold text-sm mb-2">{language === "es" ? "Notas de resultados" : language === "fr" ? "Notes de résultats" : language === "de" ? "Ergebnisnotizen" : language === "it" ? "Note sui risultati" : language === "pt" ? "Notas dos resultados" : language === "nl" ? "Notities bij de resultaten" : "結果ノート"}</h3>
-            <ul className="list-disc pl-5 text-sm text-gray-600 space-y-1">
+            <h3 className="font-semibold text-sm mb-2">{language === "es" ? "Notas de resultados" : language === "fr" ? "Notes de résultats" : language === "de" ? "Ergebnisnotizen" : language === "it" ? "Note sui risultati" : language === "pt" ? "Notas dos resultados" : language === "nl" ? "Notities bij de resultaten" : language === "ar" ? "ملاحظات النتائج" : "結果ノート"}</h3>
+            <ul className="list-disc ps-5 text-sm text-gray-600 space-y-1">
               <li>Source: OpenF1 v1 (no auth)</li>
               <li>{year} Round {round}</li>
-              <li>{language === "es" ? "En el futuro, al guardar OGP/JPEG, renderizar htmlPayload en modo headless" : language === "fr" ? "À l'avenir, lors de l'enregistrement OGP/JPEG, rendre htmlPayload en mode headless" : language === "de" ? "Künftig beim Speichern von OGP/JPEG htmlPayload im Headless-Modus rendern" : language === "it" ? "In futuro, al salvataggio di OGP/JPEG, renderizzare htmlPayload in modalità headless" : language === "pt" ? "No futuro, ao guardar OGP/JPEG, renderizar htmlPayload em modo headless" : language === "nl" ? "In de toekomst htmlPayload headless renderen bij het opslaan als OGP/JPEG" : "将来的に OGP/JPEG 保存時は htmlPayload を headless 描画へ"}</li>
+              <li>{language === "es" ? "En el futuro, al guardar OGP/JPEG, renderizar htmlPayload en modo headless" : language === "fr" ? "À l'avenir, lors de l'enregistrement OGP/JPEG, rendre htmlPayload en mode headless" : language === "de" ? "Künftig beim Speichern von OGP/JPEG htmlPayload im Headless-Modus rendern" : language === "it" ? "In futuro, al salvataggio di OGP/JPEG, renderizzare htmlPayload in modalità headless" : language === "pt" ? "No futuro, ao guardar OGP/JPEG, renderizar htmlPayload em modo headless" : language === "nl" ? "In de toekomst htmlPayload headless renderen bij het opslaan als OGP/JPEG" : language === "ar" ? "في المستقبل، عرض htmlPayload دون واجهة عند الحفظ بصيغة OGP/JPEG" : "将来的に OGP/JPEG 保存時は htmlPayload を headless 描画へ"}</li>
             </ul>
           </section>
         </div>

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Language, TranslationKey } from "@/lib/i18n";
-import { counterpartPath, HTML_LANG, languageFromPathname, languageHome, localizedPath, translations } from "@/lib/i18n";
+import { counterpartPath, HTML_LANG, isRtlLanguage, languageFromPathname, languageHome, localizedPath, translations } from "@/lib/i18n";
 
 type LanguageContextValue = {
   language: Language;
@@ -19,7 +19,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
   // The URL is the source of truth: /en/* is English, /zh/* is Simplified
-  // Chinese, /ko/* is Korean, everything else is Japanese. No localStorage preference
+  // Chinese, /ko/* is Korean, /ar/* is Arabic (RTL), everything else is Japanese.
+  // No localStorage preference
   // overrides the URL.
   const language: Language = languageFromPathname(pathname);
 
@@ -39,6 +40,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = HTML_LANG[language];
+    document.documentElement.dir = isRtlLanguage(language) ? "rtl" : "ltr";
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(() => {

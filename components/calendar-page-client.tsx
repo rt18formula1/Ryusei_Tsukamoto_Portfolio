@@ -28,6 +28,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
   const it = language === "it";
   const pt = language === "pt";
   const nl = language === "nl";
+  const ar = language === "ar";
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<DbEvent | null>(null);
 
@@ -55,14 +56,14 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
         <header className="mb-6 md:mb-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 mb-6 md:mb-8">
             <div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tighter">{zh ? "日历" : ko ? "캘린더" : es ? "Calendario" : fr ? "Calendrier" : de ? "Kalender" : it ? "Calendario" : pt ? "Calendário" : nl ? "Kalender" : "Calendar"}</h1>
+              <h1 className="text-3xl md:text-5xl font-black tracking-tighter">{zh ? "日历" : ko ? "캘린더" : es ? "Calendario" : fr ? "Calendrier" : de ? "Kalender" : it ? "Calendario" : pt ? "Calendário" : nl ? "Kalender" : ar ? "التقويم" : "Calendar"}</h1>
             </div>
             <div className="flex flex-wrap gap-4">
               <a
                 href="/api/calendar/export"
                 className="px-6 py-3 bg-black text-white rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl"
               >
-                {zh ? "同步到我的日历（iCal）" : ko ? "내 캘린더에 동기화(iCal)" : es ? "Sincronizar con mi calendario (iCal)" : fr ? "Synchroniser avec mon calendrier (iCal)" : de ? "Mit meinem Kalender synchronisieren (iCal)" : it ? "Sincronizza con il mio calendario (iCal)" : pt ? "Sincronizar com o meu calendário (iCal)" : nl ? "Synchroniseren met mijn kalender (iCal)" : "Sync to My Calendar (iCal)"}
+                {zh ? "同步到我的日历（iCal）" : ko ? "내 캘린더에 동기화(iCal)" : es ? "Sincronizar con mi calendario (iCal)" : fr ? "Synchroniser avec mon calendrier (iCal)" : de ? "Mit meinem Kalender synchronisieren (iCal)" : it ? "Sincronizza con il mio calendario (iCal)" : pt ? "Sincronizar com o meu calendário (iCal)" : nl ? "Synchroniseren met mijn kalender (iCal)" : ar ? "المزامنة مع تقويمي (iCal)" : "Sync to My Calendar (iCal)"}
               </a>
             </div>
           </div>
@@ -74,13 +75,13 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
               {format(currentDate, "MMMM yyyy")}
             </h2>
             <div className="flex gap-2">
-              <button onClick={prevMonth} className="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-black/10 hover:bg-black hover:text-white transition-all font-bold">←</button>
-              <button onClick={nextMonth} className="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-black/10 hover:bg-black hover:text-white transition-all font-bold">→</button>
+              <button onClick={prevMonth} className="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-black/10 hover:bg-black hover:text-white transition-all font-bold rtl:-scale-x-100">←</button>
+              <button onClick={nextMonth} className="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-black/10 hover:bg-black hover:text-white transition-all font-bold rtl:-scale-x-100">→</button>
             </div>
           </div>
 
           <div className="grid grid-cols-7 border-b border-black/10 bg-white">
-            {(zh ? ["周日", "周一", "周二", "周三", "周四", "周五", "周六"] : ko ? ["일", "월", "화", "수", "목", "금", "토"] : es ? ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"] : fr ? ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"] : de ? ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"] : it ? ["dom", "lun", "mar", "mer", "gio", "ven", "sab"] : pt ? ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"] : nl ? ["zo", "ma", "di", "wo", "do", "vr", "za"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]).map((day) => (
+            {(zh ? ["周日", "周一", "周二", "周三", "周四", "周五", "周六"] : ko ? ["일", "월", "화", "수", "목", "금", "토"] : es ? ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"] : fr ? ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"] : de ? ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"] : it ? ["dom", "lun", "mar", "mer", "gio", "ven", "sab"] : pt ? ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"] : nl ? ["zo", "ma", "di", "wo", "do", "vr", "za"] : ar ? ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]).map((day) => (
               <div key={day} className="py-4 text-center text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">{day}</div>
             ))}
           </div>
@@ -106,7 +107,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                       <button
                         key={event.id}
                         onClick={() => setSelectedEvent(event)}
-                        className={`w-full text-left text-[9px] font-black p-1.5 rounded-lg truncate border transition-all ${
+                        className={`w-full text-start text-[9px] font-black p-1.5 rounded-lg truncate border transition-all ${
                           event.source === 'google' 
                             ? 'bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-100' 
                             : 'bg-black text-white border-black hover:bg-gray-800'
@@ -139,9 +140,9 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
               <div className="p-8 md:p-12">
                 <div className="flex justify-between items-start mb-8">
                   <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${selectedEvent.source === 'google' ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-500'}`}>
-                    {selectedEvent.source === 'google' ? (zh ? '比赛日程' : ko ? '레이스 일정' : es ? "Calendario de carreras" : fr ? "Calendrier des courses" : de ? "Rennkalender" : it ? "Calendario delle gare" : pt ? "Calendário de corridas" : nl ? "Racekalender" : 'Race Schedule') : (zh ? '活动' : ko ? '이벤트' : es ? "Evento" : fr ? "Événement" : de ? "Veranstaltung" : it ? "Evento" : pt ? "Evento" : nl ? "Evenement" : 'Event')}
+                    {selectedEvent.source === 'google' ? (zh ? '比赛日程' : ko ? '레이스 일정' : es ? "Calendario de carreras" : fr ? "Calendrier des courses" : de ? "Rennkalender" : it ? "Calendario delle gare" : pt ? "Calendário de corridas" : nl ? "Racekalender" : ar ? "جدول السباقات" : 'Race Schedule') : (zh ? '活动' : ko ? '이벤트' : es ? "Evento" : fr ? "Événement" : de ? "Veranstaltung" : it ? "Evento" : pt ? "Evento" : nl ? "Evenement" : ar ? "فعالية" : 'Event')}
                   </span>
-                  <button onClick={() => setSelectedEvent(null)} className="text-gray-400 hover:text-black text-2xl p-2 -mr-2 -mt-2 transition-colors">✕</button>
+                  <button onClick={() => setSelectedEvent(null)} className="text-gray-400 hover:text-black text-2xl p-2 -me-2 -mt-2 transition-colors">✕</button>
                 </div>
                 
                 <h3 className="text-3xl md:text-4xl font-black tracking-tighter mb-8 leading-tight">
@@ -152,7 +153,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                   <div className="flex items-start gap-5">
                     <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-xl shrink-0">📅</div>
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{zh ? "日期与时间" : ko ? "날짜와 시간" : es ? "Fecha y hora" : fr ? "Date et heure" : de ? "Datum und Uhrzeit" : it ? "Data e ora" : pt ? "Data e hora" : nl ? "Datum en tijd" : "Date & Time"}</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{zh ? "日期与时间" : ko ? "날짜와 시간" : es ? "Fecha y hora" : fr ? "Date et heure" : de ? "Datum und Uhrzeit" : it ? "Data e ora" : pt ? "Data e hora" : nl ? "Datum en tijd" : ar ? "التاريخ والوقت" : "Date & Time"}</p>
                       <p className="font-bold text-lg">
                         {format(new Date(selectedEvent.start_time), "MMMM d, yyyy @ HH:mm")}
                       </p>
@@ -163,7 +164,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                     <div className="flex items-start gap-5">
                       <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-xl shrink-0">📍</div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{zh ? "地点" : ko ? "장소" : es ? "Lugar" : fr ? "Lieu" : de ? "Ort" : it ? "Luogo" : pt ? "Local" : nl ? "Locatie" : "Location"}</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{zh ? "地点" : ko ? "장소" : es ? "Lugar" : fr ? "Lieu" : de ? "Ort" : it ? "Luogo" : pt ? "Local" : nl ? "Locatie" : ar ? "المكان" : "Location"}</p>
                         <p className="font-bold text-lg">{selectedEvent.location}</p>
                       </div>
                     </div>
@@ -171,7 +172,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
 
                   {selectedEvent.description && (
                     <div className="pt-8 border-t border-black/5">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">{zh ? "详情" : ko ? "상세" : es ? "Detalles" : fr ? "Détails" : de ? "Details" : it ? "Dettagli" : pt ? "Detalhes" : nl ? "Details" : "Details"}</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">{zh ? "详情" : ko ? "상세" : es ? "Detalles" : fr ? "Détails" : de ? "Details" : it ? "Dettagli" : pt ? "Detalhes" : nl ? "Details" : ar ? "التفاصيل" : "Details"}</p>
                       <div className="text-sm text-gray-600 leading-relaxed font-medium whitespace-pre-wrap break-words">
                         {selectedEvent.description}
                       </div>
@@ -186,7 +187,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                 onClick={() => setSelectedEvent(null)}
                 className="w-full py-4 bg-black text-white font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:bg-gray-800 transition-all shadow-xl"
               >
-                {zh ? "关闭详情" : ko ? "상세 닫기" : es ? "Cerrar detalles" : fr ? "Fermer les détails" : de ? "Details schließen" : it ? "Chiudi i dettagli" : pt ? "Fechar detalhes" : nl ? "Details sluiten" : "Close Details"}
+                {zh ? "关闭详情" : ko ? "상세 닫기" : es ? "Cerrar detalles" : fr ? "Fermer les détails" : de ? "Details schließen" : it ? "Chiudi i dettagli" : pt ? "Fechar detalhes" : nl ? "Details sluiten" : ar ? "إغلاق التفاصيل" : "Close Details"}
               </button>
             </div>
           </div>

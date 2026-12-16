@@ -205,6 +205,25 @@ const t = {
     send: "Resetlink versturen",
     sending: "Versturen...",
     errCredentials: "Onjuist e-mailadres of wachtwoord.",
+  }, ar: {
+    back: "العودة إلى المتجر",
+    title: "تسجيل الدخول",
+    sub: "سجّل الدخول إلى حسابك",
+    email: "البريد الإلكتروني",
+    password: "كلمة المرور",
+    forgot: "هل نسيت كلمة المرور؟",
+    signIn: "تسجيل الدخول",
+    signingIn: "جارٍ تسجيل الدخول...",
+    noAccount: "ليس لديك حساب؟",
+    createOne: "أنشئ حسابًا",
+    resetTitle: "إعادة تعيين كلمة المرور",
+    resetSub: "أدخل بريدك الإلكتروني لتلقي رابط إعادة التعيين",
+    backToLogin: "العودة إلى تسجيل الدخول",
+    resetSent: "تم إرسال رابط إعادة التعيين!",
+    checkInbox: "تحقق من بريدك الوارد.",
+    send: "إرسال رابط إعادة التعيين",
+    sending: "جارٍ الإرسال...",
+    errCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   }};
 
 function LoginForm() {

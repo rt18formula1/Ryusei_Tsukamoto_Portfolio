@@ -43,12 +43,12 @@ export default async function CalendarPage() {
   return (
     <div>
       <CalendarPageClient initialEvents={allEvents} />
-      <div className="max-w-6xl mx-auto px-4 pb-8 text-right">
+      <div className="max-w-6xl mx-auto px-4 pb-8 text-end">
         <Link
           href="/f1-database?tab=schedule"
           className="text-xs font-bold text-blue-500 hover:underline"
         >
-          → F1 DB で詳細スケジュールを見る / View detailed schedule in F1 DB / 在 F1 数据库查看详细赛程 / F1 DB에서 상세 스케줄 보기 / Ver el calendario detallado en la base de datos F1 / Voir le calendrier détaillé dans la base de données F1 / Detaillierten Kalender in der F1-Datenbank ansehen / Vedi il calendario dettagliato nel database F1
+          → F1 DB で詳細スケジュールを見る / View detailed schedule in F1 DB / 在 F1 数据库查看详细赛程 / F1 DB에서 상세 스케줄 보기 / Ver el calendario detallado en la base de datos F1 / Voir le calendrier détaillé dans la base de données F1 / Detaillierten Kalender in der F1-Datenbank ansehen / Vedi il calendario dettagliato nel database F1 / Ver o calendário detalhado na base de dados F1 / Bekijk de gedetailleerde kalender in de F1-database / عرض الجدول التفصيلي في قاعدة بيانات F1
         </Link>
       </div>
     </div>

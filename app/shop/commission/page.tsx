@@ -215,6 +215,26 @@ const t = {
     mypage: "Mijn pagina bekijken",
     backToShop: "Terug naar winkel",
     newRequest: "Nog een opdracht versturen",
+  }, ar: {
+    back: "العودة إلى المتجر",
+    title: "طلب رسم",
+    subtitle: "رسوم F1 أصلية حسب الطلب",
+    howTitle: "كيف يعمل",
+    steps: ["الطلب","المراجعة","عرض السعر","الموافقة","الاتفاق","الإنتاج","التحقق","الدفع","التسليم"],
+    loginPrompt: "سجّل الدخول لإرسال طلب رسم.",
+    loginBtn: "سجّل الدخول للمتابعة",
+    detailLabel: "تفاصيل الطلب *",
+    detailPlaceholder: "صِف طلبك: السائق، السباق، الأسلوب، إلخ.",
+    budgetLabel: "الميزانية (JPY)",
+    budgetNote: "اختياري",
+    budgetPlaceholder: "مثال: 5000",
+    submit: "إرسال الطلب",
+    submitting: "جارٍ الإرسال...",
+    successTitle: "تم إرسال الطلب!",
+    successBody: "شكرًا لطلبك. سنراجعه ونرد عليك خلال بضعة أيام.",
+    mypage: "عرض صفحتي",
+    backToShop: "العودة إلى المتجر",
+    newRequest: "إرسال طلب آخر",
   }};
 
 export default function CommissionPage() {
@@ -243,7 +263,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor", "Veuillez décrire votre commande", "Bitte beschreiben Sie Ihren Auftrag", "Descrivi la tua commissione", "Descreva o seu pedido", "Beschrijf je aanvraag")); return; }
+    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor", "Veuillez décrire votre commande", "Bitte beschreiben Sie Ihren Auftrag", "Descrivi la tua commissione", "Descreva o seu pedido", "Beschrijf je aanvraag", "يرجى وصف طلبك")); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

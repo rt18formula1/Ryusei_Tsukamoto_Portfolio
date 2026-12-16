@@ -28,7 +28,7 @@ function iconForLink(link: LinktreeLink) {
 
 function TrackableLink({ link }: { link: LinktreeLink }) {
   return (
-    <a href={`/go/${link.slug}`} className="group flex min-h-14 items-center gap-3 rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-black/30 hover:shadow-lg">
+    <a href={`/go/${link.slug}`} className="group flex min-h-14 items-center gap-3 rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-start shadow-sm transition hover:-translate-y-0.5 hover:border-black/30 hover:shadow-lg">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-black/[.04] p-2"><img src={iconForLink(link)} alt="" className="h-full w-full object-contain" /></span>
       <span className="min-w-0 flex-1 truncate text-sm font-bold tracking-tight">{link.title}</span>
       <ExternalLink size={16} className="shrink-0 text-black/25 transition group-hover:text-black" />
@@ -43,7 +43,7 @@ export function LinktreePageClient({ links }: { links: LinktreeLink[] }) {
     en: "This account is dedicated to posting F1 illustrations created by RT18. We would greatly appreciate it if you could follow, like, and share!",
     zh: "本账号用于发布 RT18 创作的 F1 插画。欢迎关注、点赞与分享！",
     ko: "RT18이 제작한 F1 일러스트를 게시하는 계정입니다. 팔로우, 좋아요, 공유해 주시면 감사하겠습니다.",
-    es: "Esta cuenta está dedicada a publicar ilustraciones de F1 creadas por RT18. ¡Te agradeceríamos mucho que nos siguieras, dieras me gusta y compartieras!", fr: "Ce compte est dédié à la publication d'illustrations F1 créées par RT18. Nous vous serions très reconnaissants de nous suivre, d'aimer et de partager !", de: "Dieser Account ist der Veröffentlichung von F1-Illustrationen von RT18 gewidmet. Wir freuen uns sehr über Ihr Folgen, Liken und Teilen!", it: "Questo account è dedicato alla pubblicazione delle illustrazioni di F1 di RT18. Saremo felicissimi se ci seguirai, metterai mi piace e condividerai!", pt: "Esta conta é dedicada à publicação das ilustrações de F1 do RT18. Ficaremos muito felizes se você seguir, curtir e compartilhar!", nl: "Dit account is gewijd aan het publiceren van de F1-illustraties van RT18. We zouden het geweldig vinden als je ons volgt, leuk vindt en deelt!",
+    es: "Esta cuenta está dedicada a publicar ilustraciones de F1 creadas por RT18. ¡Te agradeceríamos mucho que nos siguieras, dieras me gusta y compartieras!", fr: "Ce compte est dédié à la publication d'illustrations F1 créées par RT18. Nous vous serions très reconnaissants de nous suivre, d'aimer et de partager !", de: "Dieser Account ist der Veröffentlichung von F1-Illustrationen von RT18 gewidmet. Wir freuen uns sehr über Ihr Folgen, Liken und Teilen!", it: "Questo account è dedicato alla pubblicazione delle illustrazioni di F1 di RT18. Saremo felicissimi se ci seguirai, metterai mi piace e condividerai!", pt: "Esta conta é dedicada à publicação das ilustrações de F1 do RT18. Ficaremos muito felizes se você seguir, curtir e compartilhar!", nl: "Dit account is gewijd aan het publiceren van de F1-illustraties van RT18. We zouden het geweldig vinden als je ons volgt, leuk vindt en deelt!", ar: "هذا الحساب مخصص لنشر رسوم F1 التي يبدعها RT18. سنكون سعداء جدًا بمتابعتك وإعجابك ومشاركتك!",
   }[language];
   return (
     <main className="min-h-screen bg-[#dfe4e8] px-4 py-8 text-black sm:px-6 sm:py-12">
@@ -52,7 +52,7 @@ export function LinktreePageClient({ links }: { links: LinktreeLink[] }) {
           <Link href={localize("/")} className="transition hover:text-black">← Portfolio Map</Link>
           <div className="flex items-center gap-4">
             <LanguageSwitcher />
-            <Link href={localize("/wallet")} className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> {language === "zh" ? "QR 卡片" : language === "ko" ? "QR 카드" : language === "es" ? "Tarjeta QR" : language === "fr" ? "Carte QR" : language === "de" ? "QR-Karte" : language === "it" ? "Carta QR" : language === "pt" ? "Cartão QR" : language === "nl" ? "QR-kaart" : "QR Card"}</Link>
+            <Link href={localize("/wallet")} className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> {language === "zh" ? "QR 卡片" : language === "ko" ? "QR 카드" : language === "es" ? "Tarjeta QR" : language === "fr" ? "Carte QR" : language === "de" ? "QR-Karte" : language === "it" ? "Carta QR" : language === "pt" ? "Cartão QR" : language === "nl" ? "QR-kaart" : language === "ar" ? "بطاقة QR" : "QR Card"}</Link>
           </div>
         </div>
         <section className="rounded-[2rem] bg-white/65 px-4 py-8 shadow-sm backdrop-blur sm:px-12 sm:py-12">

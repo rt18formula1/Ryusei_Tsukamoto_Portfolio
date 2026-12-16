@@ -65,7 +65,7 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
                 key={i}
                 className="px-4 py-2 border border-black/10 rounded-full text-xs font-bold bg-gray-50"
               >
-                <span className="text-gray-400 mr-2">{item.label}</span>
+                <span className="text-gray-400 me-2">{item.label}</span>
                 {Array.isArray(item.value) ? item.value.join(", ") : String(item.value)}
               </span>
             )) : []

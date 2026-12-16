@@ -11,6 +11,7 @@ import { DomainMigrationBanner } from "@/components/domain-migration-banner";
 import {
   hasLocalizedVersion,
   HTML_LANG,
+  isRtlLanguage,
   languageFromPathname,
   LANGUAGES,
   OG_LOCALE,
@@ -136,6 +137,17 @@ const SITE_COPY = {
       "Het portfolio van Ryusei Tsukamoto: ontwikkeling, illustratie, muziek, artikelen en beleggingsonderzoek.",
     siteName: "Portfolio van Ryusei Tsukamoto",
     locale: "nl_NL",
+  }, ar: {
+    title: "معرض أعمال Ryusei Tsukamoto | التطوير والرسم والموسيقى والاستثمار",
+    description:
+      "معرض أعمال Ryusei Tsukamoto، ويجمع مشاريع التطوير والرسوم والموسيقى والمقالات وأبحاث الاستثمار.",
+    ogTitle: "معرض أعمال Ryusei Tsukamoto",
+    ogDescription:
+      "مشاريع التطوير والرسوم والموسيقى والمقالات وأبحاث الاستثمار من Ryusei Tsukamoto.",
+    twitterDescription:
+      "معرض أعمال Ryusei Tsukamoto: التطوير والرسم والموسيقى والمقالات وأبحاث الاستثمار.",
+    siteName: "معرض أعمال Ryusei Tsukamoto",
+    locale: "ar_SA",
   },
 } as const;
 
@@ -162,7 +174,7 @@ export async function generateMetadata(): Promise<Metadata> {
           fr: pathInLanguage(basePath, "fr"),
           de: pathInLanguage(basePath, "de"),
           it: pathInLanguage(basePath, "it"),
-          pt: pathInLanguage(basePath, "pt"), nl: pathInLanguage(basePath, "nl"),
+          pt: pathInLanguage(basePath, "pt"), nl: pathInLanguage(basePath, "nl"), ar: pathInLanguage(basePath, "ar"),
           "x-default": basePath,
         },
       }
@@ -230,16 +242,16 @@ function jsonLdFor(language: Language) {
     en: "Ryusei Tsukamoto Portfolio",
     zh: "塚本隆正作品集",
     ko: "츠카모토 류세이 포트폴리오",
-    es: "Portafolio de Ryusei Tsukamoto", fr: "Portfolio de Ryusei Tsukamoto", de: "Portfolio von Ryusei Tsukamoto", it: "Portfolio di Ryusei Tsukamoto", pt: "Portfólio de Ryusei Tsukamoto", nl: "Portfolio van Ryusei Tsukamoto",
+    es: "Portafolio de Ryusei Tsukamoto", fr: "Portfolio de Ryusei Tsukamoto", de: "Portfolio von Ryusei Tsukamoto", it: "Portfolio di Ryusei Tsukamoto", pt: "Portfólio de Ryusei Tsukamoto", nl: "Portfolio van Ryusei Tsukamoto", ar: "معرض أعمال Ryusei Tsukamoto",
   }[language];
   const description = {
     ja: "塚本隆正（Ryusei Tsukamoto）の開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめたポートフォリオサイトです。",
     en: "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research.",
     zh: "塚本隆正（Ryusei Tsukamoto）的作品集网站，汇总开发项目、插画、音乐、文章与投资研究。",
     ko: "츠카모토 류세이(Ryusei Tsukamoto)의 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 모은 포트폴리오 사이트입니다.",
-    es: "El portafolio de Ryusei Tsukamoto, que reúne proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión.", fr: "Le portfolio de Ryusei Tsukamoto, qui réunit projets de développement, illustrations, musique, articles et recherche en investissement.", de: "Das Portfolio von Ryusei Tsukamoto, das Entwicklungsprojekte, Illustrationen, Musik, Artikel und Investment-Research zusammenführt.", it: "Il portfolio di Ryusei Tsukamoto, che riunisce progetti di sviluppo, illustrazioni, musica, articoli e ricerca sugli investimenti.", pt: "O portfólio de Ryusei Tsukamoto, que reúne projetos de desenvolvimento, ilustrações, música, artigos e pesquisa de investimentos.", nl: "Het portfolio van Ryusei Tsukamoto, dat ontwikkelprojecten, illustraties, muziek, artikelen en beleggingsonderzoek samenbrengt.",
+    es: "El portafolio de Ryusei Tsukamoto, que reúne proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión.", fr: "Le portfolio de Ryusei Tsukamoto, qui réunit projets de développement, illustrations, musique, articles et recherche en investissement.", de: "Das Portfolio von Ryusei Tsukamoto, das Entwicklungsprojekte, Illustrationen, Musik, Artikel und Investment-Research zusammenführt.", it: "Il portfolio di Ryusei Tsukamoto, che riunisce progetti di sviluppo, illustrazioni, musica, articoli e ricerca sugli investimenti.", pt: "O portfólio de Ryusei Tsukamoto, que reúne projetos de desenvolvimento, ilustrações, música, artigos e pesquisa de investimentos.", nl: "Het portfolio van Ryusei Tsukamoto, dat ontwikkelprojecten, illustraties, muziek, artikelen en beleggingsonderzoek samenbrengt.", ar: "معرض أعمال Ryusei Tsukamoto، ويجمع مشاريع التطوير والرسوم والموسيقى والمقالات وأبحاث الاستثمار.",
   }[language];
-  const personName = language === "en" || language === "es" || language === "fr" || language === "de" || language === "it" || language === "pt" ? "Ryusei Tsukamoto" : language === "nl" ? "Ryusei Tsukamoto" : "塚本隆正";
+  const personName = language === "en" || language === "es" || language === "fr" || language === "de" || language === "it" || language === "pt" ? "Ryusei Tsukamoto" : language === "nl" ? "Ryusei Tsukamoto" : language === "ar" ? "Ryusei Tsukamoto" : "塚本隆正";
   const knowsAbout = {
     ja: ["Web開発", "イラスト", "音楽", "投資リサーチ", "Formula 1"],
     en: ["Web development", "Illustration", "Music", "Investment research", "Formula 1"],
@@ -247,7 +259,7 @@ function jsonLdFor(language: Language) {
     ko: ["웹 개발", "일러스트", "음악", "투자 리서치", "Formula 1"],
     es: ["Desarrollo web", "Ilustración", "Música", "Investigación de inversión", "Formula 1"],
     fr: ["Développement web", "Illustration", "Musique", "Recherche en investissement", "Formula 1"],
-    de: ["Webentwicklung", "Illustration", "Musik", "Investment-Research", "Formula 1"], it: ["Sviluppo web", "Illustrazione", "Musica", "Ricerca sugli investimenti", "Formula 1"], pt: ["Desenvolvimento web", "Ilustração", "Música", "Pesquisa de investimentos", "Formula 1"], nl: ["Webontwikkeling", "Illustratie", "Muziek", "Beleggingsonderzoek", "Formula 1"],
+    de: ["Webentwicklung", "Illustration", "Musik", "Investment-Research", "Formula 1"], it: ["Sviluppo web", "Illustrazione", "Musica", "Ricerca sugli investimenti", "Formula 1"], pt: ["Desenvolvimento web", "Ilustração", "Música", "Pesquisa de investimentos", "Formula 1"], nl: ["Webontwikkeling", "Illustratie", "Muziek", "Beleggingsonderzoek", "Formula 1"], ar: ["تطوير الويب", "الرسم", "الموسيقى", "أبحاث الاستثمار", "Formula 1"],
   }[language];
   return {
     "@context": "https://schema.org",
@@ -256,7 +268,7 @@ function jsonLdFor(language: Language) {
         "@type": "WebSite",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#website",
         name: siteName,
-        alternateName: ["塚本隆正ポートフォリオ", "Ryusei Tsukamoto Portfolio", "塚本隆正作品集", "츠카모토 류세이 포트폴리오", "Portafolio de Ryusei Tsukamoto", "Portfolio de Ryusei Tsukamoto", "Portfolio von Ryusei Tsukamoto", "Portfolio di Ryusei Tsukamoto", "Portfólio de Ryusei Tsukamoto", "Portfolio van Ryusei Tsukamoto"].filter(
+        alternateName: ["塚本隆正ポートフォリオ", "Ryusei Tsukamoto Portfolio", "塚本隆正作品集", "츠카모토 류세이 포트폴리오", "Portafolio de Ryusei Tsukamoto", "Portfolio de Ryusei Tsukamoto", "Portfolio von Ryusei Tsukamoto", "Portfolio di Ryusei Tsukamoto", "Portfólio de Ryusei Tsukamoto", "Portfolio van Ryusei Tsukamoto", "معرض أعمال Ryusei Tsukamoto"].filter(
           (name) => name !== siteName
         ),
         url: homeUrl,
@@ -268,7 +280,7 @@ function jsonLdFor(language: Language) {
         "@type": "Person",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person",
         name: personName,
-        alternateName: language === "en" || language === "es" || language === "fr" || language === "de" || language === "it" || language === "pt" ? "塚本隆正" : language === "nl" ? "塚本隆正" : "Ryusei Tsukamoto",
+        alternateName: language === "en" || language === "es" || language === "fr" || language === "de" || language === "it" || language === "pt" ? "塚本隆正" : language === "nl" ? "塚本隆正" : language === "ar" ? "塚本隆正" : "Ryusei Tsukamoto",
         url: homeUrl,
         email: "contact@meteora-cs.com",
         sameAs: ["https://github.com/rt18formula1"],
@@ -302,7 +314,7 @@ export default async function RootLayout({
   const pathname = await currentPathname();
   const lang = languageFromPathname(pathname);
   return (
-    <html lang={HTML_LANG[lang]} className="h-full antialiased">
+    <html lang={HTML_LANG[lang]} dir={isRtlLanguage(lang) ? "rtl" : "ltr"} className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-black font-sans selection:bg-black selection:text-white">
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-7V8FYG7SDB"

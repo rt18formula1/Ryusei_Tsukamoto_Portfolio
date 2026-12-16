@@ -86,7 +86,7 @@ export function DevProjectPrintLayout({ project }: DevProjectPrintLayoutProps) {
         return (
           <div
             key={block.id}
-            className="bg-black text-white p-4 mb-6 font-bold text-[11px] leading-relaxed border-l-4 border-yellow-400"
+            className="bg-black text-white p-4 mb-6 font-bold text-[11px] leading-relaxed border-s-4 border-yellow-400"
             style={{ pageBreakInside: "avoid", breakInside: "avoid" }}
           >
             {block.content}
@@ -142,7 +142,7 @@ export function DevProjectPrintLayout({ project }: DevProjectPrintLayoutProps) {
       }} />
 
       {/* Screen-only print button */}
-      <div className="screen-only fixed top-4 right-4 z-50 flex gap-3">
+      <div className="screen-only fixed top-4 end-4 z-50 flex gap-3">
         <button
           onClick={() => window.print()}
           className="bg-black text-white px-5 py-2 rounded-full text-sm font-bold shadow-xl hover:bg-gray-800 transition flex items-center gap-2"

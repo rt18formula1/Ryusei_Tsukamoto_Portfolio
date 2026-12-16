@@ -243,7 +243,7 @@ export function PortfolioMap() {
   return (
     <div className="relative w-full min-h-screen overflow-visible bg-white">
       <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden" role="region" aria-label="Portfolio Map Explorer">
-      <nav className="absolute left-0 right-0 top-0 z-10 border-b border-black/10 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-4 lg:px-12" aria-label="Portfolio Navigation">
+      <nav className="absolute start-0 end-0 top-0 z-10 border-b border-black/10 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-8 sm:py-4 lg:px-12" aria-label="Portfolio Navigation">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <HierarchyBreadcrumb items={breadcrumbItems} />
 
@@ -531,9 +531,9 @@ export function PortfolioMap() {
                 </Link>
 
                 {discipline.activities.length === 0 ? (
-                  <p className="text-xs text-gray-400 pl-4 sm:pl-6">Coming soon</p>
+                  <p className="text-xs text-gray-400 ps-4 sm:ps-6">Coming soon</p>
                 ) : (
-                  <ul className="space-y-3 pl-4 sm:pl-6 border-l border-black/10">
+                  <ul className="space-y-3 ps-4 sm:ps-6 border-s border-black/10">
                     {discipline.activities.map((activity) => (
                       <li key={activity.id}>
                         <Link
@@ -543,7 +543,7 @@ export function PortfolioMap() {
                           {activity.name}
                         </Link>
                         {activity.contents.length > 0 && (
-                          <ul className="mt-2 space-y-1.5 pl-4 border-l border-black/5">
+                          <ul className="mt-2 space-y-1.5 ps-4 border-s border-black/5">
                             {activity.contents.map((content) => (
                               <li key={content.id}>
                                 <Link

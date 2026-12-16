@@ -260,6 +260,56 @@ const t = {
     errDuplicate: "Este correo ya está registrado. Inicia sesión.",
     prefixAt: "@",
   },
+  fr: {
+    alreadyHave: "Vous avez déjà un compte ? Se connecter",
+    title: "Créer un compte",
+    steps: {
+      account: "Informations du compte",
+      profile: "Profil",
+      address: "Adresse",
+      agree: "Politique de confidentialité",
+    },
+    email: "Adresse e-mail",
+    password: "Mot de passe",
+    passwordNote: "8 caractères ou plus",
+    passwordConfirm: "Confirmer le mot de passe",
+    passwordConfirmNote: "répétez le mot de passe",
+    next: "Suivant",
+    back: "Retour",
+    lastName: "Nom de famille",
+    firstName: "Prénom",
+    userId: "ID utilisateur",
+    userIdNote: "Facultatif. Si laissé vide, un ID anonyme sera attribué. Il pourra être modifié plus tard.",
+    postalCode: "Code postal",
+    prefecture: "Préfecture",
+    city: "Ville / Municipalité",
+    address1: "Adresse (ligne 1)",
+    address2: "Adresse (ligne 2)",
+    address2Note: "facultatif",
+    country: "Pays",
+    search: "Rechercher",
+    skip: "Passer (numérique uniquement)",
+    privacyTitle: "Politique de confidentialité / Conditions d'utilisation",
+    privacyBody: [
+      "Cette boutique collecte vos informations personnelles (nom, adresse e-mail et adresse) pour traiter les commandes et livrer les produits.",
+      "Vos informations ne seront pas partagées avec des tiers, sauf dans la mesure nécessaire pour exécuter votre commande.",
+      "Vos données sont conservées en toute sécurité et vous pouvez demander leur suppression à tout moment en nous contactant.",
+      "En créant un compte, vous acceptez de recevoir des e-mails de confirmation de commande et de notification d'expédition.",
+      "Tous les achats sont définitifs, sauf si le produit est défectueux ou ne correspond pas à la description.",
+      "Pour les produits numériques, aucun remboursement n'est possible une fois le contenu livré.",
+      "Pour les produits physiques, contactez-nous dans les 7 jours suivant la réception en cas de problème.",
+    ],
+    agreeCheck: "J'ai lu et j'accepte la Politique de confidentialité et les Conditions d'utilisation.",
+    createAccount: "Créer un compte",
+    creating: "Création du compte...",
+    doneTitle: "Consultez votre e-mail",
+    doneBody1: "Nous avons envoyé un lien de confirmation à",
+    backToShop: "Retour à la boutique",
+    errMismatch: "Les mots de passe ne correspondent pas",
+    errShort: "Le mot de passe doit comporter au moins 8 caractères",
+    errDuplicate: "Cette adresse e-mail est déjà enregistrée. Veuillez vous connecter.",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
@@ -337,7 +387,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : lang === "ko" ? ". 링크를 클릭해 계정을 활성화해 주세요." : lang === "es" ? ". Haz clic en el enlace para verificar tu cuenta." : ". Please click the link to verify your account."}</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : lang === "ko" ? ". 링크를 클릭해 계정을 활성화해 주세요." : lang === "es" ? ". Haz clic en el enlace para verificar tu cuenta." : lang === "fr" ? ". Cliquez sur le lien pour vérifier votre compte." : ". Please click the link to verify your account."}</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -398,16 +448,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田", "야마다", "Yamada")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田", "야마다", "Yamada", "Yamada")} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎", "다로", "Taro")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎", "다로", "Taro", "Taro")} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选", "선택", "opcional")})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选", "선택", "opcional", "facultatif")})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

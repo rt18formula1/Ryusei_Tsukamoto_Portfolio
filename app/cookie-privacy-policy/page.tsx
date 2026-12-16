@@ -400,10 +400,89 @@ const es = {
   ],
 };
 
+const fr = {
+  lang: "fr" as const,
+  title: "Politique de confidentialité / Politique relative aux cookies",
+  updated: "Dernière mise à jour : 17 juillet 2026",
+  intro: "rt18_formula1 (ci-après « ce site ») respecte la vie privée des utilisateurs et s'efforce de traiter les informations personnelles de manière appropriée. Cette politique explique comment ce site collecte, utilise et gère les informations.",
+  tocTitle: "Sommaire",
+  switchLabel: "Français",
+  backHome: "← Retour à l'accueil",
+  contact: "Contact →",
+  sections: [
+    { id: "s1", title: "1. Informations collectées", body: [
+      "Ce site peut collecter les informations suivantes :",
+      "● Journaux d'accès (adresse IP, type de navigateur, pages consultées, URL de référence et informations sur l'appareil) : collectés de manière anonymisée via Google Analytics, sans informations permettant d'identifier des personnes.",
+      "● Formulaires de contact et de commande : nom, adresse e-mail et contenu envoyé via le formulaire.",
+      "● Lors de l'utilisation de la boutique : nom et adresse de livraison, adresse e-mail et détails de la commande. Les informations de paiement (telles que les numéros de carte de crédit) sont traitées en toute sécurité par Stripe et ne sont pas stockées sur les serveurs de ce site.",
+      "● Cookies et stockage local : utilisés notamment pour enregistrer les paramètres de langue, le contenu du panier et l'état du consentement aux cookies.",
+    ]},
+    { id: "s2", title: "2. Finalité de l'utilisation des informations", body: [
+      "Les informations collectées sont utilisées uniquement aux fins suivantes :",
+      "● Fourniture, amélioration et personnalisation des services",
+      "● Réponse aux demandes et aux commandes",
+      "● Traitement des commandes et organisation des livraisons",
+      "● Analyse du trafic du site et amélioration du contenu",
+      "● Respect des obligations légales",
+    ]},
+    { id: "s3", title: "3. À propos des cookies", body: [
+      "Ce site utilise des cookies et le stockage local aux fins suivantes :",
+      "● Analyse d'audience via Google Analytics (voir section 4)",
+      "● Conservation des paramètres de langue (japonais / anglais / chinois simplifié / coréen / espagnol / français)",
+      "● Stockage temporaire des informations du panier",
+      "● Gestion de l'affichage de la bannière de consentement aux cookies",
+      "Si vous choisissez « Refuser » dans la bannière de consentement aux cookies affichée lors de votre première visite, aucun cookie d'analyse ne sera installé. Vous pouvez également désactiver les cookies dans les paramètres de votre navigateur, mais certaines fonctions pourraient ne pas fonctionner correctement.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Ce site utilise Google Analytics, fourni par Google LLC. Google Analytics utilise des cookies pour collecter des données d'accès, mais ne collecte pas d'informations permettant d'identifier des personnes.",
+      "Les données collectées sont envoyées aux serveurs de Google, où elles sont stockées et traitées conformément à la Politique de confidentialité de Google.",
+      "Pour refuser la collecte de données, utilisez le module complémentaire de navigateur pour la désactivation de Google Analytics (https://tools.google.com/dlpage/gaoptout).",
+      "Politique de confidentialité de Google : https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Transmission d'informations à des tiers", body: [
+      "Ce site ne transmet pas les informations personnelles des utilisateurs à des tiers, sauf dans les cas suivants :",
+      "● Lorsque l'utilisateur lui-même a donné son consentement",
+      "● Lorsque la divulgation est requise par la loi",
+      "● Transmission à des prestataires nécessaires à la fourniture du service (sociétés de livraison, services de paiement tels que Stripe, etc.). Ces sociétés ne peuvent pas utiliser les informations personnelles de ce site à des fins autres que celles prévues.",
+      "Principaux services tiers actuellement utilisés par ce site :",
+      "  · Supabase (base de données et authentification) / Vercel (hébergement) / Stripe (paiements) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Sécurité", body: [
+      "Ce site met en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour empêcher l'accès non autorisé, la perte, la destruction, l'altération et la fuite d'informations personnelles.",
+      "· Toutes les communications sont protégées par HTTPS (chiffrement TLS).",
+      "· L'authentification est gérée par Supabase Auth.",
+      "· Les informations de paiement sont traitées par Stripe et ne sont jamais stockées dans la base de données de ce site.",
+      "Toutefois, nous ne pouvons pas garantir la sécurité absolue de la transmission d'informations sur internet.",
+    ]},
+    { id: "s7", title: "7. Liens externes", body: [
+      "Ce site contient des liens vers des services externes tels qu'Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub et Suzuri.",
+      "Ce site n'est pas responsable du traitement des informations personnelles sur ces services. Veuillez consulter la politique de confidentialité de chaque service.",
+    ]},
+    { id: "s8", title: "8. Confidentialité des mineurs", body: [
+      "Ce site ne collecte pas intentionnellement d'informations personnelles auprès d'enfants de moins de 13 ans. Si un enfant de moins de 13 ans envoie des informations personnelles via le formulaire de contact, nous les supprimerons rapidement après vérification.",
+    ]},
+    { id: "s9", title: "9. Droits de l'utilisateur", body: [
+      "Vous pouvez exercer les droits suivants concernant les informations personnelles que vous avez fournies à ce site :",
+      "● Demande de divulgation et de confirmation",
+      "● Demande de correction, d'ajout ou de suppression",
+      "● Demande de suspension de l'utilisation ou d'effacement",
+      "Effectuez votre demande via le formulaire de contact du site. Nous répondrons après vérification de votre identité, dans les limites légales.",
+    ]},
+    { id: "s10", title: "10. Contact", body: [
+      "Pour toute question sur cette politique ou toute demande de divulgation, de correction ou de suppression d'informations personnelles, contactez-nous via le formulaire de contact du site ou à contact@meteora-cs.com.",
+      "Sauf obligation légale contraire, nous répondrons après vérification de votre identité.",
+    ]},
+    { id: "s11", title: "11. Modifications de cette politique", body: [
+      "Cette politique peut être révisée si nécessaire. Les modifications importantes seront annoncées sur cette page.",
+      "La politique de confidentialité la plus récente sera toujours publiée sur cette page.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es }[lang];
+  const c = { ja, en, zh, ko, es, fr }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

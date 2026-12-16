@@ -32,6 +32,11 @@ export function SiteFooter() {
       contact: "Contacto: ",
       explore: "Explorar", activities: "Actividades", more: "Más", privacy: "Privacidad",
     },
+    fr: {
+      description: "Un portfolio couvrant la Formula 1, la photographie, la musique, l'illustration et le développement web.",
+      contact: "Contact : ",
+      explore: "Explorer", activities: "Activités", more: "Plus", privacy: "Confidentialité",
+    },
   }[language];
   return (
     <footer className="border-t border-black/10 bg-white px-5 py-12 sm:px-8 sm:py-16">
@@ -82,8 +87,15 @@ const ES_LABELS: Record<string, string> = {
   "F1 Database": "Base de datos F1", Shop: "Tienda", "QR Card": "Tarjeta QR",
 };
 
+const FR_LABELS: Record<string, string> = {
+  "Portfolio Map": "Carte du portfolio", Profile: "Profil", Links: "Liens", Portfolio: "Portfolio",
+  Developer: "Développeur", Illustrator: "Illustrateur", Photographer: "Photographe", Musician: "Musicien",
+  Blogger: "Blogueur", Investor: "Investisseur", News: "Actualités", Calendar: "Calendrier",
+  "F1 Database": "Base de données F1", Shop: "Boutique", "QR Card": "Carte QR",
+};
+
 function FooterColumn({ title, links }: { title: string; links: Array<[string, string]> }) {
   const { language, localize } = useLanguage();
-  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : language === "es" ? ES_LABELS[text] ?? text : text);
+  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : language === "es" ? ES_LABELS[text] ?? text : language === "fr" ? FR_LABELS[text] ?? text : text);
   return <div><p className="text-[10px] font-black uppercase tracking-[0.22em] text-black/35">{title}</p><nav className="mt-4 flex flex-col items-start gap-2.5" aria-label={title}>{links.map(([labelText, href]) => <Link key={href} href={localize(href)} className="text-xs font-medium text-black/65 transition hover:text-blue-600">{label(labelText)}</Link>)}</nav></div>;
 }

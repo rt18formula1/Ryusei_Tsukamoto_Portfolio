@@ -80,6 +80,18 @@ const SITE_COPY = {
     siteName: "Portafolio de Ryusei Tsukamoto",
     locale: "es_ES",
   },
+  fr: {
+    title: "Portfolio de Ryusei Tsukamoto | Développement, illustration, musique et investissement",
+    description:
+      "Le portfolio de Ryusei Tsukamoto, qui réunit projets de développement, illustrations, musique, articles et recherche en investissement.",
+    ogTitle: "Portfolio de Ryusei Tsukamoto",
+    ogDescription:
+      "Projets de développement, illustrations, musique, articles et recherche en investissement de Ryusei Tsukamoto.",
+    twitterDescription:
+      "Le portfolio de Ryusei Tsukamoto : développement, illustration, musique, articles et recherche en investissement.",
+    siteName: "Portfolio de Ryusei Tsukamoto",
+    locale: "fr_FR",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -102,6 +114,7 @@ export async function generateMetadata(): Promise<Metadata> {
           "zh-CN": pathInLanguage(basePath, "zh"),
           ko: pathInLanguage(basePath, "ko"),
           es: pathInLanguage(basePath, "es"),
+          fr: pathInLanguage(basePath, "fr"),
           "x-default": basePath,
         },
       }
@@ -169,22 +182,23 @@ function jsonLdFor(language: Language) {
     en: "Ryusei Tsukamoto Portfolio",
     zh: "塚本隆正作品集",
     ko: "츠카모토 류세이 포트폴리오",
-    es: "Portafolio de Ryusei Tsukamoto",
+    es: "Portafolio de Ryusei Tsukamoto", fr: "Portfolio de Ryusei Tsukamoto",
   }[language];
   const description = {
     ja: "塚本隆正（Ryusei Tsukamoto）の開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめたポートフォリオサイトです。",
     en: "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research.",
     zh: "塚本隆正（Ryusei Tsukamoto）的作品集网站，汇总开发项目、插画、音乐、文章与投资研究。",
     ko: "츠카모토 류세이(Ryusei Tsukamoto)의 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 모은 포트폴리오 사이트입니다.",
-    es: "El portafolio de Ryusei Tsukamoto, que reúne proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión.",
+    es: "El portafolio de Ryusei Tsukamoto, que reúne proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión.", fr: "Le portfolio de Ryusei Tsukamoto, qui réunit projets de développement, illustrations, musique, articles et recherche en investissement.",
   }[language];
-  const personName = language === "en" || language === "es" ? "Ryusei Tsukamoto" : "塚本隆正";
+  const personName = language === "en" || language === "es" || language === "fr" ? "Ryusei Tsukamoto" : "塚本隆正";
   const knowsAbout = {
     ja: ["Web開発", "イラスト", "音楽", "投資リサーチ", "Formula 1"],
     en: ["Web development", "Illustration", "Music", "Investment research", "Formula 1"],
     zh: ["Web开发", "插画", "音乐", "投资研究", "Formula 1"],
     ko: ["웹 개발", "일러스트", "음악", "투자 리서치", "Formula 1"],
     es: ["Desarrollo web", "Ilustración", "Música", "Investigación de inversión", "Formula 1"],
+    fr: ["Développement web", "Illustration", "Musique", "Recherche en investissement", "Formula 1"],
   }[language];
   return {
     "@context": "https://schema.org",
@@ -193,7 +207,7 @@ function jsonLdFor(language: Language) {
         "@type": "WebSite",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#website",
         name: siteName,
-        alternateName: ["塚本隆正ポートフォリオ", "Ryusei Tsukamoto Portfolio", "塚本隆正作品集", "츠카모토 류세이 포트폴리오", "Portafolio de Ryusei Tsukamoto"].filter(
+        alternateName: ["塚本隆正ポートフォリオ", "Ryusei Tsukamoto Portfolio", "塚本隆正作品集", "츠카모토 류세이 포트폴리오", "Portafolio de Ryusei Tsukamoto", "Portfolio de Ryusei Tsukamoto"].filter(
           (name) => name !== siteName
         ),
         url: homeUrl,
@@ -205,7 +219,7 @@ function jsonLdFor(language: Language) {
         "@type": "Person",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person",
         name: personName,
-        alternateName: language === "en" || language === "es" ? "塚本隆正" : "Ryusei Tsukamoto",
+        alternateName: language === "en" || language === "es" || language === "fr" ? "塚本隆正" : "Ryusei Tsukamoto",
         url: homeUrl,
         email: "contact@meteora-cs.com",
         sameAs: ["https://github.com/rt18formula1"],

@@ -26,23 +26,23 @@ const STATUS_COLORS: Record<string, string> = {
   completed: "bg-gray-100 text-gray-600",
 };
 
-const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; ko: string; es: string }> = {
-  pending: { ja: "未処理", en: "Pending", zh: "未处理", ko: "미처리", es: "Pendiente" },
-  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "等待付款", ko: "결제 대기", es: "En espera de pago" },
-  paid: { ja: "決済済", en: "Paid", zh: "已付款", ko: "결제 완료", es: "Pagado" },
-  processing: { ja: "処理中", en: "Processing", zh: "处理中", ko: "처리 중", es: "En proceso" },
-  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", ko: "발송 완료", es: "Enviado" },
-  delivered: { ja: "配送完了", en: "Delivered", zh: "配送完成", ko: "배송 완료", es: "Entregado" },
-  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", ko: "취소됨", es: "Cancelado" },
-  requested: { ja: "依頼済", en: "Requested", zh: "已委托", ko: "의뢰 완료", es: "Solicitado" },
-  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", ko: "심사 중", es: "En revisión" },
-  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", ko: "견적 완료", es: "Presupuestado" },
-  approved: { ja: "承認済", en: "Approved", zh: "已批准", ko: "승인 완료", es: "Aprobado" },
-  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "已发送合同", ko: "계약서 발송 완료", es: "Acuerdo enviado" },
-  agreed: { ja: "契約完了", en: "Agreed", zh: "签约完成", ko: "계약 완료", es: "Acordado" },
-  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", ko: "제작 중", es: "En curso" },
-  checking: { ja: "確認中", en: "Checking", zh: "确认中", ko: "확인 중", es: "En comprobación" },
-  completed: { ja: "完了", en: "Completed", zh: "已完成", ko: "완료", es: "Completado" },
+const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string; ko: string; es: string; fr: string }> = {
+  pending: { ja: "未処理", en: "Pending", zh: "未处理", ko: "미처리", es: "Pendiente", fr: "En attente" },
+  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "等待付款", ko: "결제 대기", es: "En espera de pago", fr: "En attente de paiement" },
+  paid: { ja: "決済済", en: "Paid", zh: "已付款", ko: "결제 완료", es: "Pagado", fr: "Payé" },
+  processing: { ja: "処理中", en: "Processing", zh: "处理中", ko: "처리 중", es: "En proceso", fr: "En traitement" },
+  shipped: { ja: "発送済", en: "Shipped", zh: "已发货", ko: "발송 완료", es: "Enviado", fr: "Expédié" },
+  delivered: { ja: "配送完了", en: "Delivered", zh: "配送完成", ko: "배송 완료", es: "Entregado", fr: "Livré" },
+  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消", ko: "취소됨", es: "Cancelado", fr: "Annulé" },
+  requested: { ja: "依頼済", en: "Requested", zh: "已委托", ko: "의뢰 완료", es: "Solicitado", fr: "Demandé" },
+  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中", ko: "심사 중", es: "En revisión", fr: "En examen" },
+  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价", ko: "견적 완료", es: "Presupuestado", fr: "Devis envoyé" },
+  approved: { ja: "承認済", en: "Approved", zh: "已批准", ko: "승인 완료", es: "Aprobado", fr: "Approuvé" },
+  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "已发送合同", ko: "계약서 발송 완료", es: "Acuerdo enviado", fr: "Accord envoyé" },
+  agreed: { ja: "契約完了", en: "Agreed", zh: "签约完成", ko: "계약 완료", es: "Acordado", fr: "Accord conclu" },
+  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中", ko: "제작 중", es: "En curso", fr: "En cours" },
+  checking: { ja: "確認中", en: "Checking", zh: "确认中", ko: "확인 중", es: "En comprobación", fr: "En vérification" },
+  completed: { ja: "完了", en: "Completed", zh: "已完成", ko: "완료", es: "Completado", fr: "Terminé" },
 };
 
 const t = {
@@ -311,6 +311,59 @@ const t = {
       userIdNote: "Apodo / nombre de usuario (sin @)",
     },
   },
+  fr: {
+    title: "Mon compte",
+    backToShop: "Retour à la boutique",
+    loading: "Chargement...",
+    tabs: {
+      orders: "Historique des commandes",
+      commissions: "Commandes",
+      profile: "Profil",
+    },
+    orders: {
+      empty: "Aucun historique de commande",
+      goShop: "Explorer la boutique",
+      items: "Articles",
+      total: "Total",
+      digital: "Produit numérique",
+      code: "Code",
+      copy: "Copier",
+      copied: "Copié !",
+      url: "Ouvrir l'URL",
+    },
+    commissions: {
+      empty: "Aucune demande de commande",
+      request: "Commander une illustration",
+      detail: "Détails de la commande",
+      budget: "Budget",
+      yen: "JPY",
+      noBudget: "Non précisé",
+      requestedAt: "Demandé le",
+    },
+    profile: {
+      email: "Adresse e-mail",
+      displayId: "ID utilisateur",
+      displayName: "Nom affiché",
+      lastName: "Nom de famille",
+      firstName: "Prénom",
+      postalCode: "Code postal",
+      prefecture: "Préfecture",
+      city: "Ville / Municipalité",
+      address1: "Adresse (ligne 1)",
+      address2: "Adresse (ligne 2)",
+      country: "Pays",
+      edit: "Modifier",
+      save: "Enregistrer",
+      saving: "Enregistrement...",
+      cancel: "Annuler",
+      search: "Rechercher",
+      optional: "facultatif",
+      logout: "Se déconnecter",
+      loggingOut: "Déconnexion...",
+      address2Note: "facultatif",
+      userIdNote: "Pseudo / nom d'utilisateur (sans @)",
+    },
+  },
 };
 
 const countries = ["Japan","United States","United Kingdom","Australia","Canada","France","Germany","Italy","Spain","Netherlands","Belgium","Singapore","China","South Korea","Taiwan","Hong Kong","Other"];
@@ -457,7 +510,7 @@ export default function MyPage() {
             <div key={order.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(tr(lang, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES"))}</p>
+                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(tr(lang, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES", "fr-FR"))}</p>
                   <p className="text-xs text-gray-300 font-mono mt-0.5">{order.id.slice(0, 8)}...</p>
                 </div>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] || "bg-gray-100 text-gray-600"}`}>
@@ -524,7 +577,7 @@ export default function MyPage() {
           ) : commissions.map((comm) => (
             <div key={comm.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-3">
-                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(tr(lang, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES"))}</p>
+                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(tr(lang, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES", "fr-FR"))}</p>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[comm.status] || "bg-gray-100 text-gray-600"}`}>
                   {STATUS_LABELS[comm.status]?.[lang] || comm.status}
                 </span>

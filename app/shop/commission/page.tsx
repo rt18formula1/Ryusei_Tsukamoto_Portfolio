@@ -113,6 +113,27 @@ const t = {
     backToShop: "Volver a la tienda",
     newRequest: "Enviar otro encargo",
   },
+  fr: {
+    back: "Retour à la boutique",
+    title: "Commande d'illustration",
+    subtitle: "Illustrations F1 originales sur mesure",
+    howTitle: "Comment ça marche",
+    steps: ["Commande","Examen","Devis","Approbation","Accord","Production","Vérification","Paiement","Livraison"],
+    loginPrompt: "Connectez-vous pour envoyer une demande de commande.",
+    loginBtn: "Se connecter pour continuer",
+    detailLabel: "Détails de la commande *",
+    detailPlaceholder: "Décrivez votre commande : pilote, course, style, etc.",
+    budgetLabel: "Budget (JPY)",
+    budgetNote: "facultatif",
+    budgetPlaceholder: "ex. : 5000",
+    submit: "Envoyer la commande",
+    submitting: "Envoi en cours...",
+    successTitle: "Commande envoyée !",
+    successBody: "Merci pour votre demande de commande. Nous l'examinerons et vous répondrons sous quelques jours.",
+    mypage: "Voir Mon compte",
+    backToShop: "Retour à la boutique",
+    newRequest: "Envoyer une autre commande",
+  },
 };
 
 export default function CommissionPage() {
@@ -141,7 +162,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor")); return; }
+    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor", "Veuillez décrire votre commande")); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

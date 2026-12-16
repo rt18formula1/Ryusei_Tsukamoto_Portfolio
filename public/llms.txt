@@ -39,7 +39,7 @@ Sitemap: https://ryusei-tsukamoto.meteora-cs.com/sitemap.xml
 
 ## English
 
-> Portfolio of Ryusei Tsukamoto: development projects, illustrations, music, articles, and investment research. The Japanese version is the primary one; the English version lives under /en, the Simplified Chinese version under /zh, the Korean version under /ko, and the Spanish version under /es.
+> Portfolio of Ryusei Tsukamoto: development projects, illustrations, music, articles, and investment research. The Japanese version is the primary one; the English version lives under /en, the Simplified Chinese version under /zh, the Korean version under /ko, the Spanish version under /es, and the French version under /fr.
 
 - Site name: Ryusei Tsukamoto Portfolio
 - URL: https://ryusei-tsukamoto.meteora-cs.com/en
@@ -70,7 +70,7 @@ Please email contact@meteora-cs.com.
 
 ## 简体中文
 
-> 塚本隆正（Ryusei Tsukamoto）的作品集：开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh，韩文版位于 /ko，西班牙文版位于 /es。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。
+> 塚本隆正（Ryusei Tsukamoto）的作品集：开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh，韩文版位于 /ko，西班牙文版位于 /es，法文版位于 /fr。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。
 
 - 网站名：塚本隆正作品集
 - URL：https://ryusei-tsukamoto.meteora-cs.com/zh
@@ -101,7 +101,7 @@ Please email contact@meteora-cs.com.
 
 ## 한국어
 
-> 츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오: 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치. 일본어판이 정본이며 영어판은 /en, 간체 중국어판은 /zh, 한국어판은 /ko, 스페인어판은 /es 아래에 있습니다. 데이터베이스에서 가져온 콘텐츠는 아직 한국어판이 없어 한국어 페이지에서는 일본어 원문을 주석과 함께 표시합니다.
+> 츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오: 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치. 일본어판이 정본이며 영어판은 /en, 간체 중국어판은 /zh, 한국어판은 /ko, 스페인어판은 /es, 프랑스어판은 /fr 아래에 있습니다. 데이터베이스에서 가져온 콘텐츠는 아직 한국어판이 없어 한국어 페이지에서는 일본어 원문을 주석과 함께 표시합니다.
 
 - 사이트명: 츠카모토 류세이 포트폴리오
 - URL: https://ryusei-tsukamoto.meteora-cs.com/ko
@@ -132,7 +132,7 @@ contact@meteora-cs.com으로 메일을 보내 주세요.
 
 ## Español
 
-> Portafolio de Ryusei Tsukamoto: proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión. La versión japonesa es la principal; la versión en inglés está en /en, la de chino simplificado en /zh, la coreana en /ko y la española en /es. El contenido procedente de la base de datos aún no tiene versión en español, por lo que las páginas en español muestran el texto original en japonés con una nota.
+> Portafolio de Ryusei Tsukamoto: proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión. La versión japonesa es la principal; la versión en inglés está en /en, la de chino simplificado en /zh, la coreana en /ko, la española en /es y la francesa en /fr. El contenido procedente de la base de datos aún no tiene versión en español, por lo que las páginas en español muestran el texto original en japonés con una nota.
 
 - Nombre del sitio: Portafolio de Ryusei Tsukamoto
 - URL: https://ryusei-tsukamoto.meteora-cs.com/es
@@ -160,3 +160,34 @@ Proyectos de desarrollo, ilustraciones, música, artículos e investigación de 
 
 #### ¿Cómo puedo ponerme en contacto?
 Envía un correo a contact@meteora-cs.com.
+
+## Français
+
+> Portfolio de Ryusei Tsukamoto : projets de développement, illustrations, musique, articles et recherche en investissement. La version japonaise est la principale ; la version anglaise se trouve sous /en, la version en chinois simplifié sous /zh, la version coréenne sous /ko, la version espagnole sous /es et la version française sous /fr. Le contenu issu de la base de données n'a pas encore de version française, les pages en français affichent donc le texte original en japonais avec une note.
+
+- Nom du site : Portfolio de Ryusei Tsukamoto
+- URL : https://ryusei-tsukamoto.meteora-cs.com/fr
+- Exploitant : Ryusei Tsukamoto
+- Contact : contact@meteora-cs.com
+- GitHub : https://github.com/rt18formula1
+
+### Pages principales (français)
+
+- [Accueil](https://ryusei-tsukamoto.meteora-cs.com/fr) : Aperçu de toutes les activités
+- [Profil](https://ryusei-tsukamoto.meteora-cs.com/fr/profile) : Profil et historique d'activité de Ryusei Tsukamoto
+- [Portfolio](https://ryusei-tsukamoto.meteora-cs.com/fr/portfolio) : Projets de développement et œuvres
+- [Développeur (rt18.dev)](https://ryusei-tsukamoto.meteora-cs.com/fr/portfolio/developer) : Applications web, outils et automatisation
+- [Actualités](https://ryusei-tsukamoto.meteora-cs.com/fr/news) : Actualités et articles
+- [Calendrier](https://ryusei-tsukamoto.meteora-cs.com/fr/calendar) : Horaires et événements
+- [Liens](https://ryusei-tsukamoto.meteora-cs.com/fr/links) : Liens sociaux et externes
+
+### Questions fréquentes (français)
+
+#### Qui est Ryusei Tsukamoto ?
+Ryusei Tsukamoto est un créateur actif dans le développement web (rt18.dev), l'illustration, la musique et la recherche en investissement. Ce portfolio rassemble toutes ses activités en un seul endroit.
+
+#### Que puis-je trouver sur ce site ?
+Des projets de développement, des illustrations, de la musique, des articles et de la recherche en investissement, organisés par discipline.
+
+#### Comment puis-je prendre contact ?
+Envoyez un e-mail à contact@meteora-cs.com.

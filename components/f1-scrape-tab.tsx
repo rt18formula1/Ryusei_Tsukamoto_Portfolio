@@ -25,8 +25,8 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
   const thClass = "py-2 px-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b-2 border-gray-200";
   const tdClass = "py-2 px-3 border-b border-gray-100";
 
-  if (loading) return <div className="text-center py-16 text-gray-400">{tr(language, "読み込み中...", "Loading...", "加载中...", "불러오는 중...", "Cargando...")}</div>;
-  if (!data) return <div className="text-center py-16 text-gray-400">{tr(language, "データがありません", "No data", "暂无数据", "데이터가 없습니다", "Sin datos")}</div>;
+  if (loading) return <div className="text-center py-16 text-gray-400">{tr(language, "読み込み中...", "Loading...", "加载中...", "불러오는 중...", "Cargando...", "Chargement...")}</div>;
+  if (!data) return <div className="text-center py-16 text-gray-400">{tr(language, "データがありません", "No data", "暂无数据", "데이터가 없습니다", "Sin datos", "Aucune donnée")}</div>;
 
   // Schedule: static data for 2018-2025, F1_2026_CALENDAR for 2026, iCal links for 2027+
   if (tab === "schedule") {
@@ -36,16 +36,16 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
 
     return (
       <div>
-        <h2 className="text-xl font-bold mb-2">{year} {tr(language, "シーズンスケジュール", "Season Schedule", "赛季赛程", "시즌 스케줄", "Calendario de la temporada")}</h2>
+        <h2 className="text-xl font-bold mb-2">{year} {tr(language, "シーズンスケジュール", "Season Schedule", "赛季赛程", "시즌 스케줄", "Calendario de la temporada", "Calendrier de la saison")}</h2>
         <a href={localizedPath("/calendar", language)} className="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:underline mb-4 block">
-          {tr(language, "→ カレンダーページで見る", "→ View in Calendar page", "→ 在日历页面查看", "→ 캘린더 페이지에서 보기", "→ Ver en la página del calendario")}
+          {tr(language, "→ カレンダーページで見る", "→ View in Calendar page", "→ 在日历页面查看", "→ 캘린더 페이지에서 보기", "→ Ver en la página del calendario", "→ Voir sur la page du calendrier")}
         </a>
 
         {/* Calendar registration panel for seasons with iCal/gcal URL */}
         {calLinks && (
           <div className="mb-6 p-4 bg-gray-50 rounded-xl border border-gray-200 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
             <div className="flex-1">
-              <p className="text-sm font-semibold text-gray-700">{tr(language, "カレンダーに登録", "Add to Calendar", "添加到日历", "캘린더에 등록", "Añadir al calendario")}</p>
+              <p className="text-sm font-semibold text-gray-700">{tr(language, "カレンダーに登録", "Add to Calendar", "添加到日历", "캘린더에 등록", "Añadir al calendario", "Ajouter au calendrier")}</p>
               {calLinks.note && <p className="text-xs text-gray-500 mt-0.5">{calLinks.note}</p>}
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -56,7 +56,7 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition-colors"
                 >
-                  📅 {tr(language, "Google カレンダー", "Google Calendar", "Google 日历", "Google 캘린더", "Google Calendar")}
+                  📅 {tr(language, "Google カレンダー", "Google Calendar", "Google 日历", "Google 캘린더", "Google Calendar", "Google Calendar")}
                 </a>
               )}
               {calLinks.ical && (
@@ -64,7 +64,7 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
                   href={calLinks.ical}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-800 text-white text-xs font-semibold rounded-lg hover:bg-gray-900 transition-colors"
                 >
-                  📆 {tr(language, "iCal / Apple カレンダー", "iCal / Apple Calendar", "iCal / Apple 日历", "iCal / Apple 캘린더", "iCal / Apple Calendar")}
+                  📆 {tr(language, "iCal / Apple カレンダー", "iCal / Apple Calendar", "iCal / Apple 日历", "iCal / Apple 캘린더", "iCal / Apple Calendar", "iCal / Apple Calendar")}
                 </a>
               )}
             </div>
@@ -99,8 +99,8 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
         ) : (
           <div className="text-center py-16 text-gray-400">
             <p className="text-lg mb-2">📅</p>
-            <p className="font-medium">{language === "es" ? `Los datos del calendario de ${year} aún no están registrados` : `${year}年のカレンダーデータは未登録です`}</p>
-            <p className="text-sm mt-1">{language === "es" ? "Cuando el sitio oficial publique la URL de iCal, añádela a F1_CALENDAR_LINKS en lib/f1-calendar-data.ts" : "公式サイトでiCal URLが公開され次第、lib/f1-calendar-data.ts の F1_CALENDAR_LINKS に追記してください"}</p>
+            <p className="font-medium">{language === "es" ? `Los datos del calendario de ${year} aún no están registrados` : language === "fr" ? `Les données du calendrier ${year} ne sont pas encore enregistrées` : `${year}年のカレンダーデータは未登録です`}</p>
+            <p className="text-sm mt-1">{language === "es" ? "Cuando el sitio oficial publique la URL de iCal, añádela a F1_CALENDAR_LINKS en lib/f1-calendar-data.ts" : language === "fr" ? "Lorsque le site officiel publiera l'URL iCal, ajoutez-la à F1_CALENDAR_LINKS dans lib/f1-calendar-data.ts" : "公式サイトでiCal URLが公開され次第、lib/f1-calendar-data.ts の F1_CALENDAR_LINKS に追記してください"}</p>
           </div>
         )}
       </div>

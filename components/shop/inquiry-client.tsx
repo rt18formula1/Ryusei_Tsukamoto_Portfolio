@@ -20,23 +20,23 @@ export function InquiryClient() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const t = {
-    title: tr(lang, "ショップに関するお問い合わせ", "Shop Inquiry", "商店咨询", "숍 관련 문의", "Consulta sobre la tienda"),
-    desc: tr(lang, "商品についてのご質問やご注文に関するお問い合わせはこちらからお願いいたします。", "Please use this form for questions about products or inquiries regarding your order.", "如对商品有疑问，或需要咨询订单相关事宜，请使用此表单联系。", "상품에 대한 질문이나 주문 관련 문의는 이곳으로 부탁드립니다.", "Usa este formulario para preguntas sobre productos o consultas sobre tu pedido."),
-    name: tr(lang, "お名前", "Name", "姓名", "이름", "Nombre"),
-    namePlaceholder: tr(lang, "山田 太郎", "John Doe", "张三", "홍길동", "Juan Pérez"),
-    email: tr(lang, "メールアドレス", "Email", "电子邮箱", "이메일 주소", "Correo electrónico"),
-    emailPlaceholder: tr(lang, "example@example.com", "example@example.com", "example@example.com", "example@example.com", "example@example.com"),
-    orderId: tr(lang, "注文番号（任意）", "Order ID (Optional)", "订单编号（可选）", "주문 번호(선택)", "N.º de pedido (opcional)"),
-    orderIdPlaceholder: tr(lang, "例: ORD-12345", "e.g. ORD-12345", "例：ORD-12345", "예: ORD-12345", "ej.: ORD-12345"),
-    subject: tr(lang, "件名", "Subject", "主题", "제목", "Asunto"),
-    subjectPlaceholder: tr(lang, "商品の配送について", "Regarding product delivery", "关于商品配送", "상품 배송에 관하여", "Sobre la entrega del producto"),
-    message: tr(lang, "お問い合わせ内容", "Message", "咨询内容", "문의 내용", "Mensaje"),
-    messagePlaceholder: tr(lang, "お問い合わせ内容をご記入ください", "Please enter your message here", "请填写咨询内容", "문의 내용을 입력해 주세요", "Escribe tu mensaje aquí"),
-    submit: tr(lang, "送信する", "Send Message", "发送", "전송하기", "Enviar mensaje"),
-    submitting: tr(lang, "送信中...", "Sending...", "发送中...", "전송 중...", "Enviando..."),
-    success: tr(lang, "お問い合わせを送信しました。内容を確認次第、ご連絡いたします。", "Your inquiry has been sent. We will get back to you shortly.", "咨询已发送。我们确认后会尽快与您联系。", "문의를 전송했습니다. 내용을 확인한 뒤 연락드리겠습니다.", "Tu consulta se ha enviado. Te responderemos en breve."),
-    error: tr(lang, "エラーが発生しました。時間をおいて再度お試しください。", "An error occurred. Please try again later.", "发生错误，请稍后再试。", "오류가 발생했습니다. 잠시 후 다시 시도해 주세요.", "Se ha producido un error. Inténtalo de nuevo más tarde."),
-    backToShop: tr(lang, "ショップに戻る", "Back to Shop", "返回商店", "숍으로 돌아가기", "Volver a la tienda"),
+    title: tr(lang, "ショップに関するお問い合わせ", "Shop Inquiry", "商店咨询", "숍 관련 문의", "Consulta sobre la tienda", "Question sur la boutique"),
+    desc: tr(lang, "商品についてのご質問やご注文に関するお問い合わせはこちらからお願いいたします。", "Please use this form for questions about products or inquiries regarding your order.", "如对商品有疑问，或需要咨询订单相关事宜，请使用此表单联系。", "상품에 대한 질문이나 주문 관련 문의는 이곳으로 부탁드립니다.", "Usa este formulario para preguntas sobre productos o consultas sobre tu pedido.", "Utilisez ce formulaire pour toute question sur les produits ou votre commande."),
+    name: tr(lang, "お名前", "Name", "姓名", "이름", "Nombre", "Prénom"),
+    namePlaceholder: tr(lang, "山田 太郎", "John Doe", "张三", "홍길동", "Juan Pérez", "Jean Dupont"),
+    email: tr(lang, "メールアドレス", "Email", "电子邮箱", "이메일 주소", "Correo electrónico", "Adresse e-mail"),
+    emailPlaceholder: tr(lang, "example@example.com", "example@example.com", "example@example.com", "example@example.com", "example@example.com", "example@example.com"),
+    orderId: tr(lang, "注文番号（任意）", "Order ID (Optional)", "订单编号（可选）", "주문 번호(선택)", "N.º de pedido (opcional)", "N° de commande (facultatif)"),
+    orderIdPlaceholder: tr(lang, "例: ORD-12345", "e.g. ORD-12345", "例：ORD-12345", "예: ORD-12345", "ej.: ORD-12345", "ex. : ORD-12345"),
+    subject: tr(lang, "件名", "Subject", "主题", "제목", "Asunto", "Objet"),
+    subjectPlaceholder: tr(lang, "商品の配送について", "Regarding product delivery", "关于商品配送", "상품 배송에 관하여", "Sobre la entrega del producto", "À propos de la livraison du produit"),
+    message: tr(lang, "お問い合わせ内容", "Message", "咨询内容", "문의 내용", "Mensaje", "Message"),
+    messagePlaceholder: tr(lang, "お問い合わせ内容をご記入ください", "Please enter your message here", "请填写咨询内容", "문의 내용을 입력해 주세요", "Escribe tu mensaje aquí", "Écrivez votre message ici"),
+    submit: tr(lang, "送信する", "Send Message", "发送", "전송하기", "Enviar mensaje", "Envoyer le message"),
+    submitting: tr(lang, "送信中...", "Sending...", "发送中...", "전송 중...", "Enviando...", "Envoi en cours..."),
+    success: tr(lang, "お問い合わせを送信しました。内容を確認次第、ご連絡いたします。", "Your inquiry has been sent. We will get back to you shortly.", "咨询已发送。我们确认后会尽快与您联系。", "문의를 전송했습니다. 내용을 확인한 뒤 연락드리겠습니다.", "Tu consulta se ha enviado. Te responderemos en breve.", "Votre demande a été envoyée. Nous vous répondrons sous peu."),
+    error: tr(lang, "エラーが発生しました。時間をおいて再度お試しください。", "An error occurred. Please try again later.", "发生错误，请稍后再试。", "오류가 발생했습니다. 잠시 후 다시 시도해 주세요.", "Se ha producido un error. Inténtalo de nuevo más tarde.", "Une erreur s'est produite. Veuillez réessayer plus tard."),
+    backToShop: tr(lang, "ショップに戻る", "Back to Shop", "返回商店", "숍으로 돌아가기", "Volver a la tienda", "Retour à la boutique"),
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -94,7 +94,7 @@ export function InquiryClient() {
                 onClick={() => setStatus("idle")}
                 className="mt-8 px-8 py-3 bg-black text-white font-black uppercase tracking-widest text-sm rounded-full hover:bg-gray-800 transition-all"
               >
-                {tr(lang, "新しく問い合わせる", "Send another inquiry", "再次咨询", "새로 문의하기", "Enviar otra consulta")}
+                {tr(lang, "新しく問い合わせる", "Send another inquiry", "再次咨询", "새로 문의하기", "Enviar otra consulta", "Envoyer une autre demande")}
               </button>
             </div>
           ) : (
@@ -164,13 +164,13 @@ export function InquiryClient() {
                     onChange={handleChange as any}
                     className="w-full px-4 py-3 bg-gray-50 border border-black/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all appearance-none"
                   >
-                    <option value="">{tr(lang, "選択してください", "Select a topic", "请选择", "선택해 주세요", "Selecciona un tema")}</option>
-                    <option value="Order inquiry">{tr(lang, "ご注文について", "Order inquiry", "关于订单", "주문에 관하여", "Consulta sobre un pedido")}</option>
-                    <option value="Shipping inquiry">{tr(lang, "発送・配送について", "Shipping inquiry", "关于发货与配送", "발송·배송에 관하여", "Consulta sobre envíos")}</option>
-                    <option value="Product question">{tr(lang, "商品について", "Product question", "关于商品", "상품에 관하여", "Pregunta sobre un producto")}</option>
-                    <option value="Commission request">{tr(lang, "コミッションについて", "Commission request", "关于委托", "커미션에 관하여", "Solicitud de encargo")}</option>
-                    <option value="Payment issue">{tr(lang, "お支払いについて", "Payment issue", "关于付款", "결제에 관하여", "Problema con el pago")}</option>
-                    <option value="Other">{tr(lang, "その他", "Other", "其他", "기타", "Otro")}</option>
+                    <option value="">{tr(lang, "選択してください", "Select a topic", "请选择", "선택해 주세요", "Selecciona un tema", "Sélectionnez un sujet")}</option>
+                    <option value="Order inquiry">{tr(lang, "ご注文について", "Order inquiry", "关于订单", "주문에 관하여", "Consulta sobre un pedido", "Question sur une commande")}</option>
+                    <option value="Shipping inquiry">{tr(lang, "発送・配送について", "Shipping inquiry", "关于发货与配送", "발송·배송에 관하여", "Consulta sobre envíos", "Question sur la livraison")}</option>
+                    <option value="Product question">{tr(lang, "商品について", "Product question", "关于商品", "상품에 관하여", "Pregunta sobre un producto", "Question sur un produit")}</option>
+                    <option value="Commission request">{tr(lang, "コミッションについて", "Commission request", "关于委托", "커미션에 관하여", "Solicitud de encargo", "Demande de commande")}</option>
+                    <option value="Payment issue">{tr(lang, "お支払いについて", "Payment issue", "关于付款", "결제에 관하여", "Problema con el pago", "Problème de paiement")}</option>
+                    <option value="Other">{tr(lang, "その他", "Other", "其他", "기타", "Otro", "Autre")}</option>
                   </select>
                 </div>
               </div>

@@ -9,7 +9,8 @@ const SITE_NAME: Record<Language, string> = {
   en: "Ryusei Tsukamoto Portfolio",
   zh: "塚本隆正作品集",
   ko: "츠카모토 류세이 포트폴리오",
-  es: "Portafolio de Ryusei Tsukamoto",
+  es: "Portafolio de Ryusei Tsukamoto", fr: "Portfolio de Ryusei Tsukamoto",
+  fr: "Portfolio de Ryusei Tsukamoto",
 };
 
 type LocalizedMetadataOptions = {
@@ -23,7 +24,7 @@ type LocalizedMetadataOptions = {
 };
 
 /**
- * Metadata with canonical + hreflang (ja / en / zh-CN / ko / es / x-default)
+ * Metadata with canonical + hreflang (ja / en / zh-CN / ko / es / fr / x-default)
  * alternates, localized Open Graph and Twitter cards.
  */
 export function localizedMetadata({

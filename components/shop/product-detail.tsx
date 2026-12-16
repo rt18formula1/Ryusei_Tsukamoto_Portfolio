@@ -47,7 +47,7 @@ export function ProductDetail({ product }: { product: Product }) {
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Breadcrumb */}
       <div className="mb-8 flex items-center gap-2 text-sm text-gray-400">
-        <Link href={localize("/shop")} className="hover:text-black transition-colors">{lang === "zh" ? "商店" : lang === "ko" ? "숍" : lang === "es" ? "Tienda" : lang === "fr" ? "Boutique" : lang === "de" ? "Shop" : "Shop"}</Link>
+        <Link href={localize("/shop")} className="hover:text-black transition-colors">{lang === "zh" ? "商店" : lang === "ko" ? "숍" : lang === "es" ? "Tienda" : lang === "fr" ? "Boutique" : lang === "de" ? "Shop" : lang === "it" ? "Shop" : "Shop"}</Link>
         <span>/</span>
         <span className="text-black font-medium truncate max-w-[200px]">{name}</span>
       </div>
@@ -75,7 +75,7 @@ export function ProductDetail({ product }: { product: Product }) {
           {/* Type badge + lang toggle */}
           <div className="flex items-center justify-between mb-4">
             <span className="inline-block px-3 py-1 bg-black/5 rounded-full text-[10px] font-black uppercase tracking-widest text-gray-500">
-              {lang === "zh" ? ({ digital: "数字内容", physical: "实体商品", skill: "技能 / 委托" } as Record<string,string>)[product.type || "digital"] : lang === "ko" ? ({ digital: "디지털 콘텐츠", physical: "실물 상품", skill: "스킬 / 커미션" } as Record<string,string>)[product.type || "digital"] : lang === "es" ? ({ digital: "Contenido digital", physical: "Producto físico", skill: "Habilidad / Encargo" } as Record<string,string>)[product.type || "digital"] : lang === "fr" ? ({ digital: "Contenu numérique", physical: "Produit physique", skill: "Compétence / Commande" } as Record<string,string>)[product.type || "digital"] : lang === "de" ? ({ digital: "Digitaler Inhalt", physical: "Physisches Produkt", skill: "Fähigkeit / Auftrag" } as Record<string,string>)[product.type || "digital"] : TYPE_LABELS[product.type || "digital"]}
+              {lang === "zh" ? ({ digital: "数字内容", physical: "实体商品", skill: "技能 / 委托" } as Record<string,string>)[product.type || "digital"] : lang === "ko" ? ({ digital: "디지털 콘텐츠", physical: "실물 상품", skill: "스킬 / 커미션" } as Record<string,string>)[product.type || "digital"] : lang === "es" ? ({ digital: "Contenido digital", physical: "Producto físico", skill: "Habilidad / Encargo" } as Record<string,string>)[product.type || "digital"] : lang === "fr" ? ({ digital: "Contenu numérique", physical: "Produit physique", skill: "Compétence / Commande" } as Record<string,string>)[product.type || "digital"] : lang === "de" ? ({ digital: "Digitaler Inhalt", physical: "Physisches Produkt", skill: "Fähigkeit / Auftrag" } as Record<string,string>)[product.type || "digital"] : lang === "it" ? ({ digital: "Contenuto digitale", physical: "Prodotto fisico", skill: "Abilità / commissione" } as Record<string,string>)[product.type || "digital"] : TYPE_LABELS[product.type || "digital"]}
             </span>
             <LanguageSwitcher />
           </div>
@@ -89,17 +89,17 @@ export function ProductDetail({ product }: { product: Product }) {
             </p>
             {product.stock !== null && product.stock <= 5 && product.stock > 0 && (
               <p className="text-xs font-bold text-orange-500 mt-2">
-                {lang === "zh" ? `仅剩 ${product.stock} 件` : lang === "ko" ? `재고 ${product.stock}개 남음` : lang === "es" ? `Quedan ${product.stock}` : lang === "fr" ? `Plus que ${product.stock}` : lang === "de" ? `Nur noch ${product.stock} übrig` : `残り${product.stock}点`}
+                {lang === "zh" ? `仅剩 ${product.stock} 件` : lang === "ko" ? `재고 ${product.stock}개 남음` : lang === "es" ? `Quedan ${product.stock}` : lang === "fr" ? `Plus que ${product.stock}` : lang === "de" ? `Nur noch ${product.stock} übrig` : lang === "it" ? `Solo ${product.stock} rimasti` : `残り${product.stock}点`}
               </p>
             )}
           </div>
 
-          {(lang === "zh" || lang === "ko" || lang === "es" || lang === "fr" || lang === "de") && description && <p className="mb-3 text-xs text-gray-400">{lang === "es" ? "Nota: la descripción del producto aún no tiene versión en español, por lo que a continuación se muestra el texto original en japonés." : lang === "fr" ? "Note : la description du produit n'a pas encore de version française ; le texte original en japonais est donc affiché ci-dessous." : lang === "de" ? "Hinweis: Die Produktbeschreibung hat noch keine deutsche Version; daher wird unten der japanische Originaltext angezeigt." : lang === "ko" ? "참고: 상품 설명은 아직 한국어 버전이 없어 아래에 일본어 원문을 표시합니다." : "注：商品说明尚无中文版本，以下显示日文原文。"}</p>}
+          {(lang === "zh" || lang === "ko" || lang === "es" || lang === "fr" || lang === "de" || lang === "it") && description && <p className="mb-3 text-xs text-gray-400">{lang === "es" ? "Nota: la descripción del producto aún no tiene versión en español, por lo que a continuación se muestra el texto original en japonés." : lang === "fr" ? "Note : la description du produit n'a pas encore de version française ; le texte original en japonais est donc affiché ci-dessous." : lang === "de" ? "Hinweis: Die Produktbeschreibung hat noch keine deutsche Version; daher wird unten der japanische Originaltext angezeigt." : lang === "it" ? "Nota: la descrizione del prodotto non ha ancora una versione italiana, quindi di seguito viene mostrato il testo originale giapponese." : lang === "ko" ? "참고: 상품 설명은 아직 한국어 버전이 없어 아래에 일본어 원문을 표시합니다." : "注：商品说明尚无中文版本，以下显示日文原文。"}</p>}
           <div className="prose prose-sm mb-10 text-gray-600 leading-relaxed">
             {description ? (
               <p className="whitespace-pre-wrap">{description}</p>
             ) : (
-              <p className="italic text-gray-400">{lang === "zh" ? "暂无说明。" : lang === "ko" ? "아직 설명이 없습니다." : lang === "es" ? "No hay descripción disponible." : lang === "fr" ? "Aucune description disponible." : lang === "de" ? "Keine Beschreibung verfügbar." : "No description available."}</p>
+              <p className="italic text-gray-400">{lang === "zh" ? "暂无说明。" : lang === "ko" ? "아직 설명이 없습니다." : lang === "es" ? "No hay descripción disponible." : lang === "fr" ? "Aucune description disponible." : lang === "de" ? "Keine Beschreibung verfügbar." : lang === "it" ? "Nessuna descrizione disponibile." : "No description available."}</p>
             )}
           </div>
 
@@ -115,7 +115,7 @@ export function ProductDetail({ product }: { product: Product }) {
                       : "bg-black text-white hover:bg-gray-900"
                   }`}
                 >
-                  {added ? (lang === "zh" ? "✓ 已加入购物车" : lang === "ko" ? "✓ 장바구니에 담았습니다" : lang === "es" ? "✓ Añadido al carrito" : lang === "fr" ? "✓ Ajouté au panier" : lang === "de" ? "✓ Zum Warenkorb hinzugefügt" : "✓ Added to Cart") : inCart ? (lang === "zh" ? "再加入一件" : lang === "ko" ? "하나 더 담기" : lang === "es" ? "Añadir otro al carrito" : lang === "fr" ? "En ajouter un autre au panier" : lang === "de" ? "Weiteren Artikel in den Warenkorb legen" : "Add More to Cart") : (lang === "zh" ? "加入购物车" : lang === "ko" ? "장바구니에 담기" : lang === "es" ? "Añadir al carrito" : lang === "fr" ? "Ajouter au panier" : lang === "de" ? "In den Warenkorb" : "Add to Cart")}
+                  {added ? (lang === "zh" ? "✓ 已加入购物车" : lang === "ko" ? "✓ 장바구니에 담았습니다" : lang === "es" ? "✓ Añadido al carrito" : lang === "fr" ? "✓ Ajouté au panier" : lang === "de" ? "✓ Zum Warenkorb hinzugefügt" : lang === "it" ? "✓ Aggiunto al carrello" : "✓ Added to Cart") : inCart ? (lang === "zh" ? "再加入一件" : lang === "ko" ? "하나 더 담기" : lang === "es" ? "Añadir otro al carrito" : lang === "fr" ? "En ajouter un autre au panier" : lang === "de" ? "Weiteren Artikel in den Warenkorb legen" : lang === "it" ? "Aggiungi un altro articolo al carrello" : "Add More to Cart") : (lang === "zh" ? "加入购物车" : lang === "ko" ? "장바구니에 담기" : lang === "es" ? "Añadir al carrito" : lang === "fr" ? "Ajouter au panier" : lang === "de" ? "In den Warenkorb" : lang === "it" ? "Aggiungi al carrello" : "Add to Cart")}
                 </button>
                 {inCart && (
                   <Link
@@ -134,11 +134,11 @@ export function ProductDetail({ product }: { product: Product }) {
                 disabled
                 className="w-full py-4 bg-gray-100 text-gray-400 rounded-2xl font-black text-sm cursor-not-allowed"
               >
-                {product.status === "sold_out" ? (lang === "zh" ? "已售罄" : lang === "ko" ? "품절" : lang === "es" ? "Agotado" : lang === "fr" ? "Épuisé" : lang === "de" ? "Ausverkauft" : "Sold Out") : (lang === "zh" ? "即将上架" : lang === "ko" ? "곧 출시" : lang === "es" ? "Próximamente" : lang === "fr" ? "Bientôt disponible" : lang === "de" ? "Demnächst verfügbar" : "Coming Soon")}
+                {product.status === "sold_out" ? (lang === "zh" ? "已售罄" : lang === "ko" ? "품절" : lang === "es" ? "Agotado" : lang === "fr" ? "Épuisé" : lang === "de" ? "Ausverkauft" : lang === "it" ? "Esaurito" : "Sold Out") : (lang === "zh" ? "即将上架" : lang === "ko" ? "곧 출시" : lang === "es" ? "Próximamente" : lang === "fr" ? "Bientôt disponible" : lang === "de" ? "Demnächst verfügbar" : lang === "it" ? "Prossimamente" : "Coming Soon")}
               </button>
             )}
             <p className="text-[10px] text-center text-gray-400 uppercase tracking-widest font-bold">
-              {lang === "zh" ? "通过 Stripe 安全结账" : lang === "ko" ? "Stripe로 안전하게 결제" : lang === "es" ? "Pago seguro con Stripe" : lang === "fr" ? "Paiement sécurisé avec Stripe" : lang === "de" ? "Sichere Zahlung mit Stripe" : "Secure Checkout with Stripe"}
+              {lang === "zh" ? "通过 Stripe 安全结账" : lang === "ko" ? "Stripe로 안전하게 결제" : lang === "es" ? "Pago seguro con Stripe" : lang === "fr" ? "Paiement sécurisé avec Stripe" : lang === "de" ? "Sichere Zahlung mit Stripe" : lang === "it" ? "Pagamento sicuro con Stripe" : "Secure Checkout with Stripe"}
             </p>
           </div>
         </div>
@@ -148,23 +148,23 @@ export function ProductDetail({ product }: { product: Product }) {
       <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 pt-12 border-t border-black/5">
         <div className="p-6 bg-gray-50 rounded-2xl">
           <div className="text-2xl mb-3">🚚</div>
-          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "全球配送" : lang === "ko" ? "전 세계 배송" : lang === "es" ? "Envío a todo el mundo" : lang === "fr" ? "Livraison dans le monde entier" : lang === "de" ? "Weltweite Lieferung" : "Worldwide Shipping"}</h3>
+          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "全球配送" : lang === "ko" ? "전 세계 배송" : lang === "es" ? "Envío a todo el mundo" : lang === "fr" ? "Livraison dans le monde entier" : lang === "de" ? "Weltweite Lieferung" : lang === "it" ? "Consegna in tutto il mondo" : "Worldwide Shipping"}</h3>
           <p className="text-xs text-gray-500 leading-relaxed">
-            {lang === "zh" ? "所有实体商品均可快速配送并提供物流追踪。" : lang === "ko" ? "모든 실물 상품은 빠른 배송과 배송 추적을 제공합니다." : lang === "es" ? "Envío rápido con seguimiento disponible para todos los productos físicos." : lang === "fr" ? "Livraison rapide avec suivi disponible pour tous les produits physiques." : lang === "de" ? "Schnelle Lieferung mit Sendungsverfolgung für alle physischen Produkte verfügbar." : "Fast and tracked shipping available for all physical goods."}
+            {lang === "zh" ? "所有实体商品均可快速配送并提供物流追踪。" : lang === "ko" ? "모든 실물 상품은 빠른 배송과 배송 추적을 제공합니다." : lang === "es" ? "Envío rápido con seguimiento disponible para todos los productos físicos." : lang === "fr" ? "Livraison rapide avec suivi disponible pour tous les produits physiques." : lang === "de" ? "Schnelle Lieferung mit Sendungsverfolgung für alle physischen Produkte verfügbar." : lang === "it" ? "Consegna rapida con tracciamento disponibile per tutti i prodotti fisici." : "Fast and tracked shipping available for all physical goods."}
           </p>
         </div>
         <div className="p-6 bg-gray-50 rounded-2xl">
           <div className="text-2xl mb-3">⚡</div>
-          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "数字内容即时交付" : lang === "ko" ? "디지털 콘텐츠 즉시 배송" : lang === "es" ? "Acceso digital instantáneo" : lang === "fr" ? "Accès numérique instantané" : lang === "de" ? "Sofortiger digitaler Zugriff" : "Instant Digital Access"}</h3>
+          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "数字内容即时交付" : lang === "ko" ? "디지털 콘텐츠 즉시 배송" : lang === "es" ? "Acceso digital instantáneo" : lang === "fr" ? "Accès numérique instantané" : lang === "de" ? "Sofortiger digitaler Zugriff" : lang === "it" ? "Accesso digitale immediato" : "Instant Digital Access"}</h3>
           <p className="text-xs text-gray-500 leading-relaxed">
-            {lang === "zh" ? "数字内容将在结账后立即交付。" : lang === "ko" ? "디지털 콘텐츠는 결제 후 즉시 배송됩니다." : lang === "es" ? "El contenido digital se entrega inmediatamente después del pago." : lang === "fr" ? "Le contenu numérique est livré immédiatement après le paiement." : lang === "de" ? "Digitale Inhalte werden unmittelbar nach der Zahlung geliefert." : "Digital content is delivered immediately after checkout."}
+            {lang === "zh" ? "数字内容将在结账后立即交付。" : lang === "ko" ? "디지털 콘텐츠는 결제 후 즉시 배송됩니다." : lang === "es" ? "El contenido digital se entrega inmediatamente después del pago." : lang === "fr" ? "Le contenu numérique est livré immédiatement après le paiement." : lang === "de" ? "Digitale Inhalte werden unmittelbar nach der Zahlung geliefert." : lang === "it" ? "I contenuti digitali vengono consegnati immediatamente dopo il pagamento." : "Digital content is delivered immediately after checkout."}
           </p>
         </div>
         <div className="p-6 bg-gray-50 rounded-2xl">
           <div className="text-2xl mb-3">🛡️</div>
-          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "安全支付" : lang === "ko" ? "안전한 결제" : lang === "es" ? "Pago seguro" : lang === "fr" ? "Paiement sécurisé" : lang === "de" ? "Sichere Zahlung" : "Secure Payment"}</h3>
+          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "安全支付" : lang === "ko" ? "안전한 결제" : lang === "es" ? "Pago seguro" : lang === "fr" ? "Paiement sécurisé" : lang === "de" ? "Sichere Zahlung" : lang === "it" ? "Pagamento sicuro" : "Secure Payment"}</h3>
           <p className="text-xs text-gray-500 leading-relaxed">
-            {lang === "zh" ? "所有交易均由 Stripe 安全处理。" : lang === "ko" ? "모든 거래는 Stripe가 안전하게 처리합니다." : lang === "es" ? "Todas las transacciones se procesan de forma segura con Stripe." : lang === "fr" ? "Toutes les transactions sont traitées en toute sécurité avec Stripe." : lang === "de" ? "Alle Transaktionen werden sicher mit Stripe verarbeitet." : "All transactions are handled securely by Stripe."}
+            {lang === "zh" ? "所有交易均由 Stripe 安全处理。" : lang === "ko" ? "모든 거래는 Stripe가 안전하게 처리합니다." : lang === "es" ? "Todas las transacciones se procesan de forma segura con Stripe." : lang === "fr" ? "Toutes les transactions sont traitées en toute sécurité avec Stripe." : lang === "de" ? "Alle Transaktionen werden sicher mit Stripe verarbeitet." : lang === "it" ? "Tutte le transazioni sono elaborate in modo sicuro con Stripe." : "All transactions are handled securely by Stripe."}
           </p>
         </div>
       </div>

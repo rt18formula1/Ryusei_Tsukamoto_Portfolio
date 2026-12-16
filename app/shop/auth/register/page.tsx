@@ -359,6 +359,55 @@ const t = {
     errShort: "Das Passwort muss mindestens 8 Zeichen lang sein",
     errDuplicate: "Diese E-Mail-Adresse ist bereits registriert. Bitte melden Sie sich an.",
     prefixAt: "@",
+  }, it: {
+    alreadyHave: "Hai già un account? Accedi",
+    title: "Crea un account",
+    steps: {
+      account: "Informazioni sull'account",
+      profile: "Profilo",
+      address: "Indirizzo",
+      agree: "Informativa sulla privacy",
+    },
+    email: "Indirizzo e-mail",
+    password: "Password",
+    passwordNote: "Almeno 8 caratteri",
+    passwordConfirm: "Conferma la password",
+    passwordConfirmNote: "Ripeti la password",
+    next: "Avanti",
+    back: "Indietro",
+    lastName: "Cognome",
+    firstName: "Nome",
+    userId: "ID utente",
+    userIdNote: "Facoltativo. Se lasciato vuoto, verrà assegnato un ID anonimo. Può essere modificato in seguito.",
+    postalCode: "Codice postale",
+    prefecture: "Prefettura",
+    city: "Città / comune",
+    address1: "Indirizzo (riga 1)",
+    address2: "Indirizzo (riga 2)",
+    address2Note: "facoltativo",
+    country: "Paese",
+    search: "Cerca",
+    skip: "Salta (solo digitale)",
+    privacyTitle: "Informativa sulla privacy / Termini di servizio",
+    privacyBody: [
+      "Questo shop raccoglie i tuoi dati personali (nome, indirizzo e-mail e indirizzo) per elaborare gli ordini e consegnare i prodotti.",
+      "Le tue informazioni non vengono condivise con terzi, salvo quanto necessario per l'esecuzione del tuo ordine.",
+      "I tuoi dati sono conservati in modo sicuro e puoi richiederne la cancellazione in qualsiasi momento contattandoci.",
+      "Creando un account accetti di ricevere e-mail di conferma dell'ordine e di notifica della spedizione.",
+      "Tutti gli acquisti sono definitivi, a meno che il prodotto non sia difettoso o non corrisponda alla descrizione.",
+      "Per i prodotti digitali non è possibile alcun rimborso dopo la consegna del contenuto.",
+      "Per i prodotti fisici, in caso di problemi contattaci entro 7 giorni dal ricevimento.",
+    ],
+    agreeCheck: "Ho letto e accetto l'informativa sulla privacy e i termini di servizio.",
+    createAccount: "Crea un account",
+    creating: "Creazione dell'account...",
+    doneTitle: "Controlla la tua e-mail",
+    doneBody1: "Abbiamo inviato un link di conferma a",
+    backToShop: "Torna allo shop",
+    errMismatch: "Le password non coincidono",
+    errShort: "La password deve contenere almeno 8 caratteri",
+    errDuplicate: "Questo indirizzo e-mail è già registrato. Accedi.",
+    prefixAt: "@",
   }
 };
 
@@ -437,7 +486,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : lang === "ko" ? ". 링크를 클릭해 계정을 활성화해 주세요." : lang === "es" ? ". Haz clic en el enlace para verificar tu cuenta." : lang === "fr" ? ". Cliquez sur le lien pour vérifier votre compte." : lang === "de" ? ". Klicken Sie auf den Link, um Ihr Konto zu bestätigen." : ". Please click the link to verify your account."}</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : lang === "ko" ? ". 링크를 클릭해 계정을 활성화해 주세요." : lang === "es" ? ". Haz clic en el enlace para verificar tu cuenta." : lang === "fr" ? ". Cliquez sur le lien pour vérifier votre compte." : lang === "de" ? ". Klicken Sie auf den Link, um Ihr Konto zu bestätigen." : lang === "it" ? ". Fai clic sul link per verificare il tuo account." : ". Please click the link to verify your account."}</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -498,16 +547,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田", "야마다", "Yamada", "Yamada", "Yamada")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田", "야마다", "Yamada", "Yamada", "Yamada", "Yamada")} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎", "다로", "Taro", "Taro", "Taro")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎", "다로", "Taro", "Taro", "Taro", "Taro")} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选", "선택", "opcional", "facultatif", "optional")})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选", "선택", "opcional", "facultatif", "optional", "facoltativo")})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

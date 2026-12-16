@@ -1,7 +1,7 @@
-export type Language = "ja" | "en" | "zh" | "ko" | "es" | "fr" | "de";
+export type Language = "ja" | "en" | "zh" | "ko" | "es" | "fr" | "de" | "it";
 
-/** All supported languages, in switcher order. Add it here later. */
-export const LANGUAGES: Language[] = ["ja", "en", "zh", "ko", "es", "fr", "de"];
+/** All supported languages, in switcher order. */
+export const LANGUAGES: Language[] = ["ja", "en", "zh", "ko", "es", "fr", "de", "it"];
 
 /** URL prefix per language. Japanese (default) has no prefix. */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -11,7 +11,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   ko: "/ko",
   es: "/es",
   fr: "/fr",
-  de: "/de",
+  de: "/de", it: "/it",
 };
 
 /** Value for <html lang> and hreflang. */
@@ -22,7 +22,7 @@ export const HTML_LANG: Record<Language, string> = {
   ko: "ko",
   es: "es",
   fr: "fr",
-  de: "de",
+  de: "de", it: "it",
 };
 
 /** Open Graph locale per language. */
@@ -33,7 +33,7 @@ export const OG_LOCALE: Record<Language, string> = {
   ko: "ko_KR",
   es: "es_ES",
   fr: "fr_FR",
-  de: "de_DE",
+  de: "de_DE", it: "it_IT",
 };
 
 /** Short label shown in the language switcher. */
@@ -44,7 +44,7 @@ export const LANGUAGE_LABEL: Record<Language, string> = {
   ko: "한국어",
   es: "ES",
   fr: "FR",
-  de: "DE",
+  de: "DE", it: "IT",
 };
 
 /** BCP-47 locale for date/number formatting. */
@@ -55,19 +55,19 @@ export const FORMAT_LOCALE: Record<Language, string> = {
   ko: "ko-KR",
   es: "es-ES",
   fr: "fr-FR",
-  de: "de-DE",
+  de: "de-DE", it: "it-IT",
 };
 
 export type Localized<T> = Record<Language, T>;
 
-/** Pick the value for a language from a { ja, en, zh, ko, es, fr, de } object. */
+/** Pick the value for a language from a { ja, en, zh, ko, es, fr, de, it } object. */
 export function pick<T>(language: Language, values: Localized<T>): T {
   return values[language];
 }
 
-/** Inline seven-way string choice: tr(language, ja, en, zh, ko, es, fr, de). */
-export function tr(language: Language, ja: string, en: string, zh: string, ko: string, es: string, fr: string, de: string): string {
-  return language === "ja" ? ja : language === "en" ? en : language === "zh" ? zh : language === "ko" ? ko : language === "es" ? es : language === "fr" ? fr : de;
+/** Inline eight-way string choice: tr(language, ja, en, zh, ko, es, fr, de, it). */
+export function tr(language: Language, ja: string, en: string, zh: string, ko: string, es: string, fr: string, de: string, it: string): string {
+  return language === "ja" ? ja : language === "en" ? en : language === "zh" ? zh : language === "ko" ? ko : language === "es" ? es : language === "fr" ? fr : language === "de" ? de : it;
 }
 
 export const translations: Record<Language, Record<string, string>> = {
@@ -239,11 +239,35 @@ export const translations: Record<Language, Record<string, string>> = {
     readMore: "Weiterlesen →",
     calendarSection: "Kalender",
   },
+  it: {
+    navHome: "Pagina principale",
+    navProfile: "Profilo",
+    navNews: "Notizie",
+    navPortfolio: "Portfolio",
+    navRequest: "Commissione",
+    navContact: "Contatti",
+    navCalendar: "Calendario",
+    languageToggle: "Italiano",
+    admin: "Admin",
+    newsMore: "→ Vedi altro",
+    portfolioMore: "→ Vedi altro",
+    newsSection: "Notizie",
+    portfolioSection: "Portfolio",
+    profileHeading: "Profilo",
+    requestHeading: "Commissione",
+    requestText: "Invia le tue commissioni e richieste di illustrazione da qui.",
+    requestBtn: "Commissiona",
+    contactHeading: "Contatti",
+    contactText: "Invia le tue domande e richieste da qui.",
+    contactBtn: "Contattaci",
+    readMore: "Leggi di più →",
+    calendarSection: "Calendario",
+  },
 };
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have a dedicated localized version under /en, /zh, /ko, /es, /fr and /de. */
+/** Paths that have a dedicated localized version under /en, /zh, /ko, /es, /fr, /de and /it. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/profile",
@@ -274,7 +298,7 @@ const LOCALIZED_DYNAMIC_PATH =
 const LOCALIZED_SHOP_PRODUCT_PATH =
   /^\/shop\/(?!cart$|checkout$|mypage$|commission$|inquiry$|auth$)[^/]+$/;
 
-/** Language implied by a pathname: /en/* = en, /zh/* = zh, /ko/* = ko, /es/* = es, /fr/* = fr, /de/* = de, else ja. */
+/** Language implied by a pathname: /en/* = en, /zh/* = zh, /ko/* = ko, /es/* = es, /fr/* = fr, /de/* = de, /it/* = it, else ja. */
 export function languageFromPathname(pathname: string): Language {
   for (const language of LANGUAGES) {
     const prefix = LANGUAGE_PREFIX[language];
@@ -322,7 +346,11 @@ export function isGermanPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "de";
 }
 
-/** Whether a (Japanese) path has localized versions under /en, /zh, /ko, /es, /fr and /de. */
+export function isItalianPath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "it";
+}
+
+/** Whether a (Japanese) path has localized versions under /en, /zh, /ko, /es, /fr, /de and /it. */
 export function hasLocalizedVersion(pathname: string): boolean {
   const path = stripLanguagePrefix(pathname);
   return (
@@ -375,8 +403,8 @@ export function languageHome(language: Language): string {
 
 /**
  * DB content only has Japanese/English fields. English pages prefer the
- * English field; Japanese, Chinese, Korean, Spanish, French and German pages
- * prefer Japanese (Chinese, Korean, Spanish, French and German have no DB
+ * English field; Japanese, Chinese, Korean, Spanish, French, German and Italian pages
+ * prefer Japanese (Chinese, Korean, Spanish, French, German and Italian have no DB
  * fields yet, so they fall back to the Japanese original).
  */
 export function dbText(

@@ -38,7 +38,7 @@ export default function NewsPageClient({
             <h1 className="text-4xl md:text-8xl font-black tracking-tighter mb-4 uppercase">News</h1>
             <div className="h-2 w-16 md:w-24 bg-black mb-4 md:mb-8" />
             <p className="text-base md:text-xl text-gray-500 font-medium max-w-2xl leading-relaxed">
-              {language === "zh" ? "获取最新的 F1 比赛结果、赛事分析与围场动态。" : language === "ko" ? "최신 F1 세션 결과, 레이스 분석, 패독 소식을 확인하세요." : language === "es" ? "Mantente al día con los últimos resultados de las sesiones de F1, análisis de carreras e historias del paddock." : language === "fr" ? "Restez informé des derniers résultats des séances de F1, des analyses de course et des histoires du paddock." : language === "de" ? "Bleiben Sie über die neuesten Ergebnisse der F1-Sessions, Rennanalysen und Geschichten aus dem Fahrerlager informiert." : "Stay updated with the latest F1 session results, race analysis, and paddock stories."}
+              {language === "zh" ? "获取最新的 F1 比赛结果、赛事分析与围场动态。" : language === "ko" ? "최신 F1 세션 결과, 레이스 분석, 패독 소식을 확인하세요." : language === "es" ? "Mantente al día con los últimos resultados de las sesiones de F1, análisis de carreras e historias del paddock." : language === "fr" ? "Restez informé des derniers résultats des séances de F1, des analyses de course et des histoires du paddock." : language === "de" ? "Bleiben Sie über die neuesten Ergebnisse der F1-Sessions, Rennanalysen und Geschichten aus dem Fahrerlager informiert." : language === "it" ? "Resta aggiornato sugli ultimi risultati delle sessioni di F1, sulle analisi delle gare e sulle storie dal paddock." : "Stay updated with the latest F1 session results, race analysis, and paddock stories."}
             </p>
             
             {/* Tab Navigation */}
@@ -51,7 +51,7 @@ export default function NewsPageClient({
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                <span>{tr(language, "最新ニュース", "Latest News", "最新新闻", "최신 뉴스", "Últimas noticias", "Dernières actualités", "Aktuelle Neuigkeiten")}</span>{recentNews.length > 0 && <span className="ml-2 text-[10px] bg-black text-white rounded-full px-2 py-0.5">{recentNews.length}</span>}
+                <span>{tr(language, "最新ニュース", "Latest News", "最新新闻", "최신 뉴스", "Últimas noticias", "Dernières actualités", "Aktuelle Neuigkeiten", "Ultime notizie")}</span>{recentNews.length > 0 && <span className="ml-2 text-[10px] bg-black text-white rounded-full px-2 py-0.5">{recentNews.length}</span>}
               </button>
               <button
                 onClick={() => setActiveTab("backnumbers")}
@@ -61,7 +61,7 @@ export default function NewsPageClient({
                     : "text-gray-400 border-transparent hover:text-gray-600"
                 }`}
               >
-                <span>{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버", "Números anteriores", "Archives", "Archiv")}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>}
+                <span>{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버", "Números anteriores", "Archives", "Archiv", "Archivio")}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>}
               </button>
             </div>
           </div>
@@ -72,7 +72,7 @@ export default function NewsPageClient({
           {activeTab === "news" && (
             <section>
               <h2 className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 mb-12 flex items-center gap-4">
-                {tr(language, "最新ニュース", "Latest Updates", "最新新闻", "최신 뉴스", "Últimas novedades", "Dernières nouvelles", "Neueste Nachrichten")} <div className="h-px flex-1 bg-black/5" />
+                {tr(language, "最新ニュース", "Latest Updates", "最新新闻", "최신 뉴스", "Últimas novedades", "Dernières nouvelles", "Neueste Nachrichten", "Ultime notizie")} <div className="h-px flex-1 bg-black/5" />
               </h2>
               <div className="grid grid-cols-1 gap-8">
                 {recentNews.length > 0 ? (
@@ -97,14 +97,14 @@ export default function NewsPageClient({
                           {language === "en" ? item.title_en : item.title_ja || item.title_en}
                         </h3>
                         <div className="flex items-center gap-2 text-sm font-black uppercase tracking-widest group-hover:translate-x-2 transition-transform">
-                          {tr(language, "記事を読む", "Read Article", "阅读文章", "기사 읽기", "Leer artículo", "Lire l'article", "Artikel lesen")} <span>→</span>
+                          {tr(language, "記事を読む", "Read Article", "阅读文章", "기사 읽기", "Leer artículo", "Lire l'article", "Artikel lesen", "Leggi l'articolo")} <span>→</span>
                         </div>
                       </div>
                     </Link>
                   ))
                 ) : (
                   <p className="text-center py-20 text-gray-400 font-bold italic">
-                    {tr(language, "最新ニュースが見つかりません", "No recent news found", "未找到最新新闻", "최신 뉴스를 찾을 수 없습니다", "No se encontraron noticias recientes", "Aucune actualité récente trouvée", "Keine aktuellen Neuigkeiten gefunden")}
+                    {tr(language, "最新ニュースが見つかりません", "No recent news found", "未找到最新新闻", "최신 뉴스를 찾을 수 없습니다", "No se encontraron noticias recientes", "Aucune actualité récente trouvée", "Keine aktuellen Neuigkeiten gefunden", "Nessuna notizia recente trovata")}
                   </p>
                 )}
               </div>
@@ -115,7 +115,7 @@ export default function NewsPageClient({
           {activeTab === "backnumbers" && (
             <section>
               <h2 className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 mb-12 flex items-center gap-4">
-                <span>{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버", "Números anteriores", "Archives", "Archiv")}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>} <div className="h-px flex-1 bg-black/5" />
+                <span>{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버", "Números anteriores", "Archives", "Archiv", "Archivio")}</span>{rootAlbums.length > 0 && <span className="ml-2 text-[10px] bg-black/10 text-gray-500 rounded-full px-2 py-0.5">{rootAlbums.length}</span>} <div className="h-px flex-1 bg-black/5" />
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-10">
                 {rootAlbums.map((album) => (
@@ -148,7 +148,7 @@ export default function NewsPageClient({
               </div>
               {rootAlbums.length === 0 && (
                 <p className="text-center py-20 text-gray-400 font-bold italic">
-                  {tr(language, "バックナンバーが見つかりません", "No backnumbers found", "未找到往期内容", "백넘버를 찾을 수 없습니다", "No se encontraron números anteriores", "Aucune archive trouvée", "Kein Archiv gefunden")}
+                  {tr(language, "バックナンバーが見つかりません", "No backnumbers found", "未找到往期内容", "백넘버를 찾을 수 없습니다", "No se encontraron números anteriores", "Aucune archive trouvée", "Kein Archiv gefunden", "Nessun archivio trovato")}
                 </p>
               )}
             </section>

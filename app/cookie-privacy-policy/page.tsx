@@ -558,10 +558,89 @@ const de = {
   ],
 };
 
+const it = {
+  lang: "it" as const,
+  title: "Informativa sulla privacy / Cookie",
+  updated: "Ultimo aggiornamento: 17 luglio 2026",
+  intro: "rt18_formula1 (di seguito “questo sito”) rispetta la privacy degli utenti e si impegna a trattare adeguatamente le informazioni personali. Questa informativa spiega come questo sito raccoglie, utilizza e gestisce le informazioni.",
+  tocTitle: "Indice",
+  switchLabel: "Italiano",
+  backHome: "← Torna alla pagina principale",
+  contact: "Contatti →",
+  sections: [
+    { id: "s1", title: "1. Informazioni raccolte", body: [
+      "Questo sito può raccogliere le seguenti informazioni:",
+      "● Registri di accesso (indirizzo IP, tipo di browser, pagine visitate, URL di riferimento e informazioni sul dispositivo): raccolti in forma anonimizzata tramite Google Analytics, senza informazioni che identificano le persone.",
+      "● Moduli di contatto e di richiesta di commissione: nome, indirizzo e-mail e contenuto inviato tramite il modulo.",
+      "● Quando usi lo shop: nome e indirizzo per la consegna, indirizzo e-mail e dettagli dell’ordine. Le informazioni di pagamento (come i numeri di carta di credito) sono elaborate in modo sicuro da Stripe e non vengono conservate sui server di questo sito.",
+      "● Cookie e archiviazione locale: utilizzati, tra l’altro, per conservare le impostazioni della lingua, il contenuto del carrello e lo stato del consenso ai cookie.",
+    ]},
+    { id: "s2", title: "2. Finalità dell'utilizzo delle informazioni", body: [
+      "Le informazioni raccolte sono utilizzate solo per le seguenti finalità:",
+      "● Fornitura, miglioramento e personalizzazione dei servizi",
+      "● Risposta a richieste e commissioni",
+      "● Elaborazione degli ordini e organizzazione della consegna",
+      "● Analisi del traffico del sito e miglioramento dei contenuti",
+      "● Adempimento degli obblighi di legge",
+    ]},
+    { id: "s3", title: "3. Cookie", body: [
+      "Questo sito utilizza cookie e archiviazione locale per le seguenti finalità:",
+      "● Analisi degli accessi tramite Google Analytics (vedi sezione 4)",
+      "● Conservazione delle impostazioni della lingua (giapponese / inglese / cinese semplificato / coreano / spagnolo / francese / tedesco / italiano)",
+      "● Conservazione temporanea delle informazioni del carrello",
+      "● Gestione della visualizzazione del banner di consenso ai cookie",
+      "Se nel banner di consenso ai cookie mostrato alla prima visita scegli “Rifiuta”, non verranno impostati cookie di analisi. Puoi anche disattivare i cookie nelle impostazioni del browser, ma alcune funzioni potrebbero non funzionare correttamente.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Questo sito utilizza Google Analytics, fornito da Google LLC. Google Analytics usa i cookie per raccogliere dati di accesso, ma non raccoglie informazioni che identificano le persone.",
+      "I dati raccolti vengono inviati ai server di Google, vi sono conservati e trattati secondo l'informativa sulla privacy di Google.",
+      "Per rifiutare la raccolta dei dati, usa il componente aggiuntivo del browser per la disattivazione di Google Analytics (https://tools.google.com/dlpage/gaoptout).",
+      "Informativa sulla privacy di Google: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Condivisione delle informazioni con terzi", body: [
+      "Questo sito non condivide le informazioni personali degli utenti con terzi, salvo nei seguenti casi:",
+      "● Quando l'utente stesso ha dato il proprio consenso",
+      "● Quando la divulgazione è richiesta dalla legge",
+      "● Condivisione con fornitori di servizi necessari per la fornitura del servizio (aziende di consegna, servizi di pagamento come Stripe, ecc.). Queste aziende non possono utilizzare le informazioni personali di questo sito per finalità diverse da quelle previste.",
+      "Principali servizi di terze parti attualmente utilizzati da questo sito:",
+      "  · Supabase (database e autenticazione) / Vercel (hosting) / Stripe (pagamenti) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Sicurezza", body: [
+      "Questo sito adotta misure di sicurezza tecniche e organizzative adeguate per prevenire accessi non autorizzati, perdita, distruzione, alterazione e divulgazione delle informazioni personali.",
+      "· Tutte le comunicazioni sono protette da HTTPS (crittografia TLS).",
+      "· L'autenticazione è gestita da Supabase Auth.",
+      "· Le informazioni di pagamento sono elaborate da Stripe e non vengono mai conservate nel database di questo sito.",
+      "Non possiamo tuttavia garantire la sicurezza assoluta della trasmissione delle informazioni via Internet.",
+    ]},
+    { id: "s7", title: "7. Link esterni", body: [
+      "Questo sito contiene link a servizi esterni come Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub e Suzuri.",
+      "Questo sito non è responsabile del trattamento delle informazioni personali presso tali servizi. Consulta l'informativa sulla privacy di ciascun servizio.",
+    ]},
+    { id: "s8", title: "8. Privacy dei minori", body: [
+      "Questo sito non raccoglie intenzionalmente informazioni personali di bambini sotto i 13 anni. Se un bambino sotto i 13 anni invia informazioni personali tramite il modulo di contatto, le elimineremo prontamente dopo la verifica.",
+    ]},
+    { id: "s9", title: "9. Diritti degli utenti", body: [
+      "Puoi esercitare i seguenti diritti riguardo alle informazioni personali che hai fornito a questo sito:",
+      "● Richiesta di divulgazione e conferma",
+      "● Richiesta di correzione, integrazione o cancellazione",
+      "● Richiesta di sospensione dell'utilizzo o cancellazione",
+      "Invia la tua richiesta tramite il modulo di contatto del sito. Risponderemo dopo la verifica dell'identità, nei limiti previsti dalla legge.",
+    ]},
+    { id: "s10", title: "10. Contatti", body: [
+      "Per domande su questa informativa o richieste di divulgazione, correzione o cancellazione delle informazioni personali, contattaci tramite il modulo di contatto del sito o all'indirizzo contact@meteora-cs.com.",
+      "Salvo obblighi di legge contrari, risponderemo dopo la verifica dell'identità.",
+    ]},
+    { id: "s11", title: "11. Modifiche a questa informativa", body: [
+      "Questa informativa può essere rivista se necessario. Le modifiche importanti saranno annunciate su questa pagina.",
+      "L'informativa sulla privacy più recente sarà sempre pubblicata su questa pagina.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es, fr, de }[lang];
+  const c = { ja, en, zh, ko, es, fr, de, it }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

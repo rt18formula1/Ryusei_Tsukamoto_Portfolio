@@ -50,7 +50,7 @@ export default function F1ErgastClient() {
       } catch (err) {
         console.error('Error fetching race schedule:', err);
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        setError(`${tr(language, "データの取得に失敗しました: ", "Failed to fetch data: ", "获取数据失败：", "데이터 취득에 실패했습니다: ", "No se pudieron obtener los datos: ", "Échec de la récupération des données : ", "Datenabruf fehlgeschlagen: ")}${errorMessage}`);
+        setError(`${tr(language, "データの取得に失敗しました: ", "Failed to fetch data: ", "获取数据失败：", "데이터 취득에 실패했습니다: ", "No se pudieron obtener los datos: ", "Échec de la récupération des données : ", "Datenabruf fehlgeschlagen: ", "Recupero dei dati non riuscito: ")}${errorMessage}`);
       } finally {
         setLoading(false);
       }
@@ -75,7 +75,7 @@ export default function F1ErgastClient() {
         } catch (err) {
           console.error('Error fetching race results:', err);
           const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-          setError(`${tr(language, "レース結果の取得に失敗しました: ", "Failed to fetch race results: ", "获取比赛结果失败：", "레이스 결과 취득에 실패했습니다: ", "No se pudieron obtener los resultados de la carrera: ", "Échec de la récupération des résultats de la course : ", "Abruf der Rennergebnisse fehlgeschlagen: ")}${errorMessage}`);
+          setError(`${tr(language, "レース結果の取得に失敗しました: ", "Failed to fetch race results: ", "获取比赛结果失败：", "레이스 결과 취득에 실패했습니다: ", "No se pudieron obtener los resultados de la carrera: ", "Échec de la récupération des résultats de la course : ", "Abruf der Rennergebnisse fehlgeschlagen: ", "Impossibile recuperare i risultati della gara: ")}${errorMessage}`);
         } finally {
           setLoading(false);
         }
@@ -92,7 +92,7 @@ export default function F1ErgastClient() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString(tr(language, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES", "fr-FR", "de-DE"), {
+    return date.toLocaleDateString(tr(language, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES", "fr-FR", "de-DE", "it-IT"), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -114,7 +114,7 @@ export default function F1ErgastClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
             <p className="text-gray-600">
-              {tr(language, "F1データを読み込み中...", "Loading F1 data...", "正在加载 F1 数据...", "F1 데이터를 불러오는 중...", "Cargando datos de F1...", "Chargement des données F1...", "F1-Daten werden geladen...")}
+              {tr(language, "F1データを読み込み中...", "Loading F1 data...", "正在加载 F1 数据...", "F1 데이터를 불러오는 중...", "Cargando datos de F1...", "Chargement des données F1...", "F1-Daten werden geladen...", "Caricamento dei dati F1...")}
             </p>
           </div>
         </main>
@@ -131,13 +131,13 @@ export default function F1ErgastClient() {
           <div className="text-center max-w-md">
             <p className="text-red-500 mb-4">{error}</p>
             <p className="text-sm text-gray-600 mb-4">
-              {tr(language, "フォールバックデータを表示しています。Ergast APIに接続できませんでした。", "Displaying fallback data. Could not connect to Ergast API.", "正在显示备用数据。无法连接 Ergast API。", "폴백 데이터를 표시하고 있습니다. Ergast API에 연결할 수 없었습니다.", "Mostrando datos de reserva. No se pudo conectar con la API de Ergast.", "Affichage des données de secours. Impossible de se connecter à l'API Ergast.", "Fallback-Daten werden angezeigt. Verbindung zur Ergast-API nicht möglich.")}
+              {tr(language, "フォールバックデータを表示しています。Ergast APIに接続できませんでした。", "Displaying fallback data. Could not connect to Ergast API.", "正在显示备用数据。无法连接 Ergast API。", "폴백 데이터를 표시하고 있습니다. Ergast API에 연결할 수 없었습니다.", "Mostrando datos de reserva. No se pudo conectar con la API de Ergast.", "Affichage des données de secours. Impossible de se connecter à l'API Ergast.", "Fallback-Daten werden angezeigt. Verbindung zur Ergast-API nicht möglich.", "Vengono mostrati dati di riserva. Impossibile collegarsi all'API Ergast.")}
             </p>
             <button
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
             >
-              {tr(language, "再読み込み", "Reload", "重新加载", "다시 불러오기", "Recargar", "Recharger", "Neu laden")}
+              {tr(language, "再読み込み", "Reload", "重新加载", "다시 불러오기", "Recargar", "Recharger", "Neu laden", "Ricarica")}
             </button>
           </div>
         </main>
@@ -154,10 +154,10 @@ export default function F1ErgastClient() {
           {/* ヘッダー */}
           <div className="mb-8">
             <h1 className="text-3xl md:text-5xl font-black mb-4">
-              {tr(language, "F1 DB", "F1 DB", "F1 数据库", "F1 DB", "Base de datos F1", "Base de données F1", "F1-Datenbank")}
+              {tr(language, "F1 DB", "F1 DB", "F1 数据库", "F1 DB", "Base de datos F1", "Base de données F1", "F1-Datenbank", "Database F1")}
             </h1>
             <p className="text-gray-600 text-base md:text-lg">
-              {tr(language, "Formula 1の歴史的データ、ドライバー情報、レース結果（Ergast API）", "Historical Formula 1 data, driver information, and race results (Ergast API)", "一级方程式历史数据、车手信息与比赛结果（Ergast API）", "Formula 1의 역사적 데이터, 드라이버 정보, 레이스 결과(Ergast API)", "Datos históricos de Formula 1, información de pilotos y resultados de carreras (API de Ergast)", "Données historiques de Formula 1, informations sur les pilotes et résultats de course (API Ergast)", "Historische Formula-1-Daten, Fahrerinformationen und Rennergebnisse (Ergast-API)")}
+              {tr(language, "Formula 1の歴史的データ、ドライバー情報、レース結果（Ergast API）", "Historical Formula 1 data, driver information, and race results (Ergast API)", "一级方程式历史数据、车手信息与比赛结果（Ergast API）", "Formula 1의 역사적 데이터, 드라이버 정보, 레이스 결과(Ergast API)", "Datos históricos de Formula 1, información de pilotos y resultados de carreras (API de Ergast)", "Données historiques de Formula 1, informations sur les pilotes et résultats de course (API Ergast)", "Historische Formula-1-Daten, Fahrerinformationen und Rennergebnisse (Ergast-API)", "Dati storici di Formula 1, informazioni sui piloti e risultati delle gare (API Ergast)")}
             </p>
           </div>
 
@@ -178,9 +178,9 @@ export default function F1ErgastClient() {
           <div className="border-b border-black/10 mb-6">
             <div className="flex space-x-8">
               {[
-                { id: 'schedule', label: tr(language, "スケジュール", "Schedule", "赛程", "스케줄", "Calendario", "Calendrier", "Kalender") },
-                { id: 'race', label: tr(language, "レース詳細", "Race Details", "比赛详情", "레이스 상세", "Detalles de la carrera", "Détails de la course", "Renndetails") },
-                { id: 'results', label: tr(language, "結果", "Results", "结果", "결과", "Resultados", "Résultats", "Ergebnisse") },
+                { id: 'schedule', label: tr(language, "スケジュール", "Schedule", "赛程", "스케줄", "Calendario", "Calendrier", "Kalender", "Calendario") },
+                { id: 'race', label: tr(language, "レース詳細", "Race Details", "比赛详情", "레이스 상세", "Detalles de la carrera", "Détails de la course", "Renndetails", "Dettagli della gara") },
+                { id: 'results', label: tr(language, "結果", "Results", "结果", "결과", "Resultados", "Résultats", "Ergebnisse", "Risultati") },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -202,7 +202,7 @@ export default function F1ErgastClient() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-black mb-4">
-                {selectedYear} {tr(language, "F1シーズンスケジュール", "F1 Season Schedule", "F1 赛季赛程", "F1 시즌 스케줄", "Calendario de la temporada de F1", "Calendrier de la saison de F1", "F1-Saisonkalender")}
+                {selectedYear} {tr(language, "F1シーズンスケジュール", "F1 Season Schedule", "F1 赛季赛程", "F1 시즌 스케줄", "Calendario de la temporada de F1", "Calendrier de la saison de F1", "F1-Saisonkalender", "Calendario della stagione F1")}
               </h2>
               <div className="grid gap-4">
                 {raceSchedule.map((race) => (
@@ -254,23 +254,23 @@ export default function F1ErgastClient() {
 
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-black text-lg mb-3">
-                  {tr(language, "レース情報", "Race Information", "比赛信息", "레이스 정보", "Información de la carrera", "Informations sur la course", "Renninformationen")}
+                  {tr(language, "レース情報", "Race Information", "比赛信息", "레이스 정보", "Información de la carrera", "Informations sur la course", "Renninformationen", "Informazioni sulle gare")}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium">{tr(language, "開催日", "Date", "举办日期", "개최일", "Fecha", "Date", "Datum")}</p>
+                    <p className="font-medium">{tr(language, "開催日", "Date", "举办日期", "개최일", "Fecha", "Date", "Datum", "Data")}</p>
                     <p className="text-gray-600">{formatDate(selectedRace.date)}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{tr(language, "サーキット", "Circuit", "赛道", "서킷", "Circuito", "Circuit", "Rennstrecke")}</p>
+                    <p className="font-medium">{tr(language, "サーキット", "Circuit", "赛道", "서킷", "Circuito", "Circuit", "Rennstrecke", "Circuito")}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.circuitName}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{tr(language, "場所", "Location", "地点", "장소", "Lugar", "Lieu", "Ort")}</p>
+                    <p className="font-medium">{tr(language, "場所", "Location", "地点", "장소", "Lugar", "Lieu", "Ort", "Luogo")}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.locality}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{tr(language, "国", "Country", "国家", "국가", "País", "Pays", "Land")}</p>
+                    <p className="font-medium">{tr(language, "国", "Country", "国家", "국가", "País", "Pays", "Land", "Paese")}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.country}</p>
                   </div>
                 </div>
@@ -282,7 +282,7 @@ export default function F1ErgastClient() {
           {activeTab === 'results' && selectedRace && results.length > 0 && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {tr(language, "レース結果", "Race Results", "比赛结果", "레이스 결과", "Resultados de la carrera", "Résultats de la course", "Rennergebnisse")}
+                {tr(language, "レース結果", "Race Results", "比赛结果", "레이스 결과", "Resultados de la carrera", "Résultats de la course", "Rennergebnisse", "Risultati delle gare")}
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
@@ -290,10 +290,10 @@ export default function F1ErgastClient() {
                     <tr className="border-b border-black/10">
                       <th className="text-left py-3 px-4 font-black text-sm">POS</th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {tr(language, "ドライバー", "Driver", "车手", "드라이버", "Piloto", "Pilote", "Fahrer")}
+                        {tr(language, "ドライバー", "Driver", "车手", "드라이버", "Piloto", "Pilote", "Fahrer", "Piloti")}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {tr(language, "チーム", "Team", "车队", "팀", "Equipo", "Équipe", "Team")}
+                        {tr(language, "チーム", "Team", "车队", "팀", "Equipo", "Équipe", "Team", "Squadre")}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">GRID</th>
                       <th className="text-right py-3 px-4 font-black text-sm">PTS</th>

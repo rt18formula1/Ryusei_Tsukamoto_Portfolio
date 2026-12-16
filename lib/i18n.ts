@@ -47,6 +47,57 @@ export const LANGUAGE_LABEL: Record<Language, string> = {
   de: "DE", it: "IT", pt: "PT", nl: "NL", ar: "AR", ru: "RU", tr: "TR", pl: "PL", sv: "SV",
 };
 
+/**
+ * Native name of each language, shown in the language dropdown.
+ * Adding a language to LANGUAGES plus an entry here (and the other
+ * Record<Language, ...> maps above) automatically adds it to the menu.
+ */
+export const LANGUAGE_NATIVE_NAME: Record<Language, string> = {
+  ja: "日本語",
+  en: "English",
+  zh: "简体中文",
+  ko: "한국어",
+  es: "Español",
+  fr: "Français",
+  de: "Deutsch", it: "Italiano", pt: "Português", nl: "Nederlands", ar: "العربية", ru: "Русский", tr: "Türkçe", pl: "Polski", sv: "Svenska",
+};
+
+/** The word for "Language" in each language (dropdown aria-label). */
+export const LANGUAGE_WORD: Record<Language, string> = {
+  ja: "言語",
+  en: "Language",
+  zh: "语言",
+  ko: "언어",
+  es: "Idioma",
+  fr: "Langue",
+  de: "Sprache", it: "Lingua", pt: "Idioma", nl: "Taal", ar: "اللغة", ru: "Язык", tr: "Dil", pl: "Język", sv: "Språk",
+};
+
+/**
+ * localStorage key recording only that the visitor manually chose a
+ * language (and which one). It never overrides the language shown for a
+ * URL — the URL stays the source of truth; the record only suppresses
+ * the first-visit browser-language redirect from the Japanese root.
+ */
+export const MANUAL_LANGUAGE_STORAGE_KEY = "rt18_manual_language";
+
+/**
+ * Match a browser language tag (navigator.language / navigator.languages
+ * entry) to a supported language, or null. Chinese only matches
+ * Simplified variants, since the site's Chinese is zh-CN.
+ */
+export function languageFromBrowserTag(tag: string): Language | null {
+  const normalized = tag.trim().toLowerCase().replace(/_/g, "-");
+  if (!normalized) return null;
+  const primary = normalized.split("-")[0];
+  if (primary === "zh") {
+    return normalized === "zh" || normalized.startsWith("zh-cn") || normalized.startsWith("zh-hans")
+      ? "zh"
+      : null;
+  }
+  return (LANGUAGES as string[]).includes(primary) ? (primary as Language) : null;
+}
+
 /** BCP-47 locale for date/number formatting. */
 export const FORMAT_LOCALE: Record<Language, string> = {
   ja: "ja-JP",

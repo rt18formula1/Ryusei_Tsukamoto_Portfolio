@@ -8,14 +8,14 @@ import Image from "next/image";
 import { RichContent } from "@/components/rich-content";
 
 export default function PortfolioDetailClient({ portfolioItem }: { portfolioItem: DbPortfolio }) {
-  const { language } = useLanguage();
+  const { language, localize } = useLanguage();
 
   if (!portfolioItem) {
     return (
       <div className="min-h-screen bg-white text-black flex items-center justify-center px-6">
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-4">Portfolio not found</h1>
-          <Link href="/portfolio" className="underline">
+          <Link href={localize("/portfolio")} className="underline">
             Back to Portfolio
           </Link>
         </div>
@@ -32,7 +32,7 @@ export default function PortfolioDetailClient({ portfolioItem }: { portfolioItem
     <div className="min-h-screen bg-white text-black">
       <header className="bg-white border-b border-black/10">
         <div className="container mx-auto px-4 py-4">
-          <Link href="/portfolio" className="hover:underline">
+          <Link href={localize("/portfolio")} className="hover:underline">
             ← Back to Portfolio
           </Link>
         </div>

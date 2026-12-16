@@ -2,8 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/shop/cart-context";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/language-provider";
 
 export default function SuccessPage() {
+  const { localize } = useLanguage();
   const { clearCart, items, totalPrice } = useCart();
   const cleared = useRef(false);
   const [purchasedItems, setPurchasedItems] = useState<typeof items>([]);
@@ -84,11 +86,11 @@ export default function SuccessPage() {
       </div>
 
       <div className="flex flex-col sm:flex-row justify-center gap-4">
-        <Link href="/shop/mypage"
+        <Link href={localize("/shop/mypage")}
           className="px-8 py-4 bg-black text-white rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg text-center active:scale-[0.98]">
           View My Orders
         </Link>
-        <Link href="/shop"
+        <Link href={localize("/shop")}
           className="px-8 py-4 border border-black/10 rounded-2xl font-black text-sm hover:bg-gray-50 transition-colors text-center">
           Continue Shopping
         </Link>

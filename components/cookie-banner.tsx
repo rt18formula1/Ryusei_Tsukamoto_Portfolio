@@ -1,12 +1,52 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/language-provider";
 
 const COOKIE_KEY = "rt18_cookie_consent";
 
 type ConsentState = "accepted" | "rejected" | null;
 
+const COPY = {
+  ja: {
+    title: "Cookie について",
+    body: "このサイトはGoogle Analytics などの Cookie を使用してアクセス解析・利便性向上を行っています。同意することで最適なエクスペリエンスを提供できます。",
+    accept: "すべて同意",
+    reject: "同意しない",
+    detail: "詳細 →",
+    detailTitle: "Cookie の詳細設定",
+    back: "← 戻る",
+    essential: "必須 Cookie",
+    alwaysOn: "常に有効",
+    essentialBody: "サイトの基本機能（ログイン状態の保持など）に必要です。",
+    analytics: "分析 Cookie",
+    analyticsBody: "アクセス状況の把握・サービス改善のために使用します。個人を特定する情報は収集しません。",
+    notePrefix: "設定はいつでも変更できます。詳しくは",
+    noteLink: "プライバシーポリシー",
+    noteSuffix: "をご確認ください。",
+  },
+  en: {
+    title: "About Cookies",
+    body: "This site uses cookies such as Google Analytics for traffic analysis and to improve your experience. By consenting, we can provide the best possible experience.",
+    accept: "Accept all",
+    reject: "Decline",
+    detail: "Details →",
+    detailTitle: "Cookie Settings",
+    back: "← Back",
+    essential: "Essential Cookies",
+    alwaysOn: "Always on",
+    essentialBody: "Required for basic site features such as keeping you signed in.",
+    analytics: "Analytics Cookies",
+    analyticsBody: "Used to understand traffic and improve the service. No personally identifying information is collected.",
+    notePrefix: "You can change this setting at any time. See our ",
+    noteLink: "Privacy Policy",
+    noteSuffix: " for details.",
+  },
+} as const;
+
 export function CookieBanner() {
+  const { language, localize } = useLanguage();
+  const c = COPY[language];
   const [consent, setConsent] = useState<ConsentState>(null);
   const [showDetail, setShowDetail] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -38,11 +78,8 @@ export function CookieBanner() {
             <div className="flex items-start gap-3 mb-5">
               <span className="text-2xl">🍪</span>
               <div>
-                <h3 className="font-black text-base mb-1">Cookie について</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  このサイトはGoogle Analytics などの Cookie を使用してアクセス解析・利便性向上を行っています。
-                  同意することで最適なエクスペリエンスを提供できます。
-                </p>
+                <h3 className="font-black text-base mb-1">{c.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{c.body}</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -50,19 +87,19 @@ export function CookieBanner() {
                 onClick={accept}
                 className="flex-1 py-3 bg-black text-white rounded-xl text-sm font-black hover:bg-gray-900 transition-colors active:scale-[0.98]"
               >
-                すべて同意
+                {c.accept}
               </button>
               <button
                 onClick={reject}
                 className="flex-1 py-3 border border-black/20 rounded-xl text-sm font-black hover:bg-gray-50 transition-colors active:scale-[0.98]"
               >
-                同意しない
+                {c.reject}
               </button>
               <button
                 onClick={() => setShowDetail(true)}
                 className="sm:w-auto px-4 py-3 text-sm font-bold text-gray-400 hover:text-black transition-colors"
               >
-                詳細 →
+                {c.detail}
               </button>
             </div>
           </div>
@@ -70,28 +107,28 @@ export function CookieBanner() {
           // Detail view
           <div className="p-6">
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-black text-base">Cookie の詳細設定</h3>
+              <h3 className="font-black text-base">{c.detailTitle}</h3>
               <button
                 onClick={() => setShowDetail(false)}
                 className="text-gray-400 hover:text-black transition-colors text-sm font-bold"
               >
-                ← 戻る
+                {c.back}
               </button>
             </div>
             <div className="space-y-4 mb-6">
               <div className="p-4 bg-gray-50 rounded-xl">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-black">必須 Cookie</span>
-                  <span className="text-[10px] font-black text-white bg-black rounded-full px-2 py-0.5">常に有効</span>
+                  <span className="text-sm font-black">{c.essential}</span>
+                  <span className="text-[10px] font-black text-white bg-black rounded-full px-2 py-0.5">{c.alwaysOn}</span>
                 </div>
-                <p className="text-xs text-gray-500">サイトの基本機能（ログイン状態の保持など）に必要です。</p>
+                <p className="text-xs text-gray-500">{c.essentialBody}</p>
               </div>
               <div className="p-4 bg-gray-50 rounded-xl">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-black">分析 Cookie</span>
+                  <span className="text-sm font-black">{c.analytics}</span>
                   <span className="text-[10px] font-bold text-gray-500">Google Analytics</span>
                 </div>
-                <p className="text-xs text-gray-500">アクセス状況の把握・サービス改善のために使用します。個人を特定する情報は収集しません。</p>
+                <p className="text-xs text-gray-500">{c.analyticsBody}</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -99,19 +136,19 @@ export function CookieBanner() {
                 onClick={accept}
                 className="flex-1 py-3 bg-black text-white rounded-xl text-sm font-black hover:bg-gray-900 transition-colors"
               >
-                すべて同意
+                {c.accept}
               </button>
               <button
                 onClick={reject}
                 className="flex-1 py-3 border border-black/20 rounded-xl text-sm font-black hover:bg-gray-50 transition-colors"
               >
-                同意しない
+                {c.reject}
               </button>
             </div>
             <p className="text-[10px] text-gray-400 mt-4 text-center">
-              設定はいつでも変更できます。詳しくは
-              <Link href="/privacy" className="underline hover:text-black">プライバシーポリシー</Link>
-              をご確認ください。
+              {c.notePrefix}
+              <Link href={localize("/privacy")} className="underline hover:text-black">{c.noteLink}</Link>
+              {c.noteSuffix}
             </p>
           </div>
         )}

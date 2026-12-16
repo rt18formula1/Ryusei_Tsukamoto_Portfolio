@@ -6,12 +6,14 @@ import { DevProjectModal } from "@/components/dev-project/dev-project-modal";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/language-provider";
 
 interface DevProjectDetailClientProps {
   project: DeveloperProject;
 }
 
 export function DevProjectDetailClient({ project }: DevProjectDetailClientProps) {
+  const { localize } = useLanguage();
   const [modalOpen, setModalOpen] = useState(true);
 
   return (
@@ -20,11 +22,11 @@ export function DevProjectDetailClient({ project }: DevProjectDetailClientProps)
       <main className="flex-1 container mx-auto px-4 py-12 max-w-5xl">
         <div className="mb-12">
           <Link
-            href="/portfolio/developer/rt18.dev"
+            href={localize("/portfolio/developer/rt18.dev")}
             className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span>
-            Back to rt18_dev
+            Back to rt18.dev
           </Link>
         </div>
 

@@ -14,6 +14,7 @@ import { HierarchyBreadcrumb } from "@/components/portfolio/hierarchy-breadcrumb
 import { DevProjectModal } from "@/components/dev-project/dev-project-modal";
 import { SiteFooter } from "@/components/site-footer";
 import { EquipmentSectionDisplay } from "@/components/equipment/equipment-section-display";
+import { useLanguage } from "@/components/providers/language-provider";
 
 interface ActivityContentsClientProps {
   discipline: Discipline;
@@ -37,6 +38,7 @@ export function ActivityContentsClient({
   projectsById = {},
   equipmentSections = [],
 }: ActivityContentsClientProps) {
+  const { language, setLanguage, localize } = useLanguage();
   const breadcrumbs = buildBreadcrumbs({ discipline, activity });
   const [selectedProject, setSelectedProject] = useState<DeveloperProject | null>(null);
 
@@ -49,12 +51,22 @@ export function ActivityContentsClient({
         <nav className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-black/10 px-6 py-4">
           <div className="flex items-center justify-between max-w-7xl mx-auto">
             <HierarchyBreadcrumb items={breadcrumbs} />
+            <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
+              aria-label={language === "ja" ? "Switch to English" : "日本語に切り替え"}
+              className="text-[10px] font-black uppercase tracking-widest border border-black/15 rounded-full px-3 py-1.5 hover:border-black hover:bg-black hover:text-white transition-all"
+            >
+              {language === "ja" ? "EN" : "JA"}
+            </button>
             <Link
-              href="/"
+              href={localize("/")}
               className="text-[10px] font-bold uppercase tracking-widest bg-black text-white rounded-full px-4 py-2 hover:bg-gray-800 transition-all"
             >
               Home
             </Link>
+          </div>
           </div>
         </nav>
 
@@ -121,7 +133,7 @@ export function ActivityContentsClient({
                     @rt18_photo
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-black/70">
-                    写真撮影・ビジュアルストーリーテリングの記録。日常の瞬間、街並み、建築、モータースポーツ、光と影のグラフィックをInstagramにて公開・発信しています。
+                    {language === "ja" ? "写真撮影・ビジュアルストーリーテリングの記録。日常の瞬間、街並み、建築、モータースポーツ、光と影のグラフィックをInstagramにて公開・発信しています。" : "A record of photography and visual storytelling — everyday moments, cityscapes, architecture, motorsport, and graphics of light and shadow, published on Instagram."}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-bold text-black/50">
                     <span className="rounded-full bg-white border border-black/10 px-3 py-1">#Cityscapes</span>
@@ -139,14 +151,14 @@ export function ActivityContentsClient({
                     className="inline-flex items-center justify-center gap-2 rounded-2xl bg-black px-6 py-4 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:bg-blue-600 hover:shadow-xl"
                   >
                     <img src="/instagram-icon.png" alt="" className="h-4 w-4 invert brightness-0" />
-                    <span>Instagramで見る</span>
+                    <span>{language === "ja" ? "Instagramで見る" : "View on Instagram"}</span>
                     <ArrowUpRight size={14} />
                   </a>
                   <Link
-                    href="/links"
+                    href={localize("/links")}
                     className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-black/15 bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:border-black hover:bg-black/5"
                   >
-                    <span>Links（公式リンク一覧）</span>
+                    <span>{language === "ja" ? "Links（公式リンク一覧）" : "Links (official link list)"}</span>
                     <ArrowUpRight size={13} className="text-black/40" />
                   </Link>
                 </div>
@@ -206,7 +218,7 @@ export function ActivityContentsClient({
                           View Details →
                         </span>
                         <Link
-                          href={href}
+                          href={localize(href)}
                           onClick={(e) => e.stopPropagation()}
                           className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors"
                         >

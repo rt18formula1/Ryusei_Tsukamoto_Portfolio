@@ -112,7 +112,7 @@ const t = {
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { language: lang, setLanguage: setLang } = useLanguage();
+  const { language: lang, setLanguage: setLang, localize } = useLanguage();
   const [step, setStep] = useState<Step>("account");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -190,7 +190,7 @@ export default function RegisterPage() {
         <p className="text-gray-500 text-sm mb-8">
           {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
         </p>
-        <Link href="/shop" className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
+        <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
     </div>
   );
@@ -203,7 +203,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
         <div className="mb-10 text-center">
           <div className="flex items-center justify-between mb-6">
-            <Link href="/shop/auth/login" className="text-sm text-gray-400 hover:text-black transition-colors">{c.alreadyHave}</Link>
+            <Link href={localize("/shop/auth/login")} className="text-sm text-gray-400 hover:text-black transition-colors">{c.alreadyHave}</Link>
             <LangToggle />
           </div>
           <h1 className="text-3xl font-black tracking-tighter">{c.title}</h1>

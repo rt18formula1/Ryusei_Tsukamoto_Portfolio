@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ExternalLink, Link2, QrCode } from "lucide-react";
 import type { LinktreeLink } from "@/lib/content";
 import { SiteFooter } from "@/components/site-footer";
+import { useLanguage } from "@/components/providers/language-provider";
 
 function iconForLink(link: LinktreeLink) {
   const value = `${link.title} ${link.url}`.toLowerCase();
@@ -35,18 +36,26 @@ function TrackableLink({ link }: { link: LinktreeLink }) {
 }
 
 export function LinktreePageClient({ links }: { links: LinktreeLink[] }) {
+  const { language, setLanguage, localize } = useLanguage();
+  const intro =
+    language === "ja"
+      ? "RT18が制作したF1イラストを投稿するアカウントです。フォロー、いいね、シェアをしていただけると嬉しいです。"
+      : "This account is dedicated to posting F1 illustrations created by RT18. We would greatly appreciate it if you could follow, like, and share!";
   return (
     <main className="min-h-screen bg-[#dfe4e8] px-4 py-8 text-black sm:px-6 sm:py-12">
       <div className="mx-auto max-w-2xl">
         <div className="mb-6 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-black/55">
-          <Link href="/" className="transition hover:text-black">← Portfolio Map</Link>
-          <Link href="/wallet" className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> QR Card</Link>
+          <Link href={localize("/")} className="transition hover:text-black">← Portfolio Map</Link>
+          <div className="flex items-center gap-4">
+            <button type="button" onClick={() => setLanguage(language === "ja" ? "en" : "ja")} className="rounded-full border border-black/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest transition hover:bg-black hover:text-white">{language === "ja" ? "EN" : "JA"}</button>
+            <Link href={localize("/wallet")} className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> QR Card</Link>
+          </div>
         </div>
         <section className="rounded-[2rem] bg-white/65 px-4 py-8 shadow-sm backdrop-blur sm:px-12 sm:py-12">
           <header className="text-center">
             <div className="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-black shadow-xl"><img src="/icon.png" alt="" className="h-full w-full object-cover" /></div>
             <a href="https://rt18-formula1.meteora-cs.com/#top" className="mt-5 inline-block text-2xl font-black tracking-tight transition-opacity hover:opacity-60">rt18_formula1</a>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-black/65">This account is dedicated to posting F1 illustrations created by RT18. We would greatly appreciate it if you could follow, like, and share!</p>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-black/65">{intro}</p>
             <div className="mt-5 flex items-center justify-center gap-3 text-black/45"><Link2 size={16} /><span className="text-[10px] font-black uppercase tracking-[0.25em]">Links</span></div>
           </header>
           <div className="mt-8 space-y-3">{links.map((link) => <TrackableLink key={link.slug} link={link} />)}</div>

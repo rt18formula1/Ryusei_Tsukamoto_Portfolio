@@ -156,7 +156,7 @@ const countries = ["Japan","United States","United Kingdom","Australia","Canada"
 
 export default function MyPage() {
   const router = useRouter();
-  const { language: lang, setLanguage: setLang } = useLanguage();
+  const { language: lang, setLanguage: setLang, localize } = useLanguage();
   const [user, setUser] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
   const [orders, setOrders] = useState<any[]>([]);
@@ -179,9 +179,9 @@ export default function MyPage() {
 
   useEffect(() => {
     const load = async () => {
-      if (!supabase) { router.push("/shop/auth/login"); return; }
+      if (!supabase) { router.push(localize("/shop/auth/login")); return; }
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { router.push("/shop/auth/login"); return; }
+      if (!user) { router.push(localize("/shop/auth/login")); return; }
       setUser(user);
       const [{ data: prof }, { data: ords }, { data: comms }, { data: codes }] = await Promise.all([
         supabase.from("user_profiles").select("*").eq("id", user.id).single(),
@@ -245,7 +245,7 @@ export default function MyPage() {
     if (!supabase) return;
     setLoggingOut(true);
     await supabase.auth.signOut();
-    router.push("/shop");
+    router.push(localize("/shop"));
   };
 
   const copyToClipboard = (text: string, id: string) => {
@@ -271,7 +271,7 @@ export default function MyPage() {
     <div className="max-w-3xl mx-auto px-4 py-12">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <Link href="/shop" className="text-sm text-gray-400 hover:text-black transition-colors block mb-2">{c.backToShop}</Link>
+          <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors block mb-2">{c.backToShop}</Link>
           <h1 className="text-3xl font-black tracking-tighter">{c.title}</h1>
         </div>
         <LangToggle />
@@ -293,7 +293,7 @@ export default function MyPage() {
           {orders.length === 0 ? (
             <div className="text-center py-16">
               <p className="text-gray-400 text-sm mb-4">{c.orders.empty}</p>
-              <Link href="/shop" className="inline-block bg-black text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.orders.goShop}</Link>
+              <Link href={localize("/shop")} className="inline-block bg-black text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.orders.goShop}</Link>
             </div>
           ) : orders.map((order) => (
             <div key={order.id} className="border border-black/10 rounded-2xl p-6">
@@ -356,7 +356,7 @@ export default function MyPage() {
       {/* Commissions Tab */}
       {tab === "commissions" && (
         <div className="space-y-6">
-          <Link href="/shop/commission" className="inline-flex items-center gap-2 text-sm font-bold hover:underline">
+          <Link href={localize("/shop/commission")} className="inline-flex items-center gap-2 text-sm font-bold hover:underline">
             {c.commissions.request} &rarr;
           </Link>
           {commissions.length === 0 ? (

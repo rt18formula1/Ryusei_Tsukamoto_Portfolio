@@ -36,7 +36,7 @@ export default function F1ScrapeTab({ tab, year, data, loading, onLoad, language
     return (
       <div>
         <h2 className="text-xl font-bold mb-2">{year} Season Schedule</h2>
-        <a href="/calendar" className="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:underline mb-4 block">
+        <a href={language === "en" ? "/en/calendar" : "/calendar"} className="inline-flex items-center gap-1 text-xs font-bold text-blue-500 hover:underline mb-4 block">
           {language === "ja" ? "→ カレンダーページで見る" : "→ View in Calendar page"}
         </a>
 

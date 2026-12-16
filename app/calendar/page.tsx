@@ -1,6 +1,14 @@
+import { localizedMetadata } from "@/lib/i18n-metadata";
+
+export const metadata = localizedMetadata({
+  path: "/calendar",
+  language: "ja",
+  title: "カレンダー｜塚本隆正（Ryusei Tsukamoto）ポートフォリオ",
+  description: "塚本隆正の予定とイベントのカレンダーです。",
+});
 import { getEvents, type DbEvent } from "@/lib/supabase-queries";
 import { fetchGoogleEvents } from "@/lib/calendar-service";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/components/localized-link";
 import CalendarPageClient from "@/components/calendar-page-client";
 
 export const revalidate = 3600;

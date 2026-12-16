@@ -1,7 +1,7 @@
 import { getPortfolioById, getAdjacentPortfolio } from "@/lib/supabase-queries";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/components/localized-link";
 import { notFound } from "next/navigation";
 import { ShareButtons } from "@/components/share-buttons";
 

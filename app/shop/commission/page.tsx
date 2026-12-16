@@ -52,7 +52,7 @@ const t = {
 
 export default function CommissionPage() {
   const router = useRouter();
-  const { language: lang, setLanguage: setLang } = useLanguage();
+  const { language: lang, setLanguage: setLang, localize } = useLanguage();
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -75,7 +75,7 @@ export default function CommissionPage() {
 
   const handleSubmit = async () => {
     if (!supabase) return;
-    if (!user) { router.push("/shop/auth/login"); return; }
+    if (!user) { router.push(localize("/shop/auth/login")); return; }
     if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : "Please describe your request"); return; }
     setSubmitting(true);
     setError("");
@@ -106,8 +106,8 @@ export default function CommissionPage() {
         <h1 className="text-2xl font-black mb-4">{c.successTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">{c.successBody}</p>
         <div className="flex gap-3 justify-center">
-          <Link href="/shop/mypage" className="px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.mypage}</Link>
-          <Link href="/shop" className="px-6 py-3 border border-black rounded-xl text-sm font-bold hover:bg-black hover:text-white transition-colors">{c.backToShop}</Link>
+          <Link href={localize("/shop/mypage")} className="px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.mypage}</Link>
+          <Link href={localize("/shop")} className="px-6 py-3 border border-black rounded-xl text-sm font-bold hover:bg-black hover:text-white transition-colors">{c.backToShop}</Link>
         </div>
       </div>
     </div>
@@ -116,7 +116,7 @@ export default function CommissionPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
       <div className="flex items-center justify-between mb-2">
-        <Link href="/shop" className="text-sm text-gray-400 hover:text-black transition-colors">{c.back}</Link>
+        <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors">{c.back}</Link>
         <button onClick={() => setLang(lang === "ja" ? "en" : "ja")}
           className="text-[10px] font-black uppercase tracking-widest border border-black/20 rounded-full px-3 py-1 hover:bg-black hover:text-white transition-all">
           {lang === "ja" ? "English" : "日本語"}
@@ -140,7 +140,7 @@ export default function CommissionPage() {
       {!user ? (
         <div className="border border-black/10 rounded-2xl p-8 text-center">
           <p className="text-gray-600 mb-4 text-sm">{c.loginPrompt}</p>
-          <Link href="/shop/auth/login" className="inline-block bg-black text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.loginBtn}</Link>
+          <Link href={localize("/shop/auth/login")} className="inline-block bg-black text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.loginBtn}</Link>
         </div>
       ) : (
         <div className="space-y-6">

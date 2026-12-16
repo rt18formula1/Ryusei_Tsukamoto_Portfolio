@@ -3,8 +3,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "Shop | rt18_formula1",
-  description: "rt18_formula1 Official Shop - Digital contents, goods, and illustration commissions.",
+  title: "ショップ｜塚本隆正（Ryusei Tsukamoto）ポートフォリオ",
+  description: "デジタルコンテンツ、グッズ、イラストリクエストを受け付ける公式ショップです。",
 };
 
 export default function ShopLayout({

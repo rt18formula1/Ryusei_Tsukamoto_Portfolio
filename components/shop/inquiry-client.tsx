@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function InquiryClient() {
-  const { language: lang } = useLanguage();
+  const { language: lang, localize } = useLanguage();
   
   const [formData, setFormData] = useState({
     name: "",
@@ -74,7 +74,7 @@ export function InquiryClient() {
       <div className="max-w-3xl mx-auto px-4">
         {/* Header */}
         <div className="mb-8 md:mb-12 text-center">
-          <Link href="/shop" className="inline-flex items-center text-sm font-bold text-gray-500 hover:text-black transition-colors mb-6">
+          <Link href={localize("/shop")} className="inline-flex items-center text-sm font-bold text-gray-500 hover:text-black transition-colors mb-6">
             ← {t.backToShop}
           </Link>
           <h1 className="text-3xl md:text-5xl font-black tracking-tighter mb-4">{t.title}</h1>

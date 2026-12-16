@@ -20,7 +20,7 @@ export default function NewsDetailClient({
   prev?: { id: string; title_en: string } | null;
   next?: { id: string; title_en: string } | null;
 }) {
-  const { language } = useLanguage();
+  const { language, localize } = useLanguage();
 
   if (!newsItem) {
     return (
@@ -29,7 +29,7 @@ export default function NewsDetailClient({
         <div className="flex-1 flex items-center justify-center px-6">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4">News not found</h1>
-            <Link href="/news" className="underline">
+            <Link href={localize("/news")} className="underline">
               Back to News
             </Link>
           </div>
@@ -48,7 +48,7 @@ export default function NewsDetailClient({
       <main className="flex-1">
         <article className="max-w-3xl mx-auto px-4 py-6 md:py-12">
           <header className="mb-12 border-b border-black/10 pb-8">
-            <Link href="/news" className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group mb-8">
+            <Link href={localize("/news")} className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group mb-8">
               <span className="group-hover:-translate-x-1 transition-transform">←</span> Back to News
             </Link>
             <p className="text-sm font-bold text-gray-400 mb-4">{newsItem.published_at.split("T")[0]}</p>
@@ -73,7 +73,7 @@ export default function NewsDetailClient({
 
           <div className="border-t border-black/10 pt-12 flex flex-col md:flex-row gap-8 justify-between items-center mb-12">
             {prev ? (
-              <Link href={`/news/${prev.id}`} className="group flex-1 flex items-center gap-4 text-left w-full">
+              <Link href={localize(`/news/${prev.id}`)} className="group flex-1 flex items-center gap-4 text-left w-full">
                 <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors">←</div>
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">Previous Story</p>
@@ -83,7 +83,7 @@ export default function NewsDetailClient({
             ) : <div className="flex-1" />}
 
             {next ? (
-              <Link href={`/news/${next.id}`} className="group flex-1 flex items-center gap-4 text-right justify-end w-full">
+              <Link href={localize(`/news/${next.id}`)} className="group flex-1 flex items-center gap-4 text-right justify-end w-full">
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">Next Story</p>
                   <p className="font-bold line-clamp-1">{next.title_en}</p>

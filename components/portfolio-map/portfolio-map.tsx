@@ -17,6 +17,7 @@ import { buildUnifiedHierarchy } from "@/lib/admin-hierarchy-service";
 import { projectIsPublished } from "@/lib/portfolio-projects";
 import { PortfolioLowerSection } from "@/components/portfolio-map/portfolio-lower-section";
 import { SiteFooter } from "@/components/site-footer";
+import { useLanguage } from "@/components/providers/language-provider";
 
 const NODE_META: Record<DisciplineId, { label: string; color: string }> = {
   developer: { label: "Developer", color: "#2563eb" },
@@ -57,6 +58,7 @@ function ServiceMarquee() {
 }
 
 export function PortfolioMap() {
+  const { language, setLanguage, localize } = useLanguage();
   const [state, setState] = useState<PortfolioMapState>({
     selectedNode: null,
     viewMode: "map",
@@ -245,8 +247,16 @@ export function PortfolioMap() {
           <HierarchyBreadcrumb items={breadcrumbItems} />
 
           <div className="flex items-center gap-1.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
+              aria-label={language === "ja" ? "Switch to English" : "日本語に切り替え"}
+              className="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest border border-black/15 rounded-full px-2 sm:px-4 py-1 sm:py-2 hover:border-black hover:bg-black hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-black"
+            >
+              {language === "ja" ? "EN" : "JA"}
+            </button>
             <Link
-              href="/profile"
+              href={localize("/profile")}
               className="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest border border-black/15 rounded-full px-2 sm:px-4 py-1 sm:py-2 hover:border-black hover:bg-black hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-black"
             >
               Profile / Contact
@@ -514,7 +524,7 @@ export function PortfolioMap() {
             {disciplines.map((discipline) => (
               <section key={discipline.id}>
                 <Link
-                  href={disciplineHref(discipline.id)}
+                  href={localize(disciplineHref(discipline.id))}
                   className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4 group"
                 >
                   <div
@@ -533,7 +543,7 @@ export function PortfolioMap() {
                     {discipline.activities.map((activity) => (
                       <li key={activity.id}>
                         <Link
-                          href={activityHref(discipline.id, activity.slug)}
+                          href={localize(activityHref(discipline.id, activity.slug))}
                           className="text-sm sm:text-base font-bold tracking-tight hover:text-blue-600 transition-colors"
                         >
                           {activity.name}
@@ -543,10 +553,12 @@ export function PortfolioMap() {
                             {activity.contents.map((content) => (
                               <li key={content.id}>
                                 <Link
-                                  href={contentHref(
-                                    discipline.id,
-                                    activity.slug,
-                                    content.slug
+                                  href={localize(
+                                    contentHref(
+                                      discipline.id,
+                                      activity.slug,
+                                      content.slug
+                                    )
                                   )}
                                   className="text-xs sm:text-sm text-gray-600 hover:text-black transition-colors"
                                 >
@@ -576,7 +588,7 @@ export function PortfolioMap() {
         <div className="hidden md:flex items-center gap-6 text-[9px] text-black/40">
           <span>Click a node to explore</span>
           <span>•</span>
-          <Link href="/profile" className="hover:text-black transition-colors">
+          <Link href={localize("/profile")} className="hover:text-black transition-colors">
             Ryusei Tsukamoto Profile & Contact
           </Link>
         </div>

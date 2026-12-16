@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getAlbumsByType, getNewsByAlbumId } from "@/lib/supabase-queries";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/components/localized-link";
 import { notFound } from "next/navigation";
 
 export const revalidate = 60;

@@ -35,7 +35,7 @@ export function ShopClient() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<string>("all");
-  const { language: lang } = useLanguage();
+  const { language: lang, localize } = useLanguage();
   const [user, setUser] = useState<User | null>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -82,7 +82,7 @@ export function ShopClient() {
         </div>
         <div className="flex items-center gap-2">
           {user ? (
-            <Link href="/shop/mypage"
+            <Link href={localize("/shop/mypage")}
               className="flex items-center gap-1.5 px-3 py-2 border border-black/20 rounded-xl text-sm font-bold hover:border-black hover:bg-black hover:text-white transition-all">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -90,12 +90,12 @@ export function ShopClient() {
               My Page
             </Link>
           ) : (
-            <Link href="/shop/auth/login"
+            <Link href={localize("/shop/auth/login")}
               className="px-3 py-2 border border-black/20 rounded-xl text-sm font-bold hover:border-black transition-all">
               Login
             </Link>
           )}
-          <Link href="/shop/cart"
+          <Link href={localize("/shop/cart")}
             className="relative flex items-center gap-1.5 px-3 py-2 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-all">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -111,7 +111,7 @@ export function ShopClient() {
       </div>
 
       {/* Commission Banner */}
-      <Link href="/shop/commission"
+      <Link href={localize("/shop/commission")}
         className="flex items-center justify-between mb-8 bg-black text-white rounded-2xl px-6 py-4 hover:bg-gray-900 transition-colors group">
         <div>
           <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-0.5">Illustration Commission</p>
@@ -155,7 +155,7 @@ export function ShopClient() {
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {products.map((product) => (
-            <Link key={product.id} href={`/shop/${product.id}`} className="group">
+            <Link key={product.id} href={localize(`/shop/${product.id}`)} className="group">
               <div className="relative aspect-square bg-gray-50 rounded-2xl overflow-hidden mb-3 border border-black/5">
                 {product.image_url ? (
                   <img src={product.image_url} alt={lang === "ja" ? product.name_ja : product.name_en}
@@ -185,7 +185,7 @@ export function ShopClient() {
 
       <div className="mt-16 pt-8 border-t border-black/10 text-center">
         <p className="text-sm text-gray-500 mb-3">Feel free to contact us with any questions</p>
-        <Link href="/shop/inquiry"
+        <Link href={localize("/shop/inquiry")}
           className="inline-block px-6 py-3 border border-black rounded-full text-sm font-bold hover:bg-black hover:text-white transition-colors">
           Contact
         </Link>

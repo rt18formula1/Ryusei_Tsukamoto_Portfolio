@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/language-provider";
 import { generateImageProps } from "@/lib/seo-utils";
 import type { DbPortfolio } from "@/lib/supabase-queries";
 import { isRichHtml, sanitizeRichHtml } from "@/lib/rich-text";
@@ -13,9 +14,10 @@ type RichContentProps = {
 };
 
 function PortfolioEmbed({ item }: { item: DbPortfolio }) {
+  const { localize } = useLanguage();
   return (
     <div className="my-8 border border-black/10 rounded-xl overflow-hidden bg-white shadow-sm max-w-sm mx-auto not-prose">
-      <Link href={`/portfolio/${item.id}`}>
+      <Link href={localize(`/portfolio/${item.id}`)}>
         <div className="aspect-square relative bg-black/5">
           {item.image_url &&
             (() => {

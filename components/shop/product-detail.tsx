@@ -26,7 +26,7 @@ const TYPE_LABELS: Record<string, string> = {
 export function ProductDetail({ product }: { product: Product }) {
   const { addItem, items } = useCart();
   const [added, setAdded] = useState(false);
-  const { language: lang, setLanguage } = useLanguage();
+  const { language: lang, setLanguage, localize } = useLanguage();
 
   useEffect(() => {
   }, []);
@@ -46,7 +46,7 @@ export function ProductDetail({ product }: { product: Product }) {
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Breadcrumb */}
       <div className="mb-8 flex items-center gap-2 text-sm text-gray-400">
-        <Link href="/shop" className="hover:text-black transition-colors">Shop</Link>
+        <Link href={localize("/shop")} className="hover:text-black transition-colors">Shop</Link>
         <span>/</span>
         <span className="text-black font-medium truncate max-w-[200px]">{name}</span>
       </div>
@@ -125,7 +125,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 </button>
                 {inCart && (
                   <Link
-                    href="/shop/cart"
+                    href={localize("/shop/cart")}
                     className="w-full flex items-center justify-center gap-2 py-4 border border-black rounded-2xl font-black text-sm hover:bg-black hover:text-white transition-colors"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -28,7 +28,7 @@ export function DeveloperProjectList({ projects }: DeveloperProjectListProps) {
             <HierarchyBreadcrumb items={breadcrumbs} />
           </div>
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter">
-            {activity?.name ?? "rt18_dev"}
+            {activity?.name ?? "rt18.dev"}
           </h1>
           <p className="mt-3 sm:mt-4 text-sm sm:text-base text-gray-600 max-w-2xl leading-relaxed">
             {activity?.description ??

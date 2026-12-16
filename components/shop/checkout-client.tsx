@@ -4,8 +4,10 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { getMyProfile } from "@/lib/supabase-queries";
 import { supabase } from "@/lib/supabaseClient";
+import { useLanguage } from "@/components/providers/language-provider";
 
 export function CheckoutClient() {
+  const { localize } = useLanguage();
   const { items, totalPrice } = useCart();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<any>(null);
@@ -42,7 +44,7 @@ export function CheckoutClient() {
       }
       const { data: { user: authUser } } = await supabase.auth.getUser();
       if (!authUser) {
-        router.push("/shop/auth/login?next=/shop/checkout");
+        router.push(localize("/shop/auth/login") + "?next=" + localize("/shop/checkout"));
         return;
       }
       const profile = await getMyProfile();
@@ -132,15 +134,15 @@ export function CheckoutClient() {
     </div>
   );
 
-  if (items.length === 0) { router.push("/shop/cart"); return null; }
+  if (items.length === 0) { router.push(localize("/shop/cart")); return null; }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
-        <a href="/shop" className="hover:text-black transition-colors">Shop</a>
+        <a href={localize("/shop")} className="hover:text-black transition-colors">Shop</a>
         <span>/</span>
-        <a href="/shop/cart" className="hover:text-black transition-colors">Cart</a>
+        <a href={localize("/shop/cart")} className="hover:text-black transition-colors">Cart</a>
         <span>/</span>
         <span className="text-black font-medium">Checkout</span>
       </div>

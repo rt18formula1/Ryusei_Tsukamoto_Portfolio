@@ -36,3 +36,34 @@ contact@meteora-cs.com までご連絡ください。
 - [MarkItDown-GUI](https://markitdown.meteora-cs.com/): PDFやOfficeファイルをMarkdownに変換するmacOS向けアプリ
 
 Sitemap: https://ryusei-tsukamoto.meteora-cs.com/sitemap.xml
+
+## English
+
+> Portfolio of Ryusei Tsukamoto: development projects, illustrations, music, articles, and investment research. The Japanese version is the primary one; the English version lives under /en.
+
+- Site name: Ryusei Tsukamoto Portfolio
+- URL: https://ryusei-tsukamoto.meteora-cs.com/en
+- Operator: Ryusei Tsukamoto
+- Contact: contact@meteora-cs.com
+- GitHub: https://github.com/rt18formula1
+
+### Key pages (English)
+
+- [Home](https://ryusei-tsukamoto.meteora-cs.com/en): Overview of all activities
+- [Profile](https://ryusei-tsukamoto.meteora-cs.com/en/profile): Profile and activity history of Ryusei Tsukamoto
+- [Portfolio](https://ryusei-tsukamoto.meteora-cs.com/en/portfolio): Development projects and works
+- [Developer (rt18.dev)](https://ryusei-tsukamoto.meteora-cs.com/en/portfolio/developer): Web applications, tools, and automation
+- [News](https://ryusei-tsukamoto.meteora-cs.com/en/news): News and articles
+- [Calendar](https://ryusei-tsukamoto.meteora-cs.com/en/calendar): Schedule and events
+- [Links](https://ryusei-tsukamoto.meteora-cs.com/en/links): Social and external links
+
+### FAQ (English)
+
+#### Who is Ryusei Tsukamoto?
+Ryusei Tsukamoto is a creator working across web development (rt18.dev), illustration, music, and investment research. This portfolio brings his activities together in one place.
+
+#### What can I find on this site?
+Development projects, illustrations, music, articles, and investment research, organized by discipline.
+
+#### How can I get in touch?
+Please email contact@meteora-cs.com.

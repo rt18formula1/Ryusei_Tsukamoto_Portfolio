@@ -1,37 +1,43 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import type { Language, TranslationKey } from "@/lib/i18n";
-import { translations } from "@/lib/i18n";
+import { counterpartPath, isEnglishPath, localizedPath, translations } from "@/lib/i18n";
 
 type LanguageContextValue = {
   language: Language;
   setLanguage: (language: Language) => void;
   t: (key: TranslationKey) => string;
+  /** Prefix an internal href with /en when English is active and an English version exists. */
+  localize: (href: string) => string;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const STORAGE_KEY = "rt18_language";
-
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("ja");
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
+  // The URL is the source of truth: /en/* is English, everything else is
+  // Japanese. No localStorage preference overrides the URL.
+  const language: Language = isEnglishPath(pathname) ? "en" : "ja";
+
+  const setLanguage = useCallback(
+    (next: Language) => {
+      if (next === language) return;
+      // Navigate to the counterpart URL so the language is reflected in
+      // the address (and shareable / indexable). Pages without a
+      // counterpart fall back to that language's home page.
+      const target = counterpartPath(pathname, next) ?? (next === "en" ? "/en" : "/");
+      if (target !== pathname) {
+        router.push(target);
+      }
+    },
+    [language, pathname, router]
+  );
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "ja") {
-      setLanguageState(stored);
-    }
-  }, []);
-
-  const setLanguage = (next: Language) => {
-    setLanguageState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
-    document.documentElement.lang = next === "ja" ? "ja" : "en";
-  };
-
-  useEffect(() => {
-    document.documentElement.lang = language === "ja" ? "ja" : "en";
+    document.documentElement.lang = language;
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(() => {
@@ -39,8 +45,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       language,
       setLanguage,
       t: (key) => translations[language][key],
+      localize: (href) => localizedPath(href, language),
     };
-  }, [language]);
+  }, [language, setLanguage]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

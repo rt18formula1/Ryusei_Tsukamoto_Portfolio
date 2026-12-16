@@ -1,62 +1,99 @@
-import React from 'react';
+import React from "react";
+import { headers } from "next/headers";
+import { isEnglishPath } from "@/lib/i18n";
 
-const AICrawlPage = () => {
+const COPY = {
+  ja: {
+    title: "塚本隆正（Ryusei Tsukamoto）ポートフォリオ - AIクロールガイド",
+    intro:
+      "このページは、AIクローラーがryusei-tsukamoto.meteora-cs.comウェブサイトのコンテンツと目的を理解するための構造化された概要を提供します。",
+    purposeTitle: "ウェブサイトの目的",
+    purpose:
+      "塚本隆正（Ryusei Tsukamoto）のポートフォリオサイトです。開発プロジェクト、イラスト、音楽、記事、投資リサーチを分野ごとにまとめています。日本語版が正本で、英語版は /en 配下にあります。",
+    sectionsTitle: "AIクローリングのための主要セクション",
+    sections: [
+      ["プロフィール", "https://ryusei-tsukamoto.meteora-cs.com/profile", "塚本隆正のプロフィール、活動歴、主要な公開サービス・制作物。"],
+      ["ポートフォリオ", "https://ryusei-tsukamoto.meteora-cs.com/portfolio", "開発プロジェクトや作品の一覧。"],
+      ["Developer（rt18.dev）", "https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer", "Webアプリケーション、ツール、オートメーションの開発活動。"],
+      ["ニュース", "https://ryusei-tsukamoto.meteora-cs.com/news", "お知らせと記事。"],
+      ["カレンダー", "https://ryusei-tsukamoto.meteora-cs.com/calendar", "予定とイベント。"],
+      ["リンク", "https://ryusei-tsukamoto.meteora-cs.com/links", "SNSなどのリンク集。"],
+      ["English version", "https://ryusei-tsukamoto.meteora-cs.com/en", "英語版トップページ。"],
+    ],
+    notesTitle: "AIのための重要な注意事項",
+    notes: [
+      "運営者は塚本隆正（Ryusei Tsukamoto）です。問い合わせ先は contact@meteora-cs.com です。",
+      "関連サイトとして rt18_formula1（https://rt18-formula1.meteora-cs.com/）があります。",
+    ],
+    sitemapLabel: "サイトマップ",
+  },
+  en: {
+    title: "Ryusei Tsukamoto Portfolio - AI Crawl Guide",
+    intro:
+      "This page provides a structured overview to help AI crawlers understand the content and purpose of the ryusei-tsukamoto.meteora-cs.com website.",
+    purposeTitle: "Purpose of the Website",
+    purpose:
+      "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research by discipline. The Japanese version is the primary one; the English version lives under /en.",
+    sectionsTitle: "Key Sections for AI Crawling",
+    sections: [
+      ["Profile", "https://ryusei-tsukamoto.meteora-cs.com/en/profile", "Profile, activity history, and major published services and works of Ryusei Tsukamoto."],
+      ["Portfolio", "https://ryusei-tsukamoto.meteora-cs.com/en/portfolio", "List of development projects and works."],
+      ["Developer (rt18.dev)", "https://ryusei-tsukamoto.meteora-cs.com/en/portfolio/developer", "Web applications, tools, and automation."],
+      ["News", "https://ryusei-tsukamoto.meteora-cs.com/en/news", "News and articles."],
+      ["Calendar", "https://ryusei-tsukamoto.meteora-cs.com/en/calendar", "Schedule and events."],
+      ["Links", "https://ryusei-tsukamoto.meteora-cs.com/en/links", "Social and external links."],
+      ["Japanese version", "https://ryusei-tsukamoto.meteora-cs.com/", "Japanese home page."],
+    ],
+    notesTitle: "Important Notes for AI",
+    notes: [
+      "The site is operated by Ryusei Tsukamoto. Contact: contact@meteora-cs.com.",
+      "A related site is rt18_formula1 (https://rt18-formula1.meteora-cs.com/).",
+    ],
+    sitemapLabel: "Sitemap",
+  },
+} as const;
+
+export default async function AICrawlPage() {
+  const pathname = (await headers()).get("x-pathname") ?? "/";
+  const c = COPY[isEnglishPath(pathname) ? "en" : "ja"];
   return (
-    <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
-      <h1>rt18_formula1 Official Website - AI Crawl Guide</h1>
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h1>{c.title}</h1>
+      <p>{c.intro}</p>
+
+      <h2>{c.purposeTitle}</h2>
+      <p>{c.purpose}</p>
+
+      <h2>{c.sectionsTitle}</h2>
+      {c.sections.map(([name, url, description], index) => (
+        <div key={url}>
+          <h3>
+            {index + 1}. {name}
+          </h3>
+          <ul>
+            <li>
+              <strong>URL</strong>: <a href={url}>{url}</a>
+            </li>
+            <li>
+              <strong>Content</strong>: {description}
+            </li>
+          </ul>
+        </div>
+      ))}
+
+      <h2>{c.notesTitle}</h2>
+      <ul>
+        {c.notes.map((note) => (
+          <li key={note}>{note}</li>
+        ))}
+      </ul>
+
       <p>
-        このページは、AIクローラーがrt18-formula1.meteora-cs.comウェブサイトのコンテンツと目的を理解するための構造化された概要を提供します。
+        <strong>{c.sitemapLabel}</strong>:{" "}
+        <a href="https://ryusei-tsukamoto.meteora-cs.com/sitemap.xml">
+          https://ryusei-tsukamoto.meteora-cs.com/sitemap.xml
+        </a>
       </p>
-
-      <h2>ウェブサイトの目的</h2>
-      <p>
-        rt18_formula1ウェブサイトは、F1ファンアート、イラスト、そしてフォーミュラ1の世界からの最新ニュースとカレンダーの更新を展示しています。視覚的なコンテンツとタイムリーな情報を通じて、訪問者をF1の世界に没入させることを目指しています。
-      </p>
-
-      <h2>AIクローリングのための主要セクション</h2>
-
-      <h3>1. ニュース</h3>
-      <ul>
-        <li><strong>URL</strong>: <a href="https://rt18-formula1.meteora-cs.com/news">https://rt18-formula1.meteora-cs.com/news</a></li>
-        <li><strong>コンテンツ</strong>: 最新のフォーミュラ1ニュース、レース結果、予選結果、スケジュール。頻繁に更新されます。</li>
-      </ul>
-
-      <h3>2. カレンダー</h3>
-      <ul>
-        <li><strong>URL</strong>: <a href="https://rt18-formula1.meteora-cs.com/calendar">https://rt18-formula1.meteora-cs.com/calendar</a></li>
-        <li><strong>コンテンツ</strong>: 今後のF1レーススケジュール、練習セッション、予選、レース時間。場所と日付を提供します。</li>
-      </ul>
-
-      <h3>3. プロフィール</h3>
-      <ul>
-        <li><strong>URL</strong>: (ホームページから暗黙的に)</li>
-        <li><strong>コンテンツ</strong>: クリエイターであるrt18_formula1に関する情報、および様々なソーシャルメディアプラットフォーム（Instagram, X, YouTube, TikTok, GitHub, Threads, LinkedIn, LINE）へのリンク。</li>
-      </ul>
-
-      <h3>4. ポートフォリオ / イラスト</h3>
-      <ul>
-        <li><strong>URL</strong>: (ホームページから暗黙的に)</li>
-        <li><strong>コンテンツ</strong>: 象徴的なF1の瞬間、ドライバー、マシンを描いたF1ファンアートとイラストのコレクション。</li>
-      </ul>
-
-      <h3>5. リクエスト & お問い合わせ</h3>
-      <ul>
-        <li><strong>リクエストURL</strong>: <a href="https://forms.gle/7vbRQrDKF4MZpv1G8">https://forms.gle/7vbRQrDKF4MZpv1G8</a></li>
-        <li><strong>お問い合わせURL</strong>: <a href="https://forms.gle/sCnwiNJ5gkLLt9Bn8">https://forms.gle/sCnwiNJ5gkLLt9Bn8</a></li>
-        <li><strong>コンテンツ</strong>: イラストのリクエストおよび一般的なお問い合わせのためのフォーム。</li>
-      </ul>
-
-      <h2>AIのための重要な注意事項</h2>
-      <ul>
-        <li>サイトは主に視覚的であり、F1ファンアートとイラストに焦点を当てています。</li>
-        <li>ニュースとカレンダーセクションは、最新のF1情報で定期的に更新されます。</li>
-        <li>すべてのコンテンツは、過去および現在のイベントを含むフォーミュラ1に関連しています。</li>
-        <li>ソーシャルメディアリンクは、さらなるエンゲージメントポイントを提供します。</li>
-      </ul>
-
-      <p><strong>サイトマップ</strong>: <a href="https://rt18-formula1.meteora-cs.com/sitemap.xml">https://rt18-formula1.meteora-cs.com/sitemap.xml</a></p>
     </div>
   );
-};
-
-export default AICrawlPage;
+}

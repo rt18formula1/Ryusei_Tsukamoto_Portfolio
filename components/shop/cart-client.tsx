@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabaseClient";
 
 export function CartClient() {
   const { items, removeItem, updateQuantity, totalPrice, totalCount } = useCart();
-  const { language: lang } = useLanguage();
+  const { language: lang, localize } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [user, setUser] = useState<any>(null);
 
@@ -30,7 +30,7 @@ export function CartClient() {
         <h1 className="text-3xl font-black tracking-tighter mb-4">Your cart is empty</h1>
         <p className="text-gray-500 mb-10">Add some F1 passion to your collection.</p>
         <Link
-          href="/shop"
+          href={localize("/shop")}
           className="inline-block px-8 py-4 bg-black text-white rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg"
         >
           Explore Shop
@@ -133,7 +133,7 @@ export function CartClient() {
 
           {user ? (
             <Link
-              href="/shop/checkout"
+              href={localize("/shop/checkout")}
               className="w-full block py-4 bg-black text-white text-center rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg active:scale-[0.98]"
             >
               Proceed to Checkout →
@@ -141,7 +141,7 @@ export function CartClient() {
           ) : (
             <div className="space-y-3">
               <Link
-                href="/shop/auth/login"
+                href={localize("/shop/auth/login")}
                 className="w-full block py-4 bg-black text-white text-center rounded-2xl font-black text-sm hover:bg-gray-900 transition-colors shadow-lg active:scale-[0.98]"
               >
                 Login to Purchase
@@ -156,7 +156,7 @@ export function CartClient() {
         </div>
 
         <div className="text-center">
-          <Link href="/shop" className="text-sm text-gray-400 hover:text-black transition-colors font-bold">
+          <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors font-bold">
             ← Continue Shopping
           </Link>
         </div>

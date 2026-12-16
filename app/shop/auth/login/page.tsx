@@ -52,8 +52,8 @@ const t = {
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/shop";
-  const { language: lang, setLanguage: setLang } = useLanguage();
+  const { language: lang, setLanguage: setLang, localize } = useLanguage();
+  const next = searchParams.get("next") || localize("/shop");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -136,7 +136,7 @@ function LoginForm() {
     <div className="w-full max-w-md">
       <div className="mb-10 text-center">
         <div className="flex items-center justify-between mb-6">
-          <Link href="/shop" className="text-sm text-gray-400 hover:text-black transition-colors">
+          <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors">
             ← {c.back}
           </Link>
           <LangToggle />
@@ -174,7 +174,7 @@ function LoginForm() {
         <div className="text-center pt-4">
           <p className="text-sm text-gray-500">
             {c.noAccount}{" "}
-            <Link href="/shop/auth/register" className="font-bold text-black hover:underline">{c.createOne}</Link>
+            <Link href={localize("/shop/auth/register")} className="font-bold text-black hover:underline">{c.createOne}</Link>
           </p>
         </div>
       </div>

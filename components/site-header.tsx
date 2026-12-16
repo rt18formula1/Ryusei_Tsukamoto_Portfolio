@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function SiteHeader() {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, localize } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-black/10">
       <div className="container mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex flex-col group shrink-0">
+        <Link href={localize("/")} className="flex flex-col group shrink-0">
           <span className="font-black text-lg md:text-xl tracking-tighter text-black group-hover:text-gray-600 transition-colors uppercase">
             RYUSEI TSUKAMOTO
           </span>
@@ -42,25 +42,25 @@ export function SiteHeader() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6">
-          <Link href="/portfolio/developer" className="text-xs font-bold uppercase tracking-widest text-black hover:text-gray-600 transition-colors">
+          <Link href={localize("/portfolio/developer")} className="text-xs font-bold uppercase tracking-widest text-black hover:text-gray-600 transition-colors">
             Developer
           </Link>
-          <Link href="/disciplines/illustrator" className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
+          <Link href={localize("/disciplines/illustrator")} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
             Illustrator
           </Link>
-          <Link href="/disciplines/photographer" className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
+          <Link href={localize("/disciplines/photographer")} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
             Photographer
           </Link>
-          <Link href="/disciplines/musician" className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
+          <Link href={localize("/disciplines/musician")} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
             Musician
           </Link>
-          <Link href="/disciplines/blogger" className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
+          <Link href={localize("/disciplines/blogger")} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
             Blogger
           </Link>
-          <Link href="/disciplines/investor" className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
+          <Link href={localize("/disciplines/investor")} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors">
             Investor
           </Link>
-          <Link href="/portfolio" className="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors border-l border-black/10 pl-6">
+          <Link href={localize("/portfolio")} className="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors border-l border-black/10 pl-6">
             All Works →
           </Link>
         </nav>
@@ -95,7 +95,7 @@ export function SiteHeader() {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={localize(link.href)}
                 onClick={closeMenu}
                 className="py-4 text-xl font-black border-b border-black/5 hover:text-gray-600 transition-colors flex items-center justify-between"
               >

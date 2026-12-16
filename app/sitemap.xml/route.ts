@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getNewsList, getPortfolioList, getAllAlbums, getEvents } from '@/lib/supabase-queries';
+import { hasEnglishVersion } from '@/lib/i18n';
 
 interface SitemapPage {
   url: string;
@@ -25,9 +26,13 @@ export async function GET() {
       { url: '/', priority: '1.0', changefreq: 'daily' },
       { url: '/news', priority: '0.8', changefreq: 'daily' },
       { url: '/portfolio', priority: '0.8', changefreq: 'weekly' },
+      { url: '/portfolio/developer', priority: '0.8', changefreq: 'weekly' },
       { url: '/calendar', priority: '0.7', changefreq: 'daily' },
+      { url: '/f1-database', priority: '0.7', changefreq: 'daily' },
       { url: '/profile', priority: '0.8', changefreq: 'monthly' },
       { url: '/links', priority: '0.6', changefreq: 'monthly' },
+      { url: '/shop', priority: '0.6', changefreq: 'weekly' },
+      { url: '/cookie-privacy-policy', priority: '0.3', changefreq: 'yearly' },
     ];
 
     // 動的ページを生成
@@ -68,17 +73,28 @@ export async function GET() {
     // 全ページを結合
     const allPages = [...staticPages, ...dynamicPages];
 
-    // XMLサイトマップを生成
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allPages
-  .map(
-    page => `  <url>
-    <loc>${baseUrl}${page.url}</loc>
+    // XMLサイトマップを生成（日本語版と /en 英語版、hreflang alternate 付き）
+    const enUrl = (url: string) => (url === '/' ? '/en' : `/en${url}`);
+    const alternateLinks = (url: string) =>
+      hasEnglishVersion(url)
+        ? `
+    <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${url}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${enUrl(url)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${url}"/>`
+        : '';
+    const urlEntry = (page: SitemapPage, loc: string) => `  <url>
+    <loc>${baseUrl}${loc}</loc>${alternateLinks(page.url)}
     <lastmod>${page.lastmod || new Date().toISOString().split('T')[0]}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
-  </url>`
+  </url>`;
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${allPages
+  .flatMap(page =>
+    hasEnglishVersion(page.url)
+      ? [urlEntry(page, page.url), urlEntry(page, enUrl(page.url))]
+      : [urlEntry(page, page.url)]
   )
   .join('\n')}
 </urlset>`;

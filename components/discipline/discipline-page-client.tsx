@@ -9,12 +9,14 @@ import { HierarchyBreadcrumb } from "@/components/portfolio/hierarchy-breadcrumb
 import { DisciplineActivitiesClient } from "@/components/discipline/discipline-activities-client";
 import { SiteFooter } from "@/components/site-footer";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/language-provider";
 
 interface DisciplinePageClientProps {
   disciplineId: DisciplineId;
 }
 
 export function DisciplinePageClient({ disciplineId }: DisciplinePageClientProps) {
+  const { language, setLanguage, localize } = useLanguage();
   const discipline = getDiscipline(disciplineId);
 
   if (!discipline) {
@@ -37,12 +39,22 @@ export function DisciplinePageClient({ disciplineId }: DisciplinePageClientProps
       <nav className="sticky top-0 z-10 bg-white/90 backdrop-blur-md border-b border-black/10 px-6 py-4">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <HierarchyBreadcrumb items={breadcrumbs} />
-          <Link
-            href="/"
-            className="text-[10px] font-bold uppercase tracking-widest bg-black text-white rounded-full px-4 py-2 hover:bg-gray-800 transition-all"
-          >
-            Home
-          </Link>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
+              aria-label={language === "ja" ? "Switch to English" : "日本語に切り替え"}
+              className="text-[10px] font-black uppercase tracking-widest border border-black/15 rounded-full px-3 py-1.5 hover:border-black hover:bg-black hover:text-white transition-all"
+            >
+              {language === "ja" ? "EN" : "JA"}
+            </button>
+            <Link
+              href={localize("/")}
+              className="text-[10px] font-bold uppercase tracking-widest bg-black text-white rounded-full px-4 py-2 hover:bg-gray-800 transition-all"
+            >
+              Home
+            </Link>
+          </div>
         </div>
       </nav>
 

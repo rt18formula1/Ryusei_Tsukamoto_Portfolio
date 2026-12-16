@@ -1,0 +1,22 @@
+import { getPortfolioById } from "@/lib/supabase-queries";
+import { localizedMetadata } from "@/lib/i18n-metadata";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const item = await getPortfolioById(id);
+  const title = item?.title_en || "Portfolio";
+  const description =
+    (item?.body_en || "").slice(0, 160) || "A work by Ryusei Tsukamoto.";
+  return localizedMetadata({
+    path: `/portfolio/${id}`,
+    language: "en",
+    title: `${title} | Ryusei Tsukamoto Portfolio`,
+    description,
+    image: item?.image_url ?? undefined,
+  });
+}
+
+export { default } from "@/app/portfolio/[id]/page";

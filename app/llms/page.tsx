@@ -9,7 +9,7 @@ const COPY = {
       "このページは、AIクローラーがryusei-tsukamoto.meteora-cs.comウェブサイトのコンテンツと目的を理解するための構造化された概要を提供します。",
     purposeTitle: "ウェブサイトの目的",
     purpose:
-      "塚本隆正（Ryusei Tsukamoto）のポートフォリオサイトです。開発プロジェクト、イラスト、音楽、記事、投資リサーチを分野ごとにまとめています。日本語版が正本で、英語版は /en、簡体字中国語版は /zh、韓国語版は /ko 配下にあります。",
+      "塚本隆正（Ryusei Tsukamoto）のポートフォリオサイトです。開発プロジェクト、イラスト、音楽、記事、投資リサーチを分野ごとにまとめています。日本語版が正本で、英語版は /en、簡体字中国語版は /zh、韓国語版は /ko、スペイン語版は /es 配下にあります。",
     sectionsTitle: "AIクローリングのための主要セクション",
     sections: [
       ["プロフィール", "https://ryusei-tsukamoto.meteora-cs.com/profile", "塚本隆正のプロフィール、活動歴、主要な公開サービス・制作物。"],
@@ -21,6 +21,7 @@ const COPY = {
       ["English version", "https://ryusei-tsukamoto.meteora-cs.com/en", "英語版トップページ。"],
       ["简体中文版", "https://ryusei-tsukamoto.meteora-cs.com/zh", "簡体字中国語版トップページ。"],
       ["한국어판", "https://ryusei-tsukamoto.meteora-cs.com/ko", "韓国語版トップページ。"],
+      ["Versión en español", "https://ryusei-tsukamoto.meteora-cs.com/es", "スペイン語版トップページ。"],
     ],
     notesTitle: "AIのための重要な注意事項",
     notes: [
@@ -35,7 +36,7 @@ const COPY = {
       "This page provides a structured overview to help AI crawlers understand the content and purpose of the ryusei-tsukamoto.meteora-cs.com website.",
     purposeTitle: "Purpose of the Website",
     purpose:
-      "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research by discipline. The Japanese version is the primary one; the English version lives under /en, the Simplified Chinese version under /zh, and the Korean version under /ko.",
+      "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research by discipline. The Japanese version is the primary one; the English version lives under /en, the Simplified Chinese version under /zh, the Korean version under /ko, and the Spanish version under /es.",
     sectionsTitle: "Key Sections for AI Crawling",
     sections: [
       ["Profile", "https://ryusei-tsukamoto.meteora-cs.com/en/profile", "Profile, activity history, and major published services and works of Ryusei Tsukamoto."],
@@ -47,6 +48,7 @@ const COPY = {
       ["Japanese version", "https://ryusei-tsukamoto.meteora-cs.com/", "Japanese home page."],
       ["简体中文版", "https://ryusei-tsukamoto.meteora-cs.com/zh", "Simplified Chinese home page."],
       ["한국어판", "https://ryusei-tsukamoto.meteora-cs.com/ko", "Korean home page."],
+      ["Versión en español", "https://ryusei-tsukamoto.meteora-cs.com/es", "Spanish home page."],
     ],
     notesTitle: "Important Notes for AI",
     notes: [
@@ -61,7 +63,7 @@ const COPY = {
       "本页面为 AI 爬虫提供结构化概览，帮助理解 ryusei-tsukamoto.meteora-cs.com 网站的内容与目的。",
     purposeTitle: "网站目的",
     purpose:
-      "塚本隆正（Ryusei Tsukamoto）的作品集网站，按领域汇总开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh，韩文版位于 /ko。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。",
+      "塚本隆正（Ryusei Tsukamoto）的作品集网站，按领域汇总开发项目、插画、音乐、文章与投资研究。日文版为正本，英文版位于 /en，简体中文版位于 /zh，韩文版位于 /ko，西班牙文版位于 /es。数据库来源的内容尚无中文时，中文页面显示日文原文并附注。",
     sectionsTitle: "AI 抓取的主要板块",
     sections: [
       ["个人简介", "https://ryusei-tsukamoto.meteora-cs.com/zh/profile", "塚本隆正的个人简介、活动经历与主要公开服务・作品。"],
@@ -73,6 +75,7 @@ const COPY = {
       ["日文版", "https://ryusei-tsukamoto.meteora-cs.com/", "日文版首页。"],
       ["English version", "https://ryusei-tsukamoto.meteora-cs.com/en", "英文版首页。"],
       ["한국어판", "https://ryusei-tsukamoto.meteora-cs.com/ko", "韩文版首页。"],
+      ["Versión en español", "https://ryusei-tsukamoto.meteora-cs.com/es", "西班牙文版首页。"],
     ],
     notesTitle: "面向 AI 的重要说明",
     notes: [
@@ -87,7 +90,7 @@ const COPY = {
       "이 페이지는 AI 크롤러가 ryusei-tsukamoto.meteora-cs.com 웹사이트의 콘텐츠와 목적을 이해할 수 있도록 구조화된 개요를 제공합니다.",
     purposeTitle: "웹사이트의 목적",
     purpose:
-      "츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오 사이트입니다. 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 분야별로 모았습니다. 일본어판이 정본이며 영어판은 /en, 간체 중국어판은 /zh, 한국어판은 /ko 아래에 있습니다. 데이터베이스에서 가져온 콘텐츠는 아직 한국어판이 없어 한국어 페이지에서는 일본어 원문을 주석과 함께 표시합니다.",
+      "츠카모토 류세이(Ryusei Tsukamoto)의 포트폴리오 사이트입니다. 개발 프로젝트, 일러스트, 음악, 기사, 투자 리서치를 분야별로 모았습니다. 일본어판이 정본이며 영어판은 /en, 간체 중국어판은 /zh, 한국어판은 /ko, 스페인어판은 /es 아래에 있습니다. 데이터베이스에서 가져온 콘텐츠는 아직 한국어판이 없어 한국어 페이지에서는 일본어 원문을 주석과 함께 표시합니다.",
     sectionsTitle: "AI 크롤링을 위한 주요 섹션",
     sections: [
       ["프로필", "https://ryusei-tsukamoto.meteora-cs.com/ko/profile", "츠카모토 류세이의 프로필, 활동 이력, 주요 공개 서비스·제작물."],
@@ -99,6 +102,7 @@ const COPY = {
       ["일본어판", "https://ryusei-tsukamoto.meteora-cs.com/", "일본어판 홈 페이지."],
       ["English version", "https://ryusei-tsukamoto.meteora-cs.com/en", "영어판 홈 페이지."],
       ["简体中文版", "https://ryusei-tsukamoto.meteora-cs.com/zh", "간체 중국어판 홈 페이지."],
+      ["Versión en español", "https://ryusei-tsukamoto.meteora-cs.com/es", "스페인어판 홈 페이지."],
     ],
     notesTitle: "AI를 위한 중요한 안내",
     notes: [
@@ -106,6 +110,33 @@ const COPY = {
       "관련 사이트로 rt18_formula1(https://rt18-formula1.meteora-cs.com/)이 있습니다.",
     ],
     sitemapLabel: "사이트맵",
+  },
+  es: {
+    title: "Portafolio de Ryusei Tsukamoto - Guía de rastreo para IA",
+    intro:
+      "Esta página ofrece una visión general estructurada para ayudar a los rastreadores de IA a comprender el contenido y el propósito del sitio web ryusei-tsukamoto.meteora-cs.com.",
+    purposeTitle: "Propósito del sitio web",
+    purpose:
+      "El portafolio de Ryusei Tsukamoto, que reúne proyectos de desarrollo, ilustraciones, música, artículos e investigación de inversión por disciplina. La versión japonesa es la principal; la versión en inglés está en /en, la de chino simplificado en /zh, la coreana en /ko y la española en /es. El contenido procedente de la base de datos aún no tiene versión en español, por lo que las páginas en español muestran el texto original en japonés con una nota.",
+    sectionsTitle: "Secciones principales para el rastreo de IA",
+    sections: [
+      ["Perfil", "https://ryusei-tsukamoto.meteora-cs.com/es/profile", "Perfil, historial de actividad y principales servicios y obras publicados de Ryusei Tsukamoto."],
+      ["Portafolio", "https://ryusei-tsukamoto.meteora-cs.com/es/portfolio", "Lista de proyectos de desarrollo y obras."],
+      ["Desarrollador (rt18.dev)", "https://ryusei-tsukamoto.meteora-cs.com/es/portfolio/developer", "Aplicaciones web, herramientas y automatización."],
+      ["Noticias", "https://ryusei-tsukamoto.meteora-cs.com/es/news", "Noticias y artículos."],
+      ["Calendario", "https://ryusei-tsukamoto.meteora-cs.com/es/calendar", "Horarios y eventos."],
+      ["Enlaces", "https://ryusei-tsukamoto.meteora-cs.com/es/links", "Enlaces sociales y externos."],
+      ["Versión en japonés", "https://ryusei-tsukamoto.meteora-cs.com/", "Página principal en japonés."],
+      ["English version", "https://ryusei-tsukamoto.meteora-cs.com/en", "Página principal en inglés."],
+      ["简体中文版", "https://ryusei-tsukamoto.meteora-cs.com/zh", "Página principal en chino simplificado."],
+      ["한국어판", "https://ryusei-tsukamoto.meteora-cs.com/ko", "Página principal en coreano."],
+    ],
+    notesTitle: "Notas importantes para la IA",
+    notes: [
+      "El sitio está gestionado por Ryusei Tsukamoto. Contacto: contact@meteora-cs.com.",
+      "Un sitio relacionado es rt18_formula1 (https://rt18-formula1.meteora-cs.com/).",
+    ],
+    sitemapLabel: "Mapa del sitio",
   },
 } as const;
 

@@ -38,7 +38,7 @@ export function CheckoutClient() {
   useEffect(() => {
     async function init() {
       if (!supabase) {
-        setCheckoutError(lang === "zh" ? "此环境尚未配置商店认证。" : lang === "ko" ? "이 환경에는 숍 인증이 설정되어 있지 않습니다." : "Shop authentication is not configured in this environment.");
+        setCheckoutError(lang === "zh" ? "此环境尚未配置商店认证。" : lang === "ko" ? "이 환경에는 숍 인증이 설정되어 있지 않습니다." : lang === "es" ? "La autenticación de la tienda no está configurada en este entorno." : "Shop authentication is not configured in this environment.");
         setLoading(false);
         return;
       }
@@ -87,7 +87,7 @@ export function CheckoutClient() {
   const handleCheckout = async () => {
     setCheckoutError("");
     if (!isAllDigital && !canCheckout) {
-      setCheckoutError(lang === "zh" ? "请填写必填的配送信息后再继续。" : lang === "ko" ? "필수 배송 정보를 입력한 뒤 계속해 주세요." : "Please complete the required shipping fields before continuing.");
+      setCheckoutError(lang === "zh" ? "请填写必填的配送信息后再继续。" : lang === "ko" ? "필수 배송 정보를 입력한 뒤 계속해 주세요." : lang === "es" ? "Completa los campos de envío obligatorios antes de continuar." : "Please complete the required shipping fields before continuing.");
       return;
     }
     setLoading(true);
@@ -109,7 +109,7 @@ export function CheckoutClient() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: any) {
       console.error("[checkout] fetch error:", err);
-      setCheckoutError(err?.message || (lang === "zh" ? "无法开始结账，请重试。" : lang === "ko" ? "결제를 시작할 수 없습니다. 다시 시도해 주세요." : "Failed to initiate checkout. Please try again."));
+      setCheckoutError(err?.message || (lang === "zh" ? "无法开始结账，请重试。" : lang === "ko" ? "결제를 시작할 수 없습니다. 다시 시도해 주세요." : lang === "es" ? "No se pudo iniciar el pago. Inténtalo de nuevo." : "Failed to initiate checkout. Please try again."));
       window.scrollTo({ top: 0, behavior: "smooth" });
     } finally {
       setLoading(false);
@@ -128,7 +128,7 @@ export function CheckoutClient() {
   if (!supabase) return (
     <div className="max-w-3xl mx-auto px-4 py-24">
       <div className="rounded-3xl border border-black/10 bg-gray-50 p-8 text-center">
-        <h1 className="text-2xl font-black tracking-tight mb-3">{lang === "zh" ? "无法结账" : lang === "ko" ? "결제할 수 없습니다" : "Checkout unavailable"}</h1>
+        <h1 className="text-2xl font-black tracking-tight mb-3">{lang === "zh" ? "无法结账" : lang === "ko" ? "결제할 수 없습니다" : lang === "es" ? "Pago no disponible" : "Checkout unavailable"}</h1>
         <p className="text-sm font-bold text-gray-500">{checkoutError}</p>
       </div>
     </div>
@@ -140,14 +140,14 @@ export function CheckoutClient() {
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
-        <a href={localize("/shop")} className="hover:text-black transition-colors">{lang === "zh" ? "商店" : lang === "ko" ? "숍" : "Shop"}</a>
+        <a href={localize("/shop")} className="hover:text-black transition-colors">{lang === "zh" ? "商店" : lang === "ko" ? "숍" : lang === "es" ? "Tienda" : "Shop"}</a>
         <span>/</span>
-        <a href={localize("/shop/cart")} className="hover:text-black transition-colors">{lang === "zh" ? "购物车" : lang === "ko" ? "장바구니" : "Cart"}</a>
+        <a href={localize("/shop/cart")} className="hover:text-black transition-colors">{lang === "zh" ? "购物车" : lang === "ko" ? "장바구니" : lang === "es" ? "Carrito" : "Cart"}</a>
         <span>/</span>
-        <span className="text-black font-medium">{lang === "zh" ? "结账" : lang === "ko" ? "결제" : "Checkout"}</span>
+        <span className="text-black font-medium">{lang === "zh" ? "结账" : lang === "ko" ? "결제" : lang === "es" ? "Pago" : "Checkout"}</span>
       </div>
 
-      <h1 className="text-4xl font-black tracking-tighter mb-10">{lang === "zh" ? "结账" : lang === "ko" ? "결제" : "Checkout"}</h1>
+      <h1 className="text-4xl font-black tracking-tighter mb-10">{lang === "zh" ? "结账" : lang === "ko" ? "결제" : lang === "es" ? "Pago" : "Checkout"}</h1>
 
       <div className="flex flex-col lg:flex-row gap-12">
         {/* Left: Forms */}
@@ -158,8 +158,8 @@ export function CheckoutClient() {
             <div className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-100 rounded-2xl">
               <span className="text-xl">⚡</span>
               <div>
-                <p className="font-black text-sm text-blue-800">{lang === "zh" ? "数字交付" : lang === "ko" ? "디지털 배송" : "Digital Delivery"}</p>
-                <p className="text-xs text-blue-600 mt-0.5">{lang === "zh" ? "无需填写配送地址。付款后内容将发送至您的邮箱。" : lang === "ko" ? "배송 주소 입력이 필요 없습니다. 결제 후 콘텐츠가 이메일로 전송됩니다." : "No shipping address required. Content will be delivered to your email after payment."}</p>
+                <p className="font-black text-sm text-blue-800">{lang === "zh" ? "数字交付" : lang === "ko" ? "디지털 배송" : lang === "es" ? "Entrega digital" : "Digital Delivery"}</p>
+                <p className="text-xs text-blue-600 mt-0.5">{lang === "zh" ? "无需填写配送地址。付款后内容将发送至您的邮箱。" : lang === "ko" ? "배송 주소 입력이 필요 없습니다. 결제 후 콘텐츠가 이메일로 전송됩니다." : lang === "es" ? "No se requiere dirección de envío. El contenido se enviará a tu correo tras el pago." : "No shipping address required. Content will be delivered to your email after payment."}</p>
               </div>
             </div>
           )}
@@ -169,18 +169,18 @@ export function CheckoutClient() {
             <section className="space-y-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-black text-xs">1</div>
-                <h2 className="text-lg font-black uppercase tracking-tight">{lang === "zh" ? "配送信息" : lang === "ko" ? "배송 정보" : "Shipping Information"}</h2>
+                <h2 className="text-lg font-black uppercase tracking-tight">{lang === "zh" ? "配送信息" : lang === "ko" ? "배송 정보" : lang === "es" ? "Información de envío" : "Shipping Information"}</h2>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{lang === "zh" ? "姓" : lang === "ko" ? "성" : "Last Name"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{lang === "zh" ? "姓" : lang === "ko" ? "성" : lang === "es" ? "Apellidos" : "Last Name"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.lastName}
                     onChange={e => setShipping({ ...shipping, lastName: e.target.value })}
                     className={inputClass} placeholder="Yamada" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{lang === "zh" ? "名" : lang === "ko" ? "이름" : "First Name"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{lang === "zh" ? "名" : lang === "ko" ? "이름" : lang === "es" ? "Nombre" : "First Name"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.firstName}
                     onChange={e => setShipping({ ...shipping, firstName: e.target.value })}
                     className={inputClass} placeholder="Taro" />
@@ -188,7 +188,7 @@ export function CheckoutClient() {
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{lang === "zh" ? "邮政编码" : lang === "ko" ? "우편번호" : "Postal Code"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{lang === "zh" ? "邮政编码" : lang === "ko" ? "우편번호" : lang === "es" ? "Código postal" : "Postal Code"} <span className="text-red-400">*</span></label>
                 <div className="flex gap-2">
                   <input type="text" value={shipping.postalCode}
                     onChange={e => setShipping({ ...shipping, postalCode: e.target.value.replace(/[^0-9-]/g, "").slice(0, 8) })}
@@ -196,20 +196,20 @@ export function CheckoutClient() {
                     className={inputClass + " flex-1"} placeholder="1234567" maxLength={8} />
                   <button onClick={fetchAddress} disabled={shipping.postalCode.replace(/-/g, "").length < 7 || postalLoading}
                     className="px-4 py-3 bg-black text-white rounded-2xl text-xs font-bold hover:bg-gray-900 disabled:opacity-40 whitespace-nowrap">
-                    {postalLoading ? "..." : lang === "zh" ? "自动填写" : lang === "ko" ? "자동 입력" : "Auto-fill"}
+                    {postalLoading ? "..." : lang === "zh" ? "自动填写" : lang === "ko" ? "자동 입력" : lang === "es" ? "Autocompletar" : "Auto-fill"}
                   </button>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{lang === "zh" ? "都道府县" : lang === "ko" ? "도도부현" : "Prefecture"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{lang === "zh" ? "都道府县" : lang === "ko" ? "도도부현" : lang === "es" ? "Prefectura" : "Prefecture"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.prefecture}
                     onChange={e => setShipping({ ...shipping, prefecture: e.target.value })}
                     className={inputClass} placeholder="Tokyo" />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>{lang === "zh" ? "市区町村" : lang === "ko" ? "시구정촌" : "City"} <span className="text-red-400">*</span></label>
+                  <label className={labelClass}>{lang === "zh" ? "市区町村" : lang === "ko" ? "시구정촌" : lang === "es" ? "Ciudad" : "City"} <span className="text-red-400">*</span></label>
                   <input type="text" value={shipping.city}
                     onChange={e => setShipping({ ...shipping, city: e.target.value })}
                     className={inputClass} placeholder="Shibuya-ku" />
@@ -217,21 +217,21 @@ export function CheckoutClient() {
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{lang === "zh" ? "地址（1）" : lang === "ko" ? "주소(1)" : "Address Line 1"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{lang === "zh" ? "地址（1）" : lang === "ko" ? "주소(1)" : lang === "es" ? "Dirección (línea 1)" : "Address Line 1"} <span className="text-red-400">*</span></label>
                 <input type="text" value={shipping.address1}
                   onChange={e => setShipping({ ...shipping, address1: e.target.value })}
                   className={inputClass} placeholder="1-2-3 Shinjuku" />
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{lang === "zh" ? "地址（2）" : lang === "ko" ? "주소(2)" : "Address Line 2"} <span className="text-gray-300">(Optional)</span></label>
+                <label className={labelClass}>{lang === "zh" ? "地址（2）" : lang === "ko" ? "주소(2)" : lang === "es" ? "Dirección (línea 2)" : "Address Line 2"} <span className="text-gray-300">(Optional)</span></label>
                 <input type="text" value={shipping.address2}
                   onChange={e => setShipping({ ...shipping, address2: e.target.value })}
                   className={inputClass} placeholder="Room 101" />
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>{lang === "zh" ? "国家" : lang === "ko" ? "국가" : "Country"} <span className="text-red-400">*</span></label>
+                <label className={labelClass}>{lang === "zh" ? "国家" : lang === "ko" ? "국가" : lang === "es" ? "País" : "Country"} <span className="text-red-400">*</span></label>
                 <select value={shipping.country}
                   onChange={e => setShipping({ ...shipping, country: e.target.value })}
                   className={inputClass + " bg-gray-50 appearance-none"}>
@@ -247,13 +247,13 @@ export function CheckoutClient() {
           <section className="space-y-4">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center font-black text-xs">{isAllDigital ? "1" : "2"}</div>
-              <h2 className="text-lg font-black uppercase tracking-tight">{lang === "zh" ? "支付" : lang === "ko" ? "결제" : "Payment"}</h2>
+              <h2 className="text-lg font-black uppercase tracking-tight">{lang === "zh" ? "支付" : lang === "ko" ? "결제" : lang === "es" ? "Pago" : "Payment"}</h2>
             </div>
             <div className="p-6 border border-black/10 rounded-2xl bg-gray-50 flex items-center gap-4">
               <span className="text-3xl">💳</span>
               <div>
-                <p className="font-bold text-sm">{lang === "zh" ? "Stripe 安全结账" : lang === "ko" ? "Stripe 안전 결제" : "Stripe Secure Checkout"}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{lang === "zh" ? "支持信用卡、Apple Pay、Google Pay 等" : lang === "ko" ? "신용카드, Apple Pay, Google Pay 등 지원" : "Credit card, Apple Pay, Google Pay and more"}</p>
+                <p className="font-bold text-sm">{lang === "zh" ? "Stripe 安全结账" : lang === "ko" ? "Stripe 안전 결제" : lang === "es" ? "Pago seguro con Stripe" : "Stripe Secure Checkout"}</p>
+                <p className="text-xs text-gray-400 mt-0.5">{lang === "zh" ? "支持信用卡、Apple Pay、Google Pay 等" : lang === "ko" ? "신용카드, Apple Pay, Google Pay 등 지원" : lang === "es" ? "Tarjeta de crédito, Apple Pay, Google Pay y más" : "Credit card, Apple Pay, Google Pay and more"}</p>
               </div>
             </div>
             {checkoutError && (
@@ -267,7 +267,7 @@ export function CheckoutClient() {
         {/* Right: Order Summary */}
         <div className="w-full lg:w-[380px]">
           <div className="bg-black text-white rounded-3xl p-8 shadow-2xl sticky top-8">
-            <h2 className="text-base font-black uppercase tracking-widest mb-6">{lang === "zh" ? "订单摘要" : lang === "ko" ? "주문 요약" : "Order Summary"}</h2>
+            <h2 className="text-base font-black uppercase tracking-widest mb-6">{lang === "zh" ? "订单摘要" : lang === "ko" ? "주문 요약" : lang === "es" ? "Resumen del pedido" : "Order Summary"}</h2>
 
             <div className="space-y-4 mb-8 max-h-[280px] overflow-y-auto">
               {items.map(item => (
@@ -292,22 +292,22 @@ export function CheckoutClient() {
 
             <div className="space-y-3 pt-6 border-t border-white/10 mb-8">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{lang === "zh" ? "小计" : lang === "ko" ? "소계" : "Subtotal"}</span>
+                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{lang === "zh" ? "小计" : lang === "ko" ? "소계" : lang === "es" ? "Subtotal" : "Subtotal"}</span>
                 <span className="font-bold text-gray-200">&yen;{totalPrice.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{lang === "zh" ? "配送" : lang === "ko" ? "배송" : "Shipping"}</span>
+                <span className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{lang === "zh" ? "配送" : lang === "ko" ? "배송" : lang === "es" ? "Envío" : "Shipping"}</span>
                 <span className="font-bold text-green-400">{isAllDigital ? "N/A" : "FREE"}</span>
               </div>
               <div className="pt-4 border-t border-white/10 flex justify-between items-center">
-                <span className="font-black text-lg uppercase tracking-tight">{lang === "zh" ? "合计" : lang === "ko" ? "합계" : "Total"}</span>
+                <span className="font-black text-lg uppercase tracking-tight">{lang === "zh" ? "合计" : lang === "ko" ? "합계" : lang === "es" ? "Total" : "Total"}</span>
                 <span className="font-black text-3xl">&yen;{totalPrice.toLocaleString()}</span>
               </div>
             </div>
 
             <button onClick={handleCheckout} disabled={!isAllDigital && !canCheckout}
               className="w-full py-5 bg-white text-black rounded-2xl font-black text-sm hover:bg-gray-100 transition-all shadow-lg active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
-              {loading ? (lang === "zh" ? "跳转中..." : lang === "ko" ? "이동 중..." : "Redirecting...") : lang === "zh" ? `支付 ¥${totalPrice.toLocaleString()}` : lang === "ko" ? `¥${totalPrice.toLocaleString()} 결제` : `Pay ¥${totalPrice.toLocaleString()}`}
+              {loading ? (lang === "zh" ? "跳转中..." : lang === "ko" ? "이동 중..." : lang === "es" ? "Redirigiendo..." : "Redirecting...") : lang === "zh" ? `支付 ¥${totalPrice.toLocaleString()}` : lang === "ko" ? `¥${totalPrice.toLocaleString()} 결제` : lang === "es" ? `Pagar ¥${totalPrice.toLocaleString()}` : `Pay ¥${totalPrice.toLocaleString()}`}
             </button>
 
             <p className="text-[10px] text-center text-gray-500 font-bold mt-5 uppercase tracking-widest">

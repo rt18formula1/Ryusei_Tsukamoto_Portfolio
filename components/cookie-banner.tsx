@@ -76,6 +76,23 @@ const COPY = {
     noteLink: "개인정보처리방침",
     noteSuffix: "을 확인해 주세요.",
   },
+  es: {
+    title: "Sobre las cookies",
+    body: "Este sitio usa cookies como Google Analytics para analizar el tráfico y mejorar tu experiencia. Al dar tu consentimiento, podemos ofrecerte la mejor experiencia posible.",
+    accept: "Aceptar todo",
+    reject: "Rechazar",
+    detail: "Detalles →",
+    detailTitle: "Configuración de cookies",
+    back: "← Volver",
+    essential: "Cookies esenciales",
+    alwaysOn: "Siempre activas",
+    essentialBody: "Necesarias para funciones básicas del sitio, como mantener tu sesión iniciada.",
+    analytics: "Cookies de análisis",
+    analyticsBody: "Se usan para conocer el tráfico y mejorar el servicio. No se recopila información que identifique a personas.",
+    notePrefix: "Puedes cambiar esta configuración en cualquier momento. Consulta nuestra ",
+    noteLink: "Política de privacidad",
+    noteSuffix: " para más detalles.",
+  },
 } as const;
 
 export function CookieBanner() {

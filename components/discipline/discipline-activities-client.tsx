@@ -51,12 +51,12 @@ export function DisciplineActivitiesClient({ discipline }: DisciplineActivitiesC
       <div className="container mx-auto px-4 sm:px-6 py-8 md:py-12 max-w-6xl">
         {discipline.activities.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-gray-500">{language === "zh" ? `${discipline.name} 内容即将推出。` : language === "ko" ? `${discipline.name} 콘텐츠는 준비 중입니다.` : `${discipline.name} content is coming soon.`}</p>
+            <p className="text-gray-500">{language === "zh" ? `${discipline.name} 内容即将推出。` : language === "ko" ? `${discipline.name} 콘텐츠는 준비 중입니다.` : language === "es" ? `El contenido de ${discipline.name} estará disponible próximamente.` : `${discipline.name} content is coming soon.`}</p>
           </div>
         ) : (
           <div className="space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">
-              {language === "zh" ? "活动" : language === "ko" ? "활동" : "Activities"}
+              {language === "zh" ? "活动" : language === "ko" ? "활동" : language === "es" ? "Actividades" : "Activities"}
             </h2>
             {discipline.activities.map((activity) => (
               <Link
@@ -76,8 +76,8 @@ export function DisciplineActivitiesClient({ discipline }: DisciplineActivitiesC
                     )}
                     <p className="mt-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-400">
                       {activity.contents.length > 0
-                        ? language === "zh" ? `${activity.contents.length} 项` : language === "ko" ? `${activity.contents.length}개` : `${activity.contents.length} item${activity.contents.length === 1 ? "" : "s"}`
-                        : language === "zh" ? "暂无内容" : language === "ko" ? "아직 콘텐츠가 없습니다" : "No contents yet"}
+                        ? language === "zh" ? `${activity.contents.length} 项` : language === "ko" ? `${activity.contents.length}개` : language === "es" ? `${activity.contents.length} elemento${activity.contents.length === 1 ? "" : "s"}` : `${activity.contents.length} item${activity.contents.length === 1 ? "" : "s"}`
+                        : language === "zh" ? "暂无内容" : language === "ko" ? "아직 콘텐츠가 없습니다" : language === "es" ? "Aún no hay contenido" : "No contents yet"}
                     </p>
                   </div>
                   <span className="text-gray-300 text-xl group-hover:text-black transition-colors shrink-0">

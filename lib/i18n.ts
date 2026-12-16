@@ -1,7 +1,7 @@
-export type Language = "ja" | "en" | "zh" | "ko";
+export type Language = "ja" | "en" | "zh" | "ko" | "es";
 
-/** All supported languages, in switcher order. Add es/fr/de here later. */
-export const LANGUAGES: Language[] = ["ja", "en", "zh", "ko"];
+/** All supported languages, in switcher order. Add fr/de here later. */
+export const LANGUAGES: Language[] = ["ja", "en", "zh", "ko", "es"];
 
 /** URL prefix per language. Japanese (default) has no prefix. */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -9,6 +9,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   en: "/en",
   zh: "/zh",
   ko: "/ko",
+  es: "/es",
 };
 
 /** Value for <html lang> and hreflang. */
@@ -17,6 +18,7 @@ export const HTML_LANG: Record<Language, string> = {
   en: "en",
   zh: "zh-CN",
   ko: "ko",
+  es: "es",
 };
 
 /** Open Graph locale per language. */
@@ -25,6 +27,7 @@ export const OG_LOCALE: Record<Language, string> = {
   en: "en_US",
   zh: "zh_CN",
   ko: "ko_KR",
+  es: "es_ES",
 };
 
 /** Short label shown in the language switcher. */
@@ -33,6 +36,7 @@ export const LANGUAGE_LABEL: Record<Language, string> = {
   en: "EN",
   zh: "中文",
   ko: "한국어",
+  es: "ES",
 };
 
 /** BCP-47 locale for date/number formatting. */
@@ -41,18 +45,19 @@ export const FORMAT_LOCALE: Record<Language, string> = {
   en: "en-US",
   zh: "zh-CN",
   ko: "ko-KR",
+  es: "es-ES",
 };
 
 export type Localized<T> = Record<Language, T>;
 
-/** Pick the value for a language from a { ja, en, zh, ko } object. */
+/** Pick the value for a language from a { ja, en, zh, ko, es } object. */
 export function pick<T>(language: Language, values: Localized<T>): T {
   return values[language];
 }
 
-/** Inline four-way string choice: tr(language, ja, en, zh, ko). */
-export function tr(language: Language, ja: string, en: string, zh: string, ko: string): string {
-  return language === "ja" ? ja : language === "en" ? en : language === "zh" ? zh : ko;
+/** Inline five-way string choice: tr(language, ja, en, zh, ko, es). */
+export function tr(language: Language, ja: string, en: string, zh: string, ko: string, es: string): string {
+  return language === "ja" ? ja : language === "en" ? en : language === "zh" ? zh : language === "ko" ? ko : es;
 }
 
 export const translations: Record<Language, Record<string, string>> = {
@@ -152,11 +157,35 @@ export const translations: Record<Language, Record<string, string>> = {
     readMore: "계속 읽기 →",
     calendarSection: "캘린더",
   },
+  es: {
+    navHome: "Inicio",
+    navProfile: "Perfil",
+    navNews: "Noticias",
+    navPortfolio: "Portafolio",
+    navRequest: "Encargo",
+    navContact: "Contacto",
+    navCalendar: "Calendario",
+    languageToggle: "Español",
+    admin: "Admin",
+    newsMore: "→ Ver más",
+    portfolioMore: "→ Ver más",
+    newsSection: "Noticias",
+    portfolioSection: "Portafolio",
+    profileHeading: "Perfil",
+    requestHeading: "Encargo",
+    requestText: "Envía tus encargos y solicitudes de ilustración desde aquí.",
+    requestBtn: "Encargar",
+    contactHeading: "Contacto",
+    contactText: "Envía tus preguntas y consultas desde aquí.",
+    contactBtn: "Contactar",
+    readMore: "Leer más →",
+    calendarSection: "Calendario",
+  },
 };
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have a dedicated localized version under /en, /zh and /ko. */
+/** Paths that have a dedicated localized version under /en, /zh, /ko and /es. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/profile",
@@ -187,7 +216,7 @@ const LOCALIZED_DYNAMIC_PATH =
 const LOCALIZED_SHOP_PRODUCT_PATH =
   /^\/shop\/(?!cart$|checkout$|mypage$|commission$|inquiry$|auth$)[^/]+$/;
 
-/** Language implied by a pathname: /en/* = en, /zh/* = zh, /ko/* = ko, else ja. */
+/** Language implied by a pathname: /en/* = en, /zh/* = zh, /ko/* = ko, /es/* = es, else ja. */
 export function languageFromPathname(pathname: string): Language {
   for (const language of LANGUAGES) {
     const prefix = LANGUAGE_PREFIX[language];
@@ -223,7 +252,11 @@ export function isKoreanPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "ko";
 }
 
-/** Whether a (Japanese) path has localized versions under /en, /zh and /ko. */
+export function isSpanishPath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "es";
+}
+
+/** Whether a (Japanese) path has localized versions under /en, /zh, /ko and /es. */
 export function hasLocalizedVersion(pathname: string): boolean {
   const path = stripLanguagePrefix(pathname);
   return (
@@ -276,9 +309,9 @@ export function languageHome(language: Language): string {
 
 /**
  * DB content only has Japanese/English fields. English pages prefer the
- * English field; Japanese, Chinese and Korean pages prefer Japanese
- * (Chinese and Korean have no DB fields yet, so they fall back to the
- * Japanese original).
+ * English field; Japanese, Chinese, Korean and Spanish pages prefer
+ * Japanese (Chinese, Korean and Spanish have no DB fields yet, so they
+ * fall back to the Japanese original).
  */
 export function dbText(
   language: Language,

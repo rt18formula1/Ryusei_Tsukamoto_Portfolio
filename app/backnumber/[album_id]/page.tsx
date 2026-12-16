@@ -35,9 +35,9 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
       <div className="flex-1 max-w-6xl mx-auto w-full px-4 py-12">
         <header className="mb-12 border-b border-black/10 pb-12">
           <nav className="flex items-center gap-3 text-sm font-black uppercase tracking-widest text-gray-400 mb-8">
-            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "ニュース", "News", "新闻", "뉴스")}</Link>
+            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "ニュース", "News", "新闻", "뉴스", "Noticias")}</Link>
             <span className="opacity-30">/</span>
-            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버")}</Link>
+            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버", "Números anteriores")}</Link>
             {breadcrumbs.map((crumb) => (
               <div key={crumb.id} className="flex items-center gap-3">
                 <span className="opacity-30">/</span>
@@ -60,7 +60,7 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
         <div className="space-y-20 mb-20">
           {childAlbums.length > 0 && (
             <section>
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "サブコレクション", "Subcollections", "子合集", "서브 컬렉션")}</h2>
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "サブコレクション", "Subcollections", "子合集", "서브 컬렉션", "Subcolecciones")}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {childAlbums.map((child) => (
                   <Link
@@ -90,10 +90,10 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
           )}
 
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "記事", "Articles", "文章", "기사")}</h2>
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "記事", "Articles", "文章", "기사", "Artículos")}</h2>
             <div className="grid grid-cols-1 gap-8">
               {newsList.length === 0 ? (
-                <p className="text-gray-400 font-bold italic">{tr(language, "このコレクションに記事はありません。", "No articles found in this collection.", "该合集中暂无文章。", "이 컬렉션에는 기사가 없습니다.")}</p>
+                <p className="text-gray-400 font-bold italic">{tr(language, "このコレクションに記事はありません。", "No articles found in this collection.", "该合集中暂无文章。", "이 컬렉션에는 기사가 없습니다.", "No hay artículos en esta colección.")}</p>
               ) : (
                 newsList.map((newsItem) => (
                   <Link
@@ -111,7 +111,7 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
                     <div className="flex flex-col justify-center">
                       <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">{newsItem.published_at.split("T")[0]}</p>
                       <h3 className="text-3xl font-black mb-4 group-hover:text-blue-600 transition-colors leading-tight">{dbText(language, newsItem.title_ja, newsItem.title_en)}</h3>
-                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{tr(language, "記事を読む →", "Read full article →", "阅读全文 →", "기사 읽기 →")}</p>
+                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{tr(language, "記事を読む →", "Read full article →", "阅读全文 →", "기사 읽기 →", "Leer el artículo completo →")}</p>
                     </div>
                   </Link>
                 ))

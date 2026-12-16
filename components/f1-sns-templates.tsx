@@ -91,7 +91,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error || (tr(language, "データを取得できません", "Failed to fetch", "无法获取数据", "데이터를 취득할 수 없습니다")));
+        setError(data.error || (tr(language, "データを取得できません", "Failed to fetch", "无法获取数据", "데이터를 취득할 수 없습니다", "No se pudieron obtener los datos")));
         return;
       }
       const result: SnsTemplateResult = {
@@ -214,10 +214,10 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
     <div className="max-w-2xl mx-auto">
       <div className="mb-6">
         <h2 className="text-xl font-bold text-gray-900">
-{tr(language, "rt18_formula1 インスタ投稿定型文出力", "rt18_formula1 Instagram Post Templates", "rt18_formula1 Instagram 帖子模板", "rt18_formula1 인스타 게시물 템플릿 출력")}
+{tr(language, "rt18_formula1 インスタ投稿定型文出力", "rt18_formula1 Instagram Post Templates", "rt18_formula1 Instagram 帖子模板", "rt18_formula1 인스타 게시물 템플릿 출력", "Plantillas de publicaciones de Instagram de rt18_formula1")}
         </h2>
         <p className="text-sm text-gray-500 mt-1">
-{tr(language, "スケジュール: F1 Calendar → OpenRouter。結果: スプリント系=OpenF1、予選・レース=Jolpica→OpenF1、失敗時=OpenRouter無料API。", "Schedule: F1 Calendar → OpenRouter. Results: Sprint=OpenF1, Qualifying/Race=Jolpica→OpenF1, fallback=OpenRouter free.", "赛程：F1 Calendar → OpenRouter。结果：冲刺赛=OpenF1，排位赛・正赛=Jolpica→OpenF1，失败时=OpenRouter 免费 API。", "스케줄: F1 Calendar → OpenRouter. 결과: 스프린트 계열=OpenF1, 예선·레이스=Jolpica→OpenF1, 실패 시=OpenRouter 무료 API.")}
+{tr(language, "スケジュール: F1 Calendar → OpenRouter。結果: スプリント系=OpenF1、予選・レース=Jolpica→OpenF1、失敗時=OpenRouter無料API。", "Schedule: F1 Calendar → OpenRouter. Results: Sprint=OpenF1, Qualifying/Race=Jolpica→OpenF1, fallback=OpenRouter free.", "赛程：F1 Calendar → OpenRouter。结果：冲刺赛=OpenF1，排位赛・正赛=Jolpica→OpenF1，失败时=OpenRouter 免费 API。", "스케줄: F1 Calendar → OpenRouter. 결과: 스프린트 계열=OpenF1, 예선·레이스=Jolpica→OpenF1, 실패 시=OpenRouter 무료 API.", "Calendario: F1 Calendar → OpenRouter. Resultados: Sprint=OpenF1, Clasificación/Carrera=Jolpica→OpenF1, alternativa=API gratuita de OpenRouter.")}
         </p>
       </div>
 
@@ -252,7 +252,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                   {getRaceLabel(race)}
                   {cancelled && (
                     <span className="ml-2 text-sm no-underline">
-                      {tr(language, "中止", "Cancelled", "已取消", "취소")}
+                      {tr(language, "中止", "Cancelled", "已取消", "취소", "Cancelado")}
                     </span>
                   )}
                 </span>
@@ -274,7 +274,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     const enabled = isOptionEnabled(race, option.type);
                     const cached = getCached(race.round, option.type);
                     const isLoading = loadingType === `${race.round}-${option.type}`;
-                    const label = language === "ja" ? option.labelJa : language === "zh" ? option.labelZh : language === "ko" ? option.labelKo : option.labelEn;
+                    const label = language === "ja" ? option.labelJa : language === "zh" ? option.labelZh : language === "ko" ? option.labelKo : language === "es" ? option.labelEs : option.labelEn;
 
                     return (
                       <button
@@ -292,7 +292,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                           <span className={enabled ? "" : "opacity-50"}>{label}</span>
                           {cached && (
                             <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">
-                              {tr(language, "取得済", "Ready", "已获取", "취득 완료")}
+                              {tr(language, "取得済", "Ready", "已获取", "취득 완료", "Listo")}
                             </span>
                           )}
                         </span>
@@ -337,7 +337,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
               <span className="text-sm font-medium text-gray-700">
-                {tr(language, "出力結果", "Output", "输出结果", "출력 결과")}
+                {tr(language, "出力結果", "Output", "输出结果", "출력 결과", "Resultado")}
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -348,7 +348,7 @@ export default function F1SnsTemplates({ year, races }: F1SnsTemplatesProps) {
                     <rect x="9" y="9" width="13" height="13" rx="2" />
                     <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
                   </svg>
-                  {tr(language, "テキストコピー", "Copy", "复制文本", "텍스트 복사")}
+                  {tr(language, "テキストコピー", "Copy", "复制文本", "텍스트 복사", "Copiar texto")}
                 </button>
                 <button
                   onClick={saveJpeg}

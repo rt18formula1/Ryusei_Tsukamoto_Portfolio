@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useLanguage } from "@/components/providers/language-provider";
 
 const LOGO_URL = "https://media.base44.com/images/public/69b87e9c6e1efd5a9a74241e/0bcbda8a2_rt18_formula1-icon.png";
 
@@ -10,6 +11,7 @@ interface F1ImageExportModalProps {
 }
 
 export default function F1ImageExportModal({ output, onClose }: F1ImageExportModalProps) {
+  const { language } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [exporting, setExporting] = useState(false);
 
@@ -149,14 +151,14 @@ export default function F1ImageExportModal({ output, onClose }: F1ImageExportMod
       >
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
-            <h3 className="font-semibold text-gray-900 text-[15px]">出力結果</h3>
+            <h3 className="font-semibold text-gray-900 text-[15px]">{language === "es" ? "Resultado" : "出力結果"}</h3>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleCopy}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-medium hover:bg-gray-200 transition-colors"
               >
                 <span>{copied ? "✓" : "□"}</span>
-                <span>{copied ? "コピー済み" : "テキストコピー"}</span>
+                <span>{language === "es" ? (copied ? "Copiado" : "Copiar texto") : copied ? "コピー済み" : "テキストコピー"}</span>
               </button>
               <button
                 onClick={handleExportJpeg}
@@ -164,7 +166,7 @@ export default function F1ImageExportModal({ output, onClose }: F1ImageExportMod
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition-colors disabled:opacity-50"
               >
                 <span>↓</span>
-                <span>{exporting ? "生成中..." : "JPEG保存"}</span>
+                <span>{language === "es" ? (exporting ? "Generando..." : "Guardar JPEG") : exporting ? "生成中..." : "JPEG保存"}</span>
               </button>
               <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
                 <span className="text-gray-500">×</span>

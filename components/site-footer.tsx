@@ -27,6 +27,11 @@ export function SiteFooter() {
       contact: "문의: ",
       explore: "탐색", activities: "활동 분야", more: "더 보기", privacy: "개인정보처리방침",
     },
+    es: {
+      description: "Un portafolio que abarca Formula 1, fotografía, música, ilustración y desarrollo web.",
+      contact: "Contacto: ",
+      explore: "Explorar", activities: "Actividades", more: "Más", privacy: "Privacidad",
+    },
   }[language];
   return (
     <footer className="border-t border-black/10 bg-white px-5 py-12 sm:px-8 sm:py-16">
@@ -70,8 +75,15 @@ const KO_LABELS: Record<string, string> = {
   "F1 Database": "F1 데이터베이스", Shop: "숍", "QR Card": "QR 카드",
 };
 
+const ES_LABELS: Record<string, string> = {
+  "Portfolio Map": "Mapa del portafolio", Profile: "Perfil", Links: "Enlaces", Portfolio: "Portafolio",
+  Developer: "Desarrollador", Illustrator: "Ilustrador", Photographer: "Fotógrafo", Musician: "Músico",
+  Blogger: "Bloguero", Investor: "Inversor", News: "Noticias", Calendar: "Calendario",
+  "F1 Database": "Base de datos F1", Shop: "Tienda", "QR Card": "Tarjeta QR",
+};
+
 function FooterColumn({ title, links }: { title: string; links: Array<[string, string]> }) {
   const { language, localize } = useLanguage();
-  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : text);
+  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : language === "es" ? ES_LABELS[text] ?? text : text);
   return <div><p className="text-[10px] font-black uppercase tracking-[0.22em] text-black/35">{title}</p><nav className="mt-4 flex flex-col items-start gap-2.5" aria-label={title}>{links.map(([labelText, href]) => <Link key={href} href={localize(href)} className="text-xs font-medium text-black/65 transition hover:text-blue-600">{label(labelText)}</Link>)}</nav></div>;
 }

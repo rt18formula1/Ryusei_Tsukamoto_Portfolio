@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
 
-/** next/link that keeps the current language prefix (/en, /zh, /ko) on internal hrefs. */
+/** next/link that keeps the current language prefix (/en, /zh, /ko, /es) on internal hrefs. */
 export function LocalizedLink({ href, ...props }: ComponentProps<typeof Link>) {
   const { localize } = useLanguage();
   const localized = typeof href === "string" ? localize(href) : href;

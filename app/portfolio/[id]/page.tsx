@@ -28,7 +28,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
       <main className="flex-1 container mx-auto px-4 py-12 max-w-4xl">
         <div className="mb-12">
           <Link href="/portfolio" className="text-xs font-black uppercase tracking-widest text-gray-400 hover:text-black transition-colors flex items-center gap-2 group">
-            <span className="group-hover:-translate-x-1 transition-transform">←</span> {tr(language, "ポートフォリオに戻る", "Back to Portfolio", "返回作品集", "포트폴리오로 돌아가기", "Volver al portafolio", "Retour au portfolio", "Zurück zum Portfolio", "Torna al portfolio", "Voltar ao portfólio", "Terug naar portfolio", "العودة إلى معرض الأعمال")}
+            <span className="group-hover:-translate-x-1 transition-transform">←</span> {tr(language, "ポートフォリオに戻る", "Back to Portfolio", "返回作品集", "포트폴리오로 돌아가기", "Volver al portafolio", "Retour au portfolio", "Zurück zum Portfolio", "Torna al portfolio", "Voltar ao portfólio", "Terug naar portfolio", "العودة إلى معرض الأعمال", "Назад к портфолио")}
           </Link>
         </div>
 
@@ -45,8 +45,8 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
 
           <div className="space-y-6">
             <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-tight">{title(item)}</h1>
-            {(language === "zh" || language === "ko" || language === "es" || language === "fr" || language === "de" || language === "it" || language === "pt" || language === "nl" || language === "ar") && dbText(language, item.body_ja, item.body_en) && (
-              <p className="text-xs text-gray-400">{language === "es" ? "Nota: este contenido aún no tiene versión en español, por lo que a continuación se muestra el texto original en japonés." : language === "fr" ? "Note : ce contenu n'a pas encore de version française ; le texte original en japonais est donc affiché ci-dessous." : language === "de" ? "Hinweis: Dieser Inhalt hat noch keine deutsche Version; daher wird unten der japanische Originaltext angezeigt." : language === "it" ? "Nota: questo contenuto non ha ancora una versione italiana, quindi di seguito viene mostrato il testo originale giapponese." : language === "pt" ? "Nota: este conteúdo ainda não tem uma versão em português, por isso o texto original em japonês é exibido abaixo." : language === "nl" ? "Opmerking: deze inhoud heeft nog geen Nederlandse versie, daarom wordt hieronder de Japanse originele tekst weergegeven." : language === "ar" ? "ملاحظة: لا توجد بعد نسخة عربية لهذا المحتوى، لذا يُعرض أدناه النص الياباني الأصلي." : language === "ko" ? "참고: 이 항목은 아직 한국어 버전이 없어 아래에 일본어 원문을 표시합니다." : "注：本条目尚无中文版本，以下显示日文原文。"}</p>
+            {(language === "zh" || language === "ko" || language === "es" || language === "fr" || language === "de" || language === "it" || language === "pt" || language === "nl" || language === "ar" || language === "ru") && dbText(language, item.body_ja, item.body_en) && (
+              <p className="text-xs text-gray-400">{language === "es" ? "Nota: este contenido aún no tiene versión en español, por lo que a continuación se muestra el texto original en japonés." : language === "fr" ? "Note : ce contenu n'a pas encore de version française ; le texte original en japonais est donc affiché ci-dessous." : language === "de" ? "Hinweis: Dieser Inhalt hat noch keine deutsche Version; daher wird unten der japanische Originaltext angezeigt." : language === "it" ? "Nota: questo contenuto non ha ancora una versione italiana, quindi di seguito viene mostrato il testo originale giapponese." : language === "pt" ? "Nota: este conteúdo ainda não tem uma versão em português, por isso o texto original em japonês é exibido abaixo." : language === "nl" ? "Opmerking: deze inhoud heeft nog geen Nederlandse versie, daarom wordt hieronder de Japanse originele tekst weergegeven." : language === "ar" ? "ملاحظة: لا توجد بعد نسخة عربية لهذا المحتوى، لذا يُعرض أدناه النص الياباني الأصلي." : language === "ru" ? "Примечание: у этого материала пока нет русской версии, поэтому ниже показан оригинальный текст на японском." : language === "ko" ? "참고: 이 항목은 아직 한국어 버전이 없어 아래에 일본어 원문을 표시합니다." : "注：本条目尚无中文版本，以下显示日文原文。"}</p>
             )}
             {dbText(language, item.body_ja, item.body_en) && (
               <div className="prose prose-xl max-w-none text-gray-700 whitespace-pre-wrap leading-relaxed font-medium">
@@ -65,7 +65,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
             <Link href={`/portfolio/${prev.id}`} className="group flex-1 flex items-center gap-4 text-start w-full">
               <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors rtl:-scale-x-100">←</div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{tr(language, "前へ", "Previous", "上一条", "이전", "Anterior", "Précédent", "Zurück", "Indietro", "Anterior", "Vorige", "السابق")}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{tr(language, "前へ", "Previous", "上一条", "이전", "Anterior", "Précédent", "Zurück", "Indietro", "Anterior", "Vorige", "السابق", "Назад")}</p>
                 <p className="font-bold line-clamp-1">{title(prev)}</p>
               </div>
             </Link>
@@ -74,7 +74,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
           {next ? (
             <Link href={`/portfolio/${next.id}`} className="group flex-1 flex items-center gap-4 text-end justify-end w-full">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{tr(language, "次へ", "Next", "下一条", "다음", "Siguiente", "Suivant", "Weiter", "Avanti", "Próximo", "Volgende", "التالي")}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{tr(language, "次へ", "Next", "下一条", "다음", "Siguiente", "Suivant", "Weiter", "Avanti", "Próximo", "Volgende", "التالي", "Далее")}</p>
                 <p className="font-bold line-clamp-1">{title(next)}</p>
               </div>
               <div className="text-4xl font-light text-gray-300 group-hover:text-black transition-colors rtl:-scale-x-100">→</div>

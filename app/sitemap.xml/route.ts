@@ -73,7 +73,7 @@ export async function GET() {
     // 全ページを結合
     const allPages = [...staticPages, ...dynamicPages];
 
-    // XMLサイトマップを生成（日本語版・/en 英語版・/zh 簡体字中国語版・/ko 韓国語版・/es スペイン語版・/fr フランス語版・/de ドイツ語版・/it イタリア語版・/pt ポルトガル語版・/nl オランダ語版・/ar アラビア語版、hreflang alternate 付き）
+    // XMLサイトマップを生成（日本語版・/en 英語版・/zh 簡体字中国語版・/ko 韓国語版・/es スペイン語版・/fr フランス語版・/de ドイツ語版・/it イタリア語版・/pt ポルトガル語版・/nl オランダ語版・/ar アラビア語版・/ru ロシア語版、hreflang alternate 付き）
     const enUrl = (url: string) => (url === '/' ? '/en' : `/en${url}`);
     const zhUrl = (url: string) => (url === '/' ? '/zh' : `/zh${url}`);
     const koUrl = (url: string) => (url === '/' ? '/ko' : `/ko${url}`);
@@ -84,6 +84,7 @@ export async function GET() {
     const ptUrl = (url: string) => (url === '/' ? '/pt' : `/pt${url}`);
     const nlUrl = (url: string) => (url === '/' ? '/nl' : `/nl${url}`);
     const arUrl = (url: string) => (url === '/' ? '/ar' : `/ar${url}`);
+    const ruUrl = (url: string) => (url === '/' ? '/ru' : `/ru${url}`);
     const alternateLinks = (url: string) =>
       hasLocalizedVersion(url)
         ? `
@@ -98,6 +99,7 @@ export async function GET() {
     <xhtml:link rel="alternate" hreflang="pt" href="${baseUrl}${ptUrl(url)}"/>
     <xhtml:link rel="alternate" hreflang="nl" href="${baseUrl}${nlUrl(url)}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${baseUrl}${arUrl(url)}"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="${baseUrl}${ruUrl(url)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${url}"/>`
         : '';
     const urlEntry = (page: SitemapPage, loc: string) => `  <url>
@@ -111,7 +113,7 @@ export async function GET() {
 ${allPages
   .flatMap(page =>
     hasLocalizedVersion(page.url)
-      ? [urlEntry(page, page.url), urlEntry(page, enUrl(page.url)), urlEntry(page, zhUrl(page.url)), urlEntry(page, koUrl(page.url)), urlEntry(page, esUrl(page.url)), urlEntry(page, frUrl(page.url)), urlEntry(page, deUrl(page.url)), urlEntry(page, itUrl(page.url)), urlEntry(page, ptUrl(page.url)), urlEntry(page, nlUrl(page.url)), urlEntry(page, arUrl(page.url))]
+      ? [urlEntry(page, page.url), urlEntry(page, enUrl(page.url)), urlEntry(page, zhUrl(page.url)), urlEntry(page, koUrl(page.url)), urlEntry(page, esUrl(page.url)), urlEntry(page, frUrl(page.url)), urlEntry(page, deUrl(page.url)), urlEntry(page, itUrl(page.url)), urlEntry(page, ptUrl(page.url)), urlEntry(page, nlUrl(page.url)), urlEntry(page, arUrl(page.url)), urlEntry(page, ruUrl(page.url))]
       : [urlEntry(page, page.url)]
   )
   .join('\n')}

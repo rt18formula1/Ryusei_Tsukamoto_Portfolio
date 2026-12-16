@@ -4,7 +4,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 import { LANGUAGE_LABEL, LANGUAGES } from "@/lib/i18n";
 
 /**
- * JA / EN / 中文 / 한국어 / ES / FR / DE / IT / PT / NL / AR switcher. Navigates to the counterpart URL in the chosen
+ * JA / EN / 中文 / 한국어 / ES / FR / DE / IT / PT / NL / AR / RU switcher. Navigates to the counterpart URL in the chosen
  * language, or to that language's home page when no counterpart exists
  * (handled by LanguageProvider.setLanguage).
  */
@@ -14,7 +14,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
     <div
       className={`flex shrink-0 rounded-full border border-black/15 p-0.5 text-[10px] font-black uppercase tracking-widest rtl:tracking-normal ${className}`}
       role="group"
-      aria-label="Language / 言語 / 语言 / 언어 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / اللغة"
+      aria-label="Language / 言語 / 语言 / 언어 / Idioma / Langue / Sprache / Lingua / Idioma / Taal / اللغة / Язык"
     >
       {LANGUAGES.map((lang) => (
         <button

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import Link from "next/link";
 import { PortfolioMapState, DisciplineId } from "@/types/portfolio-map";
 import {
@@ -58,7 +59,7 @@ function ServiceMarquee() {
 }
 
 export function PortfolioMap() {
-  const { language, setLanguage, localize } = useLanguage();
+  const { language, localize } = useLanguage();
   const [state, setState] = useState<PortfolioMapState>({
     selectedNode: null,
     viewMode: "map",
@@ -247,14 +248,7 @@ export function PortfolioMap() {
           <HierarchyBreadcrumb items={breadcrumbItems} />
 
           <div className="flex items-center gap-1.5 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
-              aria-label={language === "ja" ? "Switch to English" : "日本語に切り替え"}
-              className="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest border border-black/15 rounded-full px-2 sm:px-4 py-1 sm:py-2 hover:border-black hover:bg-black hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-black"
-            >
-              {language === "ja" ? "EN" : "JA"}
-            </button>
+            <LanguageSwitcher />
             <Link
               href={localize("/profile")}
               className="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest border border-black/15 rounded-full px-2 sm:px-4 py-1 sm:py-2 hover:border-black hover:bg-black hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-black"

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useCart } from "./cart-context";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 type Product = {
   id: string;
@@ -26,7 +27,7 @@ const TYPE_LABELS: Record<string, string> = {
 export function ProductDetail({ product }: { product: Product }) {
   const { addItem, items } = useCart();
   const [added, setAdded] = useState(false);
-  const { language: lang, setLanguage, localize } = useLanguage();
+  const { language: lang, localize } = useLanguage();
 
   useEffect(() => {
   }, []);
@@ -39,14 +40,14 @@ export function ProductDetail({ product }: { product: Product }) {
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const name = lang === "ja" ? product.name_ja : product.name_en;
-  const description = lang === "ja" ? product.description_ja : product.description_en;
+  const name = lang === "en" ? product.name_en : product.name_ja || product.name_en;
+  const description = lang === "en" ? product.description_en : product.description_ja || product.description_en;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       {/* Breadcrumb */}
       <div className="mb-8 flex items-center gap-2 text-sm text-gray-400">
-        <Link href={localize("/shop")} className="hover:text-black transition-colors">Shop</Link>
+        <Link href={localize("/shop")} className="hover:text-black transition-colors">{lang === "zh" ? "商店" : "Shop"}</Link>
         <span>/</span>
         <span className="text-black font-medium truncate max-w-[200px]">{name}</span>
       </div>
@@ -74,17 +75,9 @@ export function ProductDetail({ product }: { product: Product }) {
           {/* Type badge + lang toggle */}
           <div className="flex items-center justify-between mb-4">
             <span className="inline-block px-3 py-1 bg-black/5 rounded-full text-[10px] font-black uppercase tracking-widest text-gray-500">
-              {TYPE_LABELS[product.type || "digital"]}
+              {lang === "zh" ? ({ digital: "数字内容", physical: "实体商品", skill: "技能 / 委托" } as Record<string,string>)[product.type || "digital"] : TYPE_LABELS[product.type || "digital"]}
             </span>
-            <button
-              onClick={() => {
-                const next = lang === "ja" ? "en" : "ja";
-                setLanguage(next);
-              }}
-              className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-black border border-black/10 rounded-full px-3 py-1 transition-colors"
-            >
-              {lang === "ja" ? "EN" : "JA"}
-            </button>
+            <LanguageSwitcher />
           </div>
 
           <div className="mb-6">
@@ -96,16 +89,17 @@ export function ProductDetail({ product }: { product: Product }) {
             </p>
             {product.stock !== null && product.stock <= 5 && product.stock > 0 && (
               <p className="text-xs font-bold text-orange-500 mt-2">
-                残り{product.stock}点
+                {lang === "zh" ? `仅剩 ${product.stock} 件` : `残り${product.stock}点`}
               </p>
             )}
           </div>
 
+          {lang === "zh" && description && <p className="mb-3 text-xs text-gray-400">注：商品说明尚无中文版本，以下显示日文原文。</p>}
           <div className="prose prose-sm mb-10 text-gray-600 leading-relaxed">
             {description ? (
               <p className="whitespace-pre-wrap">{description}</p>
             ) : (
-              <p className="italic text-gray-400">No description available.</p>
+              <p className="italic text-gray-400">{lang === "zh" ? "暂无说明。" : "No description available."}</p>
             )}
           </div>
 
@@ -121,7 +115,7 @@ export function ProductDetail({ product }: { product: Product }) {
                       : "bg-black text-white hover:bg-gray-900"
                   }`}
                 >
-                  {added ? "✓ Added to Cart" : inCart ? "Add More to Cart" : "Add to Cart"}
+                  {added ? (lang === "zh" ? "✓ 已加入购物车" : "✓ Added to Cart") : inCart ? (lang === "zh" ? "再加入一件" : "Add More to Cart") : (lang === "zh" ? "加入购物车" : "Add to Cart")}
                 </button>
                 {inCart && (
                   <Link
@@ -140,11 +134,11 @@ export function ProductDetail({ product }: { product: Product }) {
                 disabled
                 className="w-full py-4 bg-gray-100 text-gray-400 rounded-2xl font-black text-sm cursor-not-allowed"
               >
-                {product.status === "sold_out" ? "Sold Out" : "Coming Soon"}
+                {product.status === "sold_out" ? (lang === "zh" ? "已售罄" : "Sold Out") : (lang === "zh" ? "即将上架" : "Coming Soon")}
               </button>
             )}
             <p className="text-[10px] text-center text-gray-400 uppercase tracking-widest font-bold">
-              Secure Checkout with Stripe
+              {lang === "zh" ? "通过 Stripe 安全结账" : "Secure Checkout with Stripe"}
             </p>
           </div>
         </div>
@@ -154,23 +148,23 @@ export function ProductDetail({ product }: { product: Product }) {
       <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 pt-12 border-t border-black/5">
         <div className="p-6 bg-gray-50 rounded-2xl">
           <div className="text-2xl mb-3">🚚</div>
-          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">Worldwide Shipping</h3>
+          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "全球配送" : "Worldwide Shipping"}</h3>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Fast and tracked shipping available for all physical goods.
+            {lang === "zh" ? "所有实体商品均可快速配送并提供物流追踪。" : "Fast and tracked shipping available for all physical goods."}
           </p>
         </div>
         <div className="p-6 bg-gray-50 rounded-2xl">
           <div className="text-2xl mb-3">⚡</div>
-          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">Instant Digital Access</h3>
+          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "数字内容即时交付" : "Instant Digital Access"}</h3>
           <p className="text-xs text-gray-500 leading-relaxed">
-            Digital content is delivered immediately after checkout.
+            {lang === "zh" ? "数字内容将在结账后立即交付。" : "Digital content is delivered immediately after checkout."}
           </p>
         </div>
         <div className="p-6 bg-gray-50 rounded-2xl">
           <div className="text-2xl mb-3">🛡️</div>
-          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">Secure Payment</h3>
+          <h3 className="font-bold text-sm mb-2 uppercase tracking-tight">{lang === "zh" ? "安全支付" : "Secure Payment"}</h3>
           <p className="text-xs text-gray-500 leading-relaxed">
-            All transactions are handled securely by Stripe.
+            {lang === "zh" ? "所有交易均由 Stripe 安全处理。" : "All transactions are handled securely by Stripe."}
           </p>
         </div>
       </div>

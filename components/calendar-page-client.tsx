@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SiteHeader } from "@/components/site-header";
+import { useLanguage } from "@/components/providers/language-provider";
 import { SiteFooter } from "@/components/site-footer";
 import type { DbEvent } from "@/lib/supabase-queries";
 import { 
@@ -18,6 +19,8 @@ import {
 } from "date-fns";
 
 export default function CalendarPageClient({ initialEvents }: { initialEvents: DbEvent[] }) {
+  const { language } = useLanguage();
+  const zh = language === "zh";
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<DbEvent | null>(null);
 
@@ -45,14 +48,14 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
         <header className="mb-6 md:mb-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 mb-6 md:mb-8">
             <div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tighter">Calendar</h1>
+              <h1 className="text-3xl md:text-5xl font-black tracking-tighter">{zh ? "日历" : "Calendar"}</h1>
             </div>
             <div className="flex flex-wrap gap-4">
               <a
                 href="/api/calendar/export"
                 className="px-6 py-3 bg-black text-white rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl"
               >
-                Sync to My Calendar (iCal)
+                {zh ? "同步到我的日历（iCal）" : "Sync to My Calendar (iCal)"}
               </a>
             </div>
           </div>
@@ -70,7 +73,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
           </div>
 
           <div className="grid grid-cols-7 border-b border-black/10 bg-white">
-            {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+            {(zh ? ["周日", "周一", "周二", "周三", "周四", "周五", "周六"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]).map((day) => (
               <div key={day} className="py-4 text-center text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">{day}</div>
             ))}
           </div>
@@ -129,7 +132,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
               <div className="p-8 md:p-12">
                 <div className="flex justify-between items-start mb-8">
                   <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${selectedEvent.source === 'google' ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-500'}`}>
-                    {selectedEvent.source === 'google' ? 'Race Schedule' : 'Event'}
+                    {selectedEvent.source === 'google' ? (zh ? '比赛日程' : 'Race Schedule') : (zh ? '活动' : 'Event')}
                   </span>
                   <button onClick={() => setSelectedEvent(null)} className="text-gray-400 hover:text-black text-2xl p-2 -mr-2 -mt-2 transition-colors">✕</button>
                 </div>
@@ -142,7 +145,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                   <div className="flex items-start gap-5">
                     <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-xl shrink-0">📅</div>
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Date & Time</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{zh ? "日期与时间" : "Date & Time"}</p>
                       <p className="font-bold text-lg">
                         {format(new Date(selectedEvent.start_time), "MMMM d, yyyy @ HH:mm")}
                       </p>
@@ -153,7 +156,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                     <div className="flex items-start gap-5">
                       <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-xl shrink-0">📍</div>
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Location</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{zh ? "地点" : "Location"}</p>
                         <p className="font-bold text-lg">{selectedEvent.location}</p>
                       </div>
                     </div>
@@ -161,7 +164,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
 
                   {selectedEvent.description && (
                     <div className="pt-8 border-t border-black/5">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">Details</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">{zh ? "详情" : "Details"}</p>
                       <div className="text-sm text-gray-600 leading-relaxed font-medium whitespace-pre-wrap break-words">
                         {selectedEvent.description}
                       </div>
@@ -176,7 +179,7 @@ export default function CalendarPageClient({ initialEvents }: { initialEvents: D
                 onClick={() => setSelectedEvent(null)}
                 className="w-full py-4 bg-black text-white font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:bg-gray-800 transition-all shadow-xl"
               >
-                Close Details
+                {zh ? "关闭详情" : "Close Details"}
               </button>
             </div>
           </div>

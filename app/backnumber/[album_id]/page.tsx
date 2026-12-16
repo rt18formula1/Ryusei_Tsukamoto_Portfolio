@@ -3,11 +3,14 @@ import { SiteFooter } from "@/components/site-footer";
 import { getAlbumsByType, getNewsByAlbumId } from "@/lib/supabase-queries";
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { dbText, languageFromPathname, tr } from "@/lib/i18n";
 
 export const revalidate = 60;
 
 export default async function BacknumberAlbumPage({ params }: { params: Promise<{ album_id: string }> }) {
   const { album_id } = await params;
+  const language = languageFromPathname((await headers()).get("x-pathname") ?? "/");
   const albums = await getAlbumsByType("backnumber");
   const album = albums.find((a) => a.id === album_id);
 
@@ -32,9 +35,9 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
       <div className="flex-1 max-w-6xl mx-auto w-full px-4 py-12">
         <header className="mb-12 border-b border-black/10 pb-12">
           <nav className="flex items-center gap-3 text-sm font-black uppercase tracking-widest text-gray-400 mb-8">
-            <Link href="/news" className="hover:text-black transition-colors">News</Link>
+            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "ニュース", "News", "新闻")}</Link>
             <span className="opacity-30">/</span>
-            <Link href="/news" className="hover:text-black transition-colors">Backnumbers</Link>
+            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "バックナンバー", "Backnumbers", "往期内容")}</Link>
             {breadcrumbs.map((crumb) => (
               <div key={crumb.id} className="flex items-center gap-3">
                 <span className="opacity-30">/</span>
@@ -42,22 +45,22 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
                   href={`/backnumber/${crumb.id}`} 
                   className={crumb.id === album.id ? "text-black border-b-2 border-black" : "hover:text-black transition-colors"}
                 >
-                  {crumb.name_en}
+                  {dbText(language, crumb.name_ja, crumb.name_en)}
                 </Link>
               </div>
             ))}
           </nav>
           
-          <h1 className="text-5xl font-black mb-4 tracking-tighter">{album.name_en}</h1>
-          {album.description_en && (
-            <p className="text-xl text-gray-500 font-medium max-w-3xl leading-relaxed">{album.description_en}</p>
+          <h1 className="text-5xl font-black mb-4 tracking-tighter">{dbText(language, album.name_ja, album.name_en)}</h1>
+          {dbText(language, album.description_ja, album.description_en) && (
+            <p className="text-xl text-gray-500 font-medium max-w-3xl leading-relaxed">{dbText(language, album.description_ja, album.description_en)}</p>
           )}
         </header>
 
         <div className="space-y-20 mb-20">
           {childAlbums.length > 0 && (
             <section>
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">Subcollections</h2>
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "サブコレクション", "Subcollections", "子合集")}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {childAlbums.map((child) => (
                   <Link
@@ -77,8 +80,8 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
                       )}
                     </div>
                     <div className="p-8">
-                      <h3 className="text-2xl font-black mb-2">{child.name_en}</h3>
-                      <p className="text-sm text-gray-500 font-medium line-clamp-2">{child.description_en}</p>
+                      <h3 className="text-2xl font-black mb-2">{dbText(language, child.name_ja, child.name_en)}</h3>
+                      <p className="text-sm text-gray-500 font-medium line-clamp-2">{dbText(language, child.description_ja, child.description_en)}</p>
                     </div>
                   </Link>
                 ))}
@@ -87,10 +90,10 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
           )}
 
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">Articles</h2>
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "記事", "Articles", "文章")}</h2>
             <div className="grid grid-cols-1 gap-8">
               {newsList.length === 0 ? (
-                <p className="text-gray-400 font-bold italic">No articles found in this collection.</p>
+                <p className="text-gray-400 font-bold italic">{tr(language, "このコレクションに記事はありません。", "No articles found in this collection.", "该合集中暂无文章。")}</p>
               ) : (
                 newsList.map((newsItem) => (
                   <Link
@@ -107,8 +110,8 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
                     </div>
                     <div className="flex flex-col justify-center">
                       <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">{newsItem.published_at.split("T")[0]}</p>
-                      <h3 className="text-3xl font-black mb-4 group-hover:text-blue-600 transition-colors leading-tight">{newsItem.title_en}</h3>
-                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">Read full article →</p>
+                      <h3 className="text-3xl font-black mb-4 group-hover:text-blue-600 transition-colors leading-tight">{dbText(language, newsItem.title_ja, newsItem.title_en)}</h3>
+                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{tr(language, "記事を読む →", "Read full article →", "阅读全文 →")}</p>
                     </div>
                   </Link>
                 ))

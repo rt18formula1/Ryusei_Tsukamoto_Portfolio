@@ -2,11 +2,14 @@ import { SiteHeader } from "@/components/site-header";
 import { getAlbumsByType, getPortfolioByAlbumId } from "@/lib/supabase-queries";
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { dbText, languageFromPathname, tr } from "@/lib/i18n";
 
 export const revalidate = 60;
 
 export default async function PortfolioAlbumPage({ params }: { params: Promise<{ album_id: string }> }) {
   const { album_id } = await params;
+  const language = languageFromPathname((await headers()).get("x-pathname") ?? "/");
 
   // First verify the album exists
   const albums = await getAlbumsByType("portfolio");
@@ -25,18 +28,18 @@ export default async function PortfolioAlbumPage({ params }: { params: Promise<{
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="mb-8">
           <Link href="/portfolio" className="text-gray-500 hover:underline mb-4 inline-block">
-            ← Back to Portfolio
+            ← {tr(language, "ポートフォリオに戻る", "Back to Portfolio", "返回作品集")}
           </Link>
           <h1 className="text-4xl font-bold mb-2">
-            {album.name_en}
+            {dbText(language, album.name_ja, album.name_en)}
           </h1>
-          {album.description_en && (
-            <p className="text-gray-600">{album.description_en}</p>
+          {dbText(language, album.description_ja, album.description_en) && (
+            <p className="text-gray-600">{dbText(language, album.description_ja, album.description_en)}</p>
           )}
         </div>
 
         {portfolioList.length === 0 ? (
-          <p className="text-gray-500">No works in this album.</p>
+          <p className="text-gray-500">{tr(language, "このアルバムには作品がありません。", "No works in this album.", "该相册暂无作品。")}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {portfolioList.map((work) => (
@@ -47,13 +50,13 @@ export default async function PortfolioAlbumPage({ params }: { params: Promise<{
               >
                 <div className="aspect-square bg-black/5 border-b border-black/10 overflow-hidden flex items-center justify-center text-5xl relative">
                   {work.image_url ? (
-                    <img src={work.image_url} alt="Portfolio item" className="w-full h-full object-cover" />
+                    <img src={work.image_url} alt={dbText(language, work.title_ja, work.title_en)} className="w-full h-full object-cover" />
                   ) : (
                     <span>🎨</span>
                   )}
                 </div>
                 <div className="p-4">
-                  <h3 className="font-bold text-lg mb-2 line-clamp-2">{work.title_en}</h3>
+                  <h3 className="font-bold text-lg mb-2 line-clamp-2">{dbText(language, work.title_ja, work.title_en)}</h3>
                 </div>
               </Link>
             ))}

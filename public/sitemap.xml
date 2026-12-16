@@ -4,6 +4,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -13,6 +14,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -22,6 +34,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/profile</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/profile"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/profile"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/profile"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/profile"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -31,6 +44,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/profile</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/profile"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/profile"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/profile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/profile"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/profile</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/profile"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/profile"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/profile"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/profile"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -40,6 +64,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/links</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/links"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/links"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/links"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/links"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -49,6 +74,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/links</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/links"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/links"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/links"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/links"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/links</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/links"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/links"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/links"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/links"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -58,6 +94,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/portfolio</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -67,6 +104,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/portfolio</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -76,6 +124,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/portfolio/developer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio/developer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -85,6 +134,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/portfolio/developer</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/portfolio/developer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio/developer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio/developer</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/portfolio/developer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/portfolio/developer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/portfolio/developer"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -94,6 +154,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/news</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/news"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/news"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/news"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/news"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -103,6 +164,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/news</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/news"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/news"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/news"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/news"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/news</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/news"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/news"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/news"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/news"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -112,6 +184,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/calendar</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/calendar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/calendar"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/calendar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/calendar"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -121,6 +194,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/calendar</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/calendar"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/calendar"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/calendar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/calendar"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/calendar</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/calendar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/calendar"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/calendar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/calendar"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -130,6 +214,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/f1-database</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/f1-database"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/f1-database"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/f1-database"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/f1-database"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -139,6 +224,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/f1-database</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/f1-database"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/f1-database"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/f1-database"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/f1-database"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/f1-database</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/f1-database"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/f1-database"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/f1-database"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/f1-database"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -148,6 +244,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/shop</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/shop"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/shop"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/shop"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -157,6 +254,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/shop</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/shop"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/shop"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/shop"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/shop</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/shop"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/shop"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/shop"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -166,6 +274,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/wallet</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/wallet"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/wallet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/wallet"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/wallet"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -175,6 +284,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/wallet</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/wallet"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/wallet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/wallet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/wallet"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/wallet</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/wallet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/wallet"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/wallet"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/wallet"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -184,6 +304,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/cookie-privacy-policy</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/cookie-privacy-policy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/cookie-privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/cookie-privacy-policy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/cookie-privacy-policy"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -193,6 +314,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/cookie-privacy-policy</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/cookie-privacy-policy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/cookie-privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/cookie-privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/cookie-privacy-policy"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/cookie-privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/cookie-privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/cookie-privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/cookie-privacy-policy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/cookie-privacy-policy"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -202,6 +334,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/disciplines/illustrator</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/illustrator"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/illustrator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/illustrator"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/illustrator"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -211,6 +344,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/illustrator</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/illustrator"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/illustrator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/illustrator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/illustrator"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/illustrator</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/illustrator"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/illustrator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/illustrator"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/illustrator"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -220,6 +364,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/disciplines/photographer</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/photographer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/photographer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/photographer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/photographer"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -229,6 +374,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/photographer</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/photographer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/photographer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/photographer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/photographer"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/photographer</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/photographer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/photographer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/photographer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/photographer"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -238,6 +394,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/disciplines/musician</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/musician"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/musician"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/musician"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/musician"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -247,6 +404,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/musician</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/musician"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/musician"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/musician"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/musician"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/musician</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/musician"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/musician"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/musician"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/musician"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -256,6 +424,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/disciplines/blogger</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/blogger"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/blogger"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/blogger"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/blogger"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -265,6 +434,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/blogger</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/blogger"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/blogger"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/blogger"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/blogger"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/blogger</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/blogger"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/blogger"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/blogger"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/blogger"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -274,6 +454,7 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/disciplines/investor</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/investor"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/investor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/investor"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/investor"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -283,6 +464,17 @@
     <loc>https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/investor</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/investor"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/investor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/investor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/investor"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/investor</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/investor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ryusei-tsukamoto.meteora-cs.com/en/disciplines/investor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ryusei-tsukamoto.meteora-cs.com/zh/disciplines/investor"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ryusei-tsukamoto.meteora-cs.com/disciplines/investor"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>

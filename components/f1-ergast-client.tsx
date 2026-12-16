@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { tr } from "@/lib/i18n";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -49,7 +50,7 @@ export default function F1ErgastClient() {
       } catch (err) {
         console.error('Error fetching race schedule:', err);
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : 'Failed to fetch data: '}${errorMessage}`);
+        setError(`${tr(language, "データの取得に失敗しました: ", "Failed to fetch data: ", "获取数据失败：")}${errorMessage}`);
       } finally {
         setLoading(false);
       }
@@ -74,7 +75,7 @@ export default function F1ErgastClient() {
         } catch (err) {
           console.error('Error fetching race results:', err);
           const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-          setError(`${language === 'ja' ? 'レース結果の取得に失敗しました: ' : 'Failed to fetch race results: '}${errorMessage}`);
+          setError(`${tr(language, "レース結果の取得に失敗しました: ", "Failed to fetch race results: ", "获取比赛结果失败：")}${errorMessage}`);
         } finally {
           setLoading(false);
         }
@@ -91,7 +92,7 @@ export default function F1ErgastClient() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : 'en-US', {
+    return date.toLocaleDateString(tr(language, "ja-JP", "en-US", "zh-CN"), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -113,7 +114,7 @@ export default function F1ErgastClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
             <p className="text-gray-600">
-              {language === 'ja' ? 'F1データを読み込み中...' : 'Loading F1 data...'}
+              {tr(language, "F1データを読み込み中...", "Loading F1 data...", "正在加载 F1 数据...")}
             </p>
           </div>
         </main>
@@ -130,16 +131,13 @@ export default function F1ErgastClient() {
           <div className="text-center max-w-md">
             <p className="text-red-500 mb-4">{error}</p>
             <p className="text-sm text-gray-600 mb-4">
-              {language === 'ja' 
-                ? 'フォールバックデータを表示しています。Ergast APIに接続できませんでした。'
-                : 'Displaying fallback data. Could not connect to Ergast API.'
-              }
+              {tr(language, "フォールバックデータを表示しています。Ergast APIに接続できませんでした。", "Displaying fallback data. Could not connect to Ergast API.", "正在显示备用数据。无法连接 Ergast API。")}
             </p>
             <button
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
             >
-              {language === 'ja' ? '再読み込み' : 'Reload'}
+              {tr(language, "再読み込み", "Reload", "重新加载")}
             </button>
           </div>
         </main>
@@ -156,13 +154,10 @@ export default function F1ErgastClient() {
           {/* ヘッダー */}
           <div className="mb-8">
             <h1 className="text-3xl md:text-5xl font-black mb-4">
-              {language === 'ja' ? 'F1 DB' : 'F1 DB'}
+              {tr(language, "F1 DB", "F1 DB", "F1 数据库")}
             </h1>
             <p className="text-gray-600 text-base md:text-lg">
-              {language === 'ja' 
-                ? 'Formula 1の歴史的データ、ドライバー情報、レース結果（Ergast API）'
-                : 'Historical Formula 1 data, driver information, and race results (Ergast API)'
-              }
+              {tr(language, "Formula 1の歴史的データ、ドライバー情報、レース結果（Ergast API）", "Historical Formula 1 data, driver information, and race results (Ergast API)", "一级方程式历史数据、车手信息与比赛结果（Ergast API）")}
             </p>
           </div>
 
@@ -183,9 +178,9 @@ export default function F1ErgastClient() {
           <div className="border-b border-black/10 mb-6">
             <div className="flex space-x-8">
               {[
-                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : 'Schedule' },
-                { id: 'race', label: language === 'ja' ? 'レース詳細' : 'Race Details' },
-                { id: 'results', label: language === 'ja' ? '結果' : 'Results' },
+                { id: 'schedule', label: tr(language, "スケジュール", "Schedule", "赛程") },
+                { id: 'race', label: tr(language, "レース詳細", "Race Details", "比赛详情") },
+                { id: 'results', label: tr(language, "結果", "Results", "结果") },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -207,7 +202,7 @@ export default function F1ErgastClient() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-black mb-4">
-                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : 'F1 Season Schedule'}
+                {selectedYear} {tr(language, "F1シーズンスケジュール", "F1 Season Schedule", "F1 赛季赛程")}
               </h2>
               <div className="grid gap-4">
                 {raceSchedule.map((race) => (
@@ -259,23 +254,23 @@ export default function F1ErgastClient() {
 
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-black text-lg mb-3">
-                  {language === 'ja' ? 'レース情報' : 'Race Information'}
+                  {tr(language, "レース情報", "Race Information", "比赛信息")}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '開催日' : 'Date'}</p>
+                    <p className="font-medium">{tr(language, "開催日", "Date", "举办日期")}</p>
                     <p className="text-gray-600">{formatDate(selectedRace.date)}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? 'サーキット' : 'Circuit'}</p>
+                    <p className="font-medium">{tr(language, "サーキット", "Circuit", "赛道")}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.circuitName}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '場所' : 'Location'}</p>
+                    <p className="font-medium">{tr(language, "場所", "Location", "地点")}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.locality}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '国' : 'Country'}</p>
+                    <p className="font-medium">{tr(language, "国", "Country", "国家")}</p>
                     <p className="text-gray-600">{selectedRace.Circuit.Location.country}</p>
                   </div>
                 </div>
@@ -287,7 +282,7 @@ export default function F1ErgastClient() {
           {activeTab === 'results' && selectedRace && results.length > 0 && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {language === 'ja' ? 'レース結果' : 'Race Results'}
+                {tr(language, "レース結果", "Race Results", "比赛结果")}
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
@@ -295,10 +290,10 @@ export default function F1ErgastClient() {
                     <tr className="border-b border-black/10">
                       <th className="text-left py-3 px-4 font-black text-sm">POS</th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'ドライバー' : 'Driver'}
+                        {tr(language, "ドライバー", "Driver", "车手")}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'チーム' : 'Team'}
+                        {tr(language, "チーム", "Team", "车队")}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">GRID</th>
                       <th className="text-right py-3 px-4 font-black text-sm">PTS</th>

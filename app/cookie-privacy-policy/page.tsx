@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 const ja = {
   lang: "ja" as const,
@@ -162,14 +163,89 @@ const en = {
   ],
 };
 
+const zh = {
+  lang: "zh" as const,
+  title: "隐私政策与 Cookie 政策",
+  updated: "最后更新：2026年7月17日",
+  intro: "rt18_formula1（以下简称“本站”）致力于保护您的隐私。本政策说明本站如何收集、使用和管理信息。",
+  tocTitle: "目录",
+  switchLabel: "中文",
+  backHome: "← 返回首页",
+  contact: "联系我们 →",
+  sections: [
+    { id: "s1", title: "1. 收集的信息", body: [
+      "本站可能收集以下信息：",
+      "● 访问日志（IP 地址、浏览器类型、浏览页面、来源 URL、设备信息）：通过 Google Analytics 以匿名方式收集，不包含可识别个人身份的信息。",
+      "● 联系・委托表单：姓名、电子邮箱及您提交的内容。",
+      "● 商店购买：收货人姓名、地址、电子邮箱与订单内容。支付信息（信用卡号等）由 Stripe 安全处理，不会保存在本站服务器上。",
+      "● Cookie 与本地存储：用于保存语言设置、购物车内容与 Cookie 同意状态等。",
+    ]},
+    { id: "s2", title: "2. 信息的使用目的", body: [
+      "收集的信息仅用于以下目的：",
+      "● 提供、维护与改善服务",
+      "● 回复咨询与委托",
+      "● 处理订单与安排配送",
+      "● 分析网站访问情况并改善内容",
+      "● 履行法律法规规定的义务",
+    ]},
+    { id: "s3", title: "3. 关于 Cookie", body: [
+      "本站将 Cookie 与本地存储用于以下目的：",
+      "● 通过 Google Analytics 进行访问分析（详见第 4 条）",
+      "● 保存语言设置（日语 / 英语 / 简体中文）",
+      "● 临时保存购物车信息",
+      "● 管理 Cookie 同意横幅的显示",
+      "如果您在 Cookie 同意横幅中选择拒绝，将不会设置分析类 Cookie。您也可以在浏览器设置中禁用 Cookie，但部分功能可能无法正常使用。",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "本站使用 Google LLC 提供的 Google Analytics。该服务通过 Cookie 收集访问数据，但不会收集可识别个人身份的信息。",
+      "收集的数据将发送至 Google 服务器并保存，按照 Google 的隐私政策处理。",
+      "如需拒绝数据收集，请使用 Google Analytics 停用浏览器插件（https://tools.google.com/dlpage/gaoptout）。",
+      "Google 隐私政策：https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. 向第三方提供信息", body: [
+      "除以下情况外，本站不会向第三方提供您的个人信息：",
+      "● 已获得您本人同意",
+      "● 法律法规要求披露",
+      "● 提供给运营本站所必需的业务委托方（配送公司、Stripe 等支付服务）。这些服务商不得将本站个人信息用于约定目的之外。",
+      "本站目前使用的主要第三方服务：",
+      "  ・Supabase（数据库・认证）／Vercel（托管）／Stripe（支付）／Google Analytics／Google Forms",
+    ]},
+    { id: "s6", title: "6. 安全", body: [
+      "本站采取适当的技术与组织安全措施，防止个人信息被未经授权访问、丢失、破坏、篡改或泄露。",
+      "・所有通信均通过 HTTPS（TLS 加密）保护。",
+      "・认证功能由 Supabase Auth 管理。",
+      "・支付信息由 Stripe 处理，绝不会保存在本站数据库中。",
+      "但我们无法保证互联网传输的绝对安全。",
+    ]},
+    { id: "s7", title: "7. 外部链接", body: [
+      "本站包含指向 Instagram、X（Twitter）、YouTube、TikTok、Tumblr、Bluesky、note、Threads、LINE、GitHub、Suzuri 等外部服务的链接。",
+      "对于这些服务的个人信息处理，本站不承担责任。请查看各服务的隐私政策。",
+    ]},
+    { id: "s8", title: "8. 未成年人的隐私", body: [
+      "本站不会有意收集 13 岁以下儿童的个人信息。如发现 13 岁以下儿童通过表单提交了个人信息，将在确认后立即删除。",
+    ]},
+    { id: "s9", title: "9. 您的权利", body: [
+      "对于您向本站提供的个人信息，您可以行使以下权利：",
+      "● 请求披露・确认",
+      "● 请求更正・补充・删除",
+      "● 请求停止使用・清除",
+      "请通过本站联系表单与我们联系。我们将在核实身份后，在法律法规范围内处理。",
+    ]},
+    { id: "s10", title: "10. 联系我们", body: [
+      "如对本政策有疑问，或需要请求披露、更正、删除个人信息，请通过本站联系表单或 contact@meteora-cs.com 联系我们。",
+      "除法律法规另有规定外，我们将在核实身份后处理。",
+    ]},
+    { id: "s11", title: "11. 政策变更", body: [
+      "本政策可能根据需要修订。重要变更将在本页面公布。",
+      "最新版本始终发布在本页面。",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
-  const { language: lang, setLanguage, localize } = useLanguage();
+  const { language: lang, localize } = useLanguage();
 
-  const switchLang = () => {
-    setLanguage(lang === "ja" ? "en" : "ja");
-  };
-
-  const c = lang === "ja" ? ja : en;
+  const c = { ja, en, zh }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">
@@ -181,9 +257,7 @@ function PrivacyContent() {
           <h1 className="text-2xl md:text-4xl font-black tracking-tighter leading-tight">{c.title}</h1>
           <p className="text-xs text-gray-400 mt-2 font-bold">{c.updated}</p>
         </div>
-        <button onClick={switchLang} className="shrink-0 text-[10px] font-black uppercase tracking-widest border border-black/20 rounded-full px-3 py-1.5 hover:bg-black hover:text-white hover:border-black transition-all mt-1">
-          {c.switchLabel}
-        </button>
+<LanguageSwitcher className="mt-1" />
       </div>
       <p className="text-sm text-gray-600 leading-relaxed mb-10 p-5 bg-gray-50 rounded-2xl border border-black/5 font-medium">{c.intro}</p>
       <div className="mb-12 p-5 bg-black text-white rounded-2xl">

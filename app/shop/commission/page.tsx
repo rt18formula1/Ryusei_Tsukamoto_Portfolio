@@ -1,5 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { supabase } from "@/lib/supabaseClient";
@@ -48,11 +50,32 @@ const t = {
     backToShop: "Back to Shop",
     newRequest: "Submit another request",
   },
+  zh: {
+    back: "返回商店",
+    title: "插画委托",
+    subtitle: "定制原创 F1 插画",
+    howTitle: "流程",
+    steps: ["委托","确认","报价","批准","签约","制作","确认","付款","交付"],
+    loginPrompt: "提交委托需要先登录。",
+    loginBtn: "登录后继续",
+    detailLabel: "委托内容 *",
+    detailPlaceholder: "请填写您希望的插画内容：车手、比赛、风格等",
+    budgetLabel: "预算（日元）",
+    budgetNote: "可选",
+    budgetPlaceholder: "例：5000",
+    submit: "提交委托",
+    submitting: "发送中...",
+    successTitle: "委托已收到！",
+    successBody: "感谢您的委托。我们确认后会在数日内与您联系。",
+    mypage: "查看我的页面",
+    backToShop: "返回商店",
+    newRequest: "再次委托",
+  },
 };
 
 export default function CommissionPage() {
   const router = useRouter();
-  const { language: lang, setLanguage: setLang, localize } = useLanguage();
+  const { language: lang, localize } = useLanguage();
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -76,7 +99,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(lang === "ja" ? "依頼内容を入力してください" : "Please describe your request"); return; }
+    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容")); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({
@@ -117,10 +140,7 @@ export default function CommissionPage() {
     <div className="max-w-2xl mx-auto px-4 py-12">
       <div className="flex items-center justify-between mb-2">
         <Link href={localize("/shop")} className="text-sm text-gray-400 hover:text-black transition-colors">{c.back}</Link>
-        <button onClick={() => setLang(lang === "ja" ? "en" : "ja")}
-          className="text-[10px] font-black uppercase tracking-widest border border-black/20 rounded-full px-3 py-1 hover:bg-black hover:text-white transition-all">
-          {lang === "ja" ? "English" : "日本語"}
-        </button>
+        <LanguageSwitcher />
       </div>
       <div className="mb-10 mt-4">
         <h1 className="text-3xl font-black tracking-tighter mb-2">{c.title}</h1>

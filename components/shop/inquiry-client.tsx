@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 
@@ -19,23 +20,23 @@ export function InquiryClient() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const t = {
-    title: lang === "ja" ? "ショップに関するお問い合わせ" : "Shop Inquiry",
-    desc: lang === "ja" ? "商品についてのご質問やご注文に関するお問い合わせはこちらからお願いいたします。" : "Please use this form for questions about products or inquiries regarding your order.",
-    name: lang === "ja" ? "お名前" : "Name",
-    namePlaceholder: lang === "ja" ? "山田 太郎" : "John Doe",
-    email: lang === "ja" ? "メールアドレス" : "Email",
-    emailPlaceholder: lang === "ja" ? "example@example.com" : "example@example.com",
-    orderId: lang === "ja" ? "注文番号（任意）" : "Order ID (Optional)",
-    orderIdPlaceholder: lang === "ja" ? "例: ORD-12345" : "e.g. ORD-12345",
-    subject: lang === "ja" ? "件名" : "Subject",
-    subjectPlaceholder: lang === "ja" ? "商品の配送について" : "Regarding product delivery",
-    message: lang === "ja" ? "お問い合わせ内容" : "Message",
-    messagePlaceholder: lang === "ja" ? "お問い合わせ内容をご記入ください" : "Please enter your message here",
-    submit: lang === "ja" ? "送信する" : "Send Message",
-    submitting: lang === "ja" ? "送信中..." : "Sending...",
-    success: lang === "ja" ? "お問い合わせを送信しました。内容を確認次第、ご連絡いたします。" : "Your inquiry has been sent. We will get back to you shortly.",
-    error: lang === "ja" ? "エラーが発生しました。時間をおいて再度お試しください。" : "An error occurred. Please try again later.",
-    backToShop: lang === "ja" ? "ショップに戻る" : "Back to Shop",
+    title: tr(lang, "ショップに関するお問い合わせ", "Shop Inquiry", "商店咨询"),
+    desc: tr(lang, "商品についてのご質問やご注文に関するお問い合わせはこちらからお願いいたします。", "Please use this form for questions about products or inquiries regarding your order.", "如对商品有疑问，或需要咨询订单相关事宜，请使用此表单联系。"),
+    name: tr(lang, "お名前", "Name", "姓名"),
+    namePlaceholder: tr(lang, "山田 太郎", "John Doe", "张三"),
+    email: tr(lang, "メールアドレス", "Email", "电子邮箱"),
+    emailPlaceholder: tr(lang, "example@example.com", "example@example.com", "example@example.com"),
+    orderId: tr(lang, "注文番号（任意）", "Order ID (Optional)", "订单编号（可选）"),
+    orderIdPlaceholder: tr(lang, "例: ORD-12345", "e.g. ORD-12345", "例：ORD-12345"),
+    subject: tr(lang, "件名", "Subject", "主题"),
+    subjectPlaceholder: tr(lang, "商品の配送について", "Regarding product delivery", "关于商品配送"),
+    message: tr(lang, "お問い合わせ内容", "Message", "咨询内容"),
+    messagePlaceholder: tr(lang, "お問い合わせ内容をご記入ください", "Please enter your message here", "请填写咨询内容"),
+    submit: tr(lang, "送信する", "Send Message", "发送"),
+    submitting: tr(lang, "送信中...", "Sending...", "发送中..."),
+    success: tr(lang, "お問い合わせを送信しました。内容を確認次第、ご連絡いたします。", "Your inquiry has been sent. We will get back to you shortly.", "咨询已发送。我们确认后会尽快与您联系。"),
+    error: tr(lang, "エラーが発生しました。時間をおいて再度お試しください。", "An error occurred. Please try again later.", "发生错误，请稍后再试。"),
+    backToShop: tr(lang, "ショップに戻る", "Back to Shop", "返回商店"),
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -93,7 +94,7 @@ export function InquiryClient() {
                 onClick={() => setStatus("idle")}
                 className="mt-8 px-8 py-3 bg-black text-white font-black uppercase tracking-widest text-sm rounded-full hover:bg-gray-800 transition-all"
               >
-                {lang === "ja" ? "新しく問い合わせる" : "Send another inquiry"}
+                {tr(lang, "新しく問い合わせる", "Send another inquiry", "再次咨询")}
               </button>
             </div>
           ) : (
@@ -163,13 +164,13 @@ export function InquiryClient() {
                     onChange={handleChange as any}
                     className="w-full px-4 py-3 bg-gray-50 border border-black/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all appearance-none"
                   >
-                    <option value="">{lang === 'ja' ? '選択してください' : 'Select a topic'}</option>
-                    <option value="Order inquiry">{lang === 'ja' ? 'ご注文について' : 'Order inquiry'}</option>
-                    <option value="Shipping inquiry">{lang === 'ja' ? '発送・配送について' : 'Shipping inquiry'}</option>
-                    <option value="Product question">{lang === 'ja' ? '商品について' : 'Product question'}</option>
-                    <option value="Commission request">{lang === 'ja' ? 'コミッションについて' : 'Commission request'}</option>
-                    <option value="Payment issue">{lang === 'ja' ? 'お支払いについて' : 'Payment issue'}</option>
-                    <option value="Other">{lang === 'ja' ? 'その他' : 'Other'}</option>
+                    <option value="">{tr(lang, "選択してください", "Select a topic", "请选择")}</option>
+                    <option value="Order inquiry">{tr(lang, "ご注文について", "Order inquiry", "关于订单")}</option>
+                    <option value="Shipping inquiry">{tr(lang, "発送・配送について", "Shipping inquiry", "关于发货与配送")}</option>
+                    <option value="Product question">{tr(lang, "商品について", "Product question", "关于商品")}</option>
+                    <option value="Commission request">{tr(lang, "コミッションについて", "Commission request", "关于委托")}</option>
+                    <option value="Payment issue">{tr(lang, "お支払いについて", "Payment issue", "关于付款")}</option>
+                    <option value="Other">{tr(lang, "その他", "Other", "其他")}</option>
                   </select>
                 </div>
               </div>

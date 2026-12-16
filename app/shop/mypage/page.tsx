@@ -1,5 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { supabase } from "@/lib/supabaseClient";
@@ -24,23 +26,23 @@ const STATUS_COLORS: Record<string, string> = {
   completed: "bg-gray-100 text-gray-600",
 };
 
-const STATUS_LABELS: Record<string, { ja: string; en: string }> = {
-  pending: { ja: "未処理", en: "Pending" },
-  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment" },
-  paid: { ja: "決済済", en: "Paid" },
-  processing: { ja: "処理中", en: "Processing" },
-  shipped: { ja: "発送済", en: "Shipped" },
-  delivered: { ja: "配送完了", en: "Delivered" },
-  cancelled: { ja: "キャンセル", en: "Cancelled" },
-  requested: { ja: "依頼済", en: "Requested" },
-  reviewing: { ja: "審査中", en: "Reviewing" },
-  quoted: { ja: "見積もり済", en: "Quoted" },
-  approved: { ja: "承認済", en: "Approved" },
-  agreement_sent: { ja: "契約送付済", en: "Agreement Sent" },
-  agreed: { ja: "契約完了", en: "Agreed" },
-  in_progress: { ja: "制作中", en: "In Progress" },
-  checking: { ja: "確認中", en: "Checking" },
-  completed: { ja: "完了", en: "Completed" },
+const STATUS_LABELS: Record<string, { ja: string; en: string; zh: string }> = {
+  pending: { ja: "未処理", en: "Pending", zh: "未处理" },
+  awaiting_payment: { ja: "決済待ち", en: "Awaiting Payment", zh: "等待付款" },
+  paid: { ja: "決済済", en: "Paid", zh: "已付款" },
+  processing: { ja: "処理中", en: "Processing", zh: "处理中" },
+  shipped: { ja: "発送済", en: "Shipped", zh: "已发货" },
+  delivered: { ja: "配送完了", en: "Delivered", zh: "配送完成" },
+  cancelled: { ja: "キャンセル", en: "Cancelled", zh: "已取消" },
+  requested: { ja: "依頼済", en: "Requested", zh: "已委托" },
+  reviewing: { ja: "審査中", en: "Reviewing", zh: "审核中" },
+  quoted: { ja: "見積もり済", en: "Quoted", zh: "已报价" },
+  approved: { ja: "承認済", en: "Approved", zh: "已批准" },
+  agreement_sent: { ja: "契約送付済", en: "Agreement Sent", zh: "已发送合同" },
+  agreed: { ja: "契約完了", en: "Agreed", zh: "签约完成" },
+  in_progress: { ja: "制作中", en: "In Progress", zh: "制作中" },
+  checking: { ja: "確認中", en: "Checking", zh: "确认中" },
+  completed: { ja: "完了", en: "Completed", zh: "已完成" },
 };
 
 const t = {
@@ -150,13 +152,66 @@ const t = {
       userIdNote: "Handle / username (without @)",
     },
   },
+  zh: {
+    title: "我的页面",
+    backToShop: "返回商店",
+    loading: "加载中...",
+    tabs: {
+      orders: "订单记录",
+      commissions: "委托",
+      profile: "个人资料",
+    },
+    orders: {
+      empty: "暂无订单记录",
+      goShop: "浏览商店",
+      items: "商品",
+      total: "合计",
+      digital: "数字商品",
+      code: "代码",
+      copy: "复制",
+      copied: "已复制",
+      url: "打开链接",
+    },
+    commissions: {
+      empty: "暂无委托记录",
+      request: "委托插画",
+      detail: "委托内容",
+      budget: "预算",
+      yen: "日元",
+      noBudget: "未指定",
+      requestedAt: "委托日期",
+    },
+    profile: {
+      email: "电子邮箱",
+      displayId: "用户 ID",
+      displayName: "显示名",
+      lastName: "姓",
+      firstName: "名",
+      postalCode: "邮政编码",
+      prefecture: "都道府县",
+      city: "市区町村",
+      address1: "地址（1）",
+      address2: "地址（2）",
+      country: "国家",
+      edit: "编辑",
+      save: "保存",
+      saving: "保存中...",
+      cancel: "取消",
+      search: "搜索",
+      optional: "可选",
+      logout: "退出登录",
+      loggingOut: "退出中...",
+      address2Note: "可选",
+      userIdNote: "昵称 / 用户名（不含 @）",
+    },
+  },
 };
 
 const countries = ["Japan","United States","United Kingdom","Australia","Canada","France","Germany","Italy","Spain","Netherlands","Belgium","Singapore","China","South Korea","Taiwan","Hong Kong","Other"];
 
 export default function MyPage() {
   const router = useRouter();
-  const { language: lang, setLanguage: setLang, localize } = useLanguage();
+  const { language: lang, localize } = useLanguage();
   const [user, setUser] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
   const [orders, setOrders] = useState<any[]>([]);
@@ -255,10 +310,7 @@ export default function MyPage() {
   };
 
   const LangToggle = () => (
-    <button onClick={() => setLang(lang === "ja" ? "en" : "ja")}
-      className="text-[10px] font-black uppercase tracking-widest border border-black/20 rounded-full px-3 py-1 hover:bg-black hover:text-white transition-all">
-      {lang === "ja" ? "English" : "日本語"}
-    </button>
+    <LanguageSwitcher />
   );
 
   if (loading) return (
@@ -299,7 +351,7 @@ export default function MyPage() {
             <div key={order.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-US")}</p>
+                  <p className="text-xs text-gray-400 font-bold">{new Date(order.created_at).toLocaleDateString(tr(lang, "ja-JP", "en-US", "zh-CN"))}</p>
                   <p className="text-xs text-gray-300 font-mono mt-0.5">{order.id.slice(0, 8)}...</p>
                 </div>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[order.status] || "bg-gray-100 text-gray-600"}`}>
@@ -308,7 +360,7 @@ export default function MyPage() {
               </div>
               <div className="space-y-3 mb-4">
                 {order.order_items?.map((item: any) => {
-                  const name = lang === "ja" ? (item.products?.name_ja || item.products?.name_en) : (item.products?.name_en || item.products?.name_ja);
+                  const name = lang === "en" ? (item.products?.name_en || item.products?.name_ja) : (item.products?.name_ja || item.products?.name_en);
                   const isDigital = item.products?.type === "digital";
                   const codes = activateCodes[item.product_id] || [];
                   const dlContent = item.products?.digital_contents?.[0];
@@ -366,7 +418,7 @@ export default function MyPage() {
           ) : commissions.map((comm) => (
             <div key={comm.id} className="border border-black/10 rounded-2xl p-6">
               <div className="flex items-start justify-between mb-3">
-                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-US")}</p>
+                <p className="text-xs text-gray-400 font-bold">{new Date(comm.created_at).toLocaleDateString(tr(lang, "ja-JP", "en-US", "zh-CN"))}</p>
                 <span className={`text-xs font-bold px-3 py-1 rounded-full ${STATUS_COLORS[comm.status] || "bg-gray-100 text-gray-600"}`}>
                   {STATUS_LABELS[comm.status]?.[lang] || comm.status}
                 </span>

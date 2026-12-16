@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function SiteHeader() {
-  const { language, setLanguage, localize } = useLanguage();
+  const { language, localize } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -22,9 +24,9 @@ export function SiteHeader() {
     { href: "/disciplines/musician",      label: "Musician" },
     { href: "/disciplines/blogger",       label: "Blogger" },
     { href: "/disciplines/investor",      label: "Investor" },
-    { href: "/portfolio",                 label: language === "ja" ? "ポートフォリオ全一覧" : "All Portfolio" },
-    { href: "/profile",                   label: language === "ja" ? "プロフィール" : "Profile" },
-    { href: "/links",                     label: language === "ja" ? "リンク一覧" : "Links" },
+    { href: "/portfolio",                 label: tr(language, "ポートフォリオ全一覧", "All Portfolio", "全部作品") },
+    { href: "/profile",                   label: tr(language, "プロフィール", "Profile", "个人简介") },
+    { href: "/links",                     label: tr(language, "リンク一覧", "Links", "链接列表") },
   ];
 
   return (
@@ -61,19 +63,13 @@ export function SiteHeader() {
             Investor
           </Link>
           <Link href={localize("/portfolio")} className="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors border-l border-black/10 pl-6">
-            All Works →
+            {language === "zh" ? "全部作品 →" : "All Works →"}
           </Link>
         </nav>
 
         {/* Right: lang toggle + hamburger */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
-            className="text-[10px] font-black uppercase tracking-widest border border-black/15 rounded-full px-3 py-1.5 hover:border-black hover:bg-black hover:text-white transition-all"
-          >
-            {language === "ja" ? "EN" : "JA"}
-          </button>
+          <LanguageSwitcher />
           <button
             type="button"
             className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px]"

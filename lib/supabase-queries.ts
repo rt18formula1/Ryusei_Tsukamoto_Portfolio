@@ -383,7 +383,7 @@ export async function getAdjacentNews(currentPublishedAt: string) {
   if (!supabase) return { prev: null, next: null };
   const { data: prev } = await supabase
     .from("news")
-    .select("id, title_en")
+    .select("id, title_en, title_ja")
     .lt("published_at", currentPublishedAt)
     .order("published_at", { ascending: false })
     .limit(1)
@@ -391,7 +391,7 @@ export async function getAdjacentNews(currentPublishedAt: string) {
 
   const { data: next } = await supabase
     .from("news")
-    .select("id, title_en")
+    .select("id, title_en, title_ja")
     .gt("published_at", currentPublishedAt)
     .order("published_at", { ascending: true })
     .limit(1)
@@ -404,7 +404,7 @@ export async function getAdjacentPortfolio(currentSortOrder: number) {
   if (!supabase) return { prev: null, next: null };
   const { data: prev } = await supabase
     .from("portfolio")
-    .select("id, title_en")
+    .select("id, title_en, title_ja")
     .lt("sort_order", currentSortOrder)
     .order("sort_order", { ascending: false })
     .limit(1)
@@ -412,7 +412,7 @@ export async function getAdjacentPortfolio(currentSortOrder: number) {
 
   const { data: next } = await supabase
     .from("portfolio")
-    .select("id, title_en")
+    .select("id, title_en, title_ja")
     .gt("sort_order", currentSortOrder)
     .order("sort_order", { ascending: true })
     .limit(1)

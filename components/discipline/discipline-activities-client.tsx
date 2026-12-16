@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/components/providers/language-provider";
 import type { Discipline } from "@/types/portfolio-hierarchy";
 import { activityHref, buildBreadcrumbs } from "@/lib/portfolio-hierarchy";
@@ -12,7 +13,7 @@ interface DisciplineActivitiesClientProps {
 }
 
 export function DisciplineActivitiesClient({ discipline }: DisciplineActivitiesClientProps) {
-  const { language, setLanguage, localize } = useLanguage();
+  const { language, localize } = useLanguage();
   const breadcrumbs = buildBreadcrumbs({ discipline });
 
   return (
@@ -21,14 +22,7 @@ export function DisciplineActivitiesClient({ discipline }: DisciplineActivitiesC
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <HierarchyBreadcrumb items={breadcrumbs} />
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
-              aria-label={language === "ja" ? "Switch to English" : "日本語に切り替え"}
-              className="text-[10px] font-black uppercase tracking-widest border border-black/15 rounded-full px-3 py-1.5 hover:border-black hover:bg-black hover:text-white transition-all"
-            >
-              {language === "ja" ? "EN" : "JA"}
-            </button>
+            <LanguageSwitcher />
             <Link
               href={localize("/")}
               className="text-[10px] font-bold uppercase tracking-widest bg-black text-white rounded-full px-4 py-2 hover:bg-gray-800 transition-all"
@@ -57,12 +51,12 @@ export function DisciplineActivitiesClient({ discipline }: DisciplineActivitiesC
       <div className="container mx-auto px-4 sm:px-6 py-8 md:py-12 max-w-6xl">
         {discipline.activities.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-gray-500">{discipline.name} content is coming soon.</p>
+            <p className="text-gray-500">{language === "zh" ? `${discipline.name} 内容即将推出。` : `${discipline.name} content is coming soon.`}</p>
           </div>
         ) : (
           <div className="space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">
-              Activities
+              {language === "zh" ? "活动" : "Activities"}
             </h2>
             {discipline.activities.map((activity) => (
               <Link
@@ -82,8 +76,8 @@ export function DisciplineActivitiesClient({ discipline }: DisciplineActivitiesC
                     )}
                     <p className="mt-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-400">
                       {activity.contents.length > 0
-                        ? `${activity.contents.length} item${activity.contents.length === 1 ? "" : "s"}`
-                        : "No contents yet"}
+                        ? language === "zh" ? `${activity.contents.length} 项` : `${activity.contents.length} item${activity.contents.length === 1 ? "" : "s"}`
+                        : language === "zh" ? "暂无内容" : "No contents yet"}
                     </p>
                   </div>
                   <span className="text-gray-300 text-xl group-hover:text-black transition-colors shrink-0">

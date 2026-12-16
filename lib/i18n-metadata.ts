@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import type { Language } from "@/lib/i18n";
+import { HTML_LANG, LANGUAGES, OG_LOCALE, pathInLanguage } from "@/lib/i18n";
 
 export const SITE_URL = "https://ryusei-tsukamoto.meteora-cs.com";
+
+const SITE_NAME: Record<Language, string> = {
+  ja: "塚本隆正ポートフォリオ",
+  en: "Ryusei Tsukamoto Portfolio",
+  zh: "塚本隆正作品集",
+};
 
 type LocalizedMetadataOptions = {
   /** Japanese (default) path, e.g. "/profile" or "/" */
@@ -14,8 +21,8 @@ type LocalizedMetadataOptions = {
 };
 
 /**
- * Metadata with canonical + hreflang (ja / en / x-default) alternates,
- * localized Open Graph and Twitter cards.
+ * Metadata with canonical + hreflang (ja / en / zh-CN / x-default)
+ * alternates, localized Open Graph and Twitter cards.
  */
 export function localizedMetadata({
   path,
@@ -25,30 +32,28 @@ export function localizedMetadata({
   image = "/icon.png",
   noIndex = false,
 }: LocalizedMetadataOptions): Metadata {
-  const jaPath = path;
-  const enPath = path === "/" ? "/en" : `/en${path}`;
-  const canonical = language === "en" ? enPath : jaPath;
+  const canonical = pathInLanguage(path, language);
+  const languages: Record<string, string> = {};
+  for (const lang of LANGUAGES) {
+    languages[HTML_LANG[lang]] = pathInLanguage(path, lang);
+  }
+  languages["x-default"] = path;
   return {
     title,
     description,
     alternates: {
       canonical,
-      languages: {
-        ja: jaPath,
-        en: enPath,
-        "x-default": jaPath,
-      },
+      languages,
     },
     openGraph: {
       title,
       description,
       url: canonical,
-      siteName:
-        language === "en"
-          ? "Ryusei Tsukamoto Portfolio"
-          : "塚本隆正ポートフォリオ",
-      locale: language === "en" ? "en_US" : "ja_JP",
-      alternateLocale: language === "en" ? ["ja_JP"] : ["en_US"],
+      siteName: SITE_NAME[language],
+      locale: OG_LOCALE[language],
+      alternateLocale: LANGUAGES.filter((lang) => lang !== language).map(
+        (lang) => OG_LOCALE[lang]
+      ),
       type: "website",
       images: [image],
     },

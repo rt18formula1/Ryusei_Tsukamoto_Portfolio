@@ -8,7 +8,16 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CartProvider } from "@/components/shop/cart-context";
 import { CookieBanner } from "@/components/cookie-banner";
 import { DomainMigrationBanner } from "@/components/domain-migration-banner";
-import { hasEnglishVersion, isEnglishPath, stripEnglishPrefix } from "@/lib/i18n";
+import {
+  hasLocalizedVersion,
+  HTML_LANG,
+  languageFromPathname,
+  LANGUAGES,
+  OG_LOCALE,
+  pathInLanguage,
+  stripLanguagePrefix,
+  type Language,
+} from "@/lib/i18n";
 
 const SITE_COPY = {
   ja: {
@@ -35,6 +44,18 @@ const SITE_COPY = {
     siteName: "Ryusei Tsukamoto Portfolio",
     locale: "en_US",
   },
+  zh: {
+    title: "塚本隆正（Ryusei Tsukamoto）作品集｜开发・插画・音乐・投资",
+    description:
+      "塚本隆正（Ryusei Tsukamoto）的作品集网站，汇总开发项目、插画、音乐、文章与投资研究。",
+    ogTitle: "塚本隆正（Ryusei Tsukamoto）作品集",
+    ogDescription:
+      "塚本隆正的开发项目、插画、音乐、文章与投资研究作品集网站。",
+    twitterDescription:
+      "塚本隆正的开发、插画、音乐、文章与投资研究作品集。",
+    siteName: "塚本隆正作品集",
+    locale: "zh_CN",
+  },
 } as const;
 
 async function currentPathname(): Promise<string> {
@@ -44,16 +65,17 @@ async function currentPathname(): Promise<string> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = await currentPathname();
-  const language = isEnglishPath(pathname) ? "en" : "ja";
+  const language = languageFromPathname(pathname);
   const copy = SITE_COPY[language];
-  const basePath = stripEnglishPrefix(pathname);
+  const basePath = stripLanguagePrefix(pathname);
   const canonical = pathname;
-  const alternates: Metadata["alternates"] = hasEnglishVersion(basePath)
+  const alternates: Metadata["alternates"] = hasLocalizedVersion(basePath)
     ? {
         canonical,
         languages: {
           ja: basePath,
-          en: basePath === "/" ? "/en" : `/en${basePath}`,
+          en: pathInLanguage(basePath, "en"),
+          "zh-CN": pathInLanguage(basePath, "zh"),
           "x-default": basePath,
         },
       }
@@ -85,7 +107,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: copy.siteName,
       locale: copy.locale,
-      alternateLocale: [language === "en" ? "ja_JP" : "en_US"],
+      alternateLocale: LANGUAGES.filter((lang) => lang !== language).map(
+        (lang) => OG_LOCALE[lang]
+      ),
       type: "website",
       images: ["/icon.png"],
     },
@@ -112,46 +136,58 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function jsonLdFor(language: "ja" | "en") {
-  const isEn = language === "en";
-  const homeUrl = isEn
-    ? "https://ryusei-tsukamoto.meteora-cs.com/en"
-    : "https://ryusei-tsukamoto.meteora-cs.com/";
+function jsonLdFor(language: Language) {
+  const homeUrl = `https://ryusei-tsukamoto.meteora-cs.com${language === "ja" ? "/" : pathInLanguage("/", language)}`;
+  const siteName = {
+    ja: "塚本隆正ポートフォリオ",
+    en: "Ryusei Tsukamoto Portfolio",
+    zh: "塚本隆正作品集",
+  }[language];
+  const description = {
+    ja: "塚本隆正（Ryusei Tsukamoto）の開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめたポートフォリオサイトです。",
+    en: "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research.",
+    zh: "塚本隆正（Ryusei Tsukamoto）的作品集网站，汇总开发项目、插画、音乐、文章与投资研究。",
+  }[language];
+  const personName = language === "en" ? "Ryusei Tsukamoto" : "塚本隆正";
+  const knowsAbout = {
+    ja: ["Web開発", "イラスト", "音楽", "投資リサーチ", "Formula 1"],
+    en: ["Web development", "Illustration", "Music", "Investment research", "Formula 1"],
+    zh: ["Web开发", "插画", "音乐", "投资研究", "Formula 1"],
+  }[language];
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#website",
-        name: isEn ? "Ryusei Tsukamoto Portfolio" : "塚本隆正ポートフォリオ",
-        alternateName: isEn ? "塚本隆正ポートフォリオ" : "Ryusei Tsukamoto Portfolio",
+        name: siteName,
+        alternateName: ["塚本隆正ポートフォリオ", "Ryusei Tsukamoto Portfolio", "塚本隆正作品集"].filter(
+          (name) => name !== siteName
+        ),
         url: homeUrl,
-        inLanguage: language,
-        description: isEn
-          ? "The portfolio of Ryusei Tsukamoto, bringing together development projects, illustrations, music, articles, and investment research."
-          : "塚本隆正（Ryusei Tsukamoto）の開発プロジェクト、イラスト、音楽、記事、投資リサーチをまとめたポートフォリオサイトです。",
+        inLanguage: HTML_LANG[language],
+        description,
         author: { "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person" },
       },
       {
         "@type": "Person",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person",
-        name: isEn ? "Ryusei Tsukamoto" : "塚本隆正",
-        alternateName: isEn ? "塚本隆正" : "Ryusei Tsukamoto",
+        name: personName,
+        alternateName: language === "en" ? "塚本隆正" : "Ryusei Tsukamoto",
         url: homeUrl,
         email: "contact@meteora-cs.com",
         sameAs: ["https://github.com/rt18formula1"],
-        knowsAbout: isEn
-          ? ["Web development", "Illustration", "Music", "Investment research", "Formula 1"]
-          : ["Web開発", "イラスト", "音楽", "投資リサーチ", "Formula 1"],
+        knowsAbout,
       },
       {
         "@type": "ProfilePage",
         "@id": "https://ryusei-tsukamoto.meteora-cs.com/#profilepage",
         url: homeUrl,
-        name: isEn
-          ? "Ryusei Tsukamoto Portfolio"
-          : "塚本隆正（Ryusei Tsukamoto）ポートフォリオ",
-        inLanguage: language,
+        name:
+          language === "ja"
+            ? "塚本隆正（Ryusei Tsukamoto）ポートフォリオ"
+            : siteName,
+        inLanguage: HTML_LANG[language],
         isPartOf: { "@id": "https://ryusei-tsukamoto.meteora-cs.com/#website" },
         mainEntity: { "@id": "https://ryusei-tsukamoto.meteora-cs.com/#person" },
       },
@@ -169,9 +205,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = await currentPathname();
-  const lang = isEnglishPath(pathname) ? "en" : "ja";
+  const lang = languageFromPathname(pathname);
   return (
-    <html lang={lang} className="h-full antialiased">
+    <html lang={HTML_LANG[lang]} className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-black font-sans selection:bg-black selection:text-white">
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-7V8FYG7SDB"

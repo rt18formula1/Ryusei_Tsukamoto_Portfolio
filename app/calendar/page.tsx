@@ -48,7 +48,7 @@ export default async function CalendarPage() {
           href="/f1-database?tab=schedule"
           className="text-xs font-bold text-blue-500 hover:underline"
         >
-          → F1 DB で詳細スケジュールを見る / View detailed schedule in F1 DB
+          → F1 DB で詳細スケジュールを見る / View detailed schedule in F1 DB / 在 F1 数据库查看详细赛程
         </Link>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
-import { isEnglishPath, localizedPath } from "@/lib/i18n";
+import { languageFromPathname, localizedPath } from "@/lib/i18n";
 import { DisciplinePageClient } from "@/components/discipline/discipline-page-client";
 import { DisciplineId } from "@/types/portfolio-map";
 import { disciplineHref } from "@/lib/portfolio-hierarchy";
@@ -22,7 +22,7 @@ export default async function DisciplinePage({ params }: DisciplinePageProps) {
     redirect(
       localizedPath(
         disciplineHref("developer"),
-        isEnglishPath(pathname) ? "en" : "ja"
+        languageFromPathname(pathname)
       )
     );
   }

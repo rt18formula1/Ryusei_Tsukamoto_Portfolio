@@ -14,23 +14,24 @@ type RichContentProps = {
 };
 
 function PortfolioEmbed({ item }: { item: DbPortfolio }) {
-  const { localize } = useLanguage();
+  const { language, localize } = useLanguage();
+  const title = language === "en" ? item.title_en : item.title_ja || item.title_en;
   return (
     <div className="my-8 border border-black/10 rounded-xl overflow-hidden bg-white shadow-sm max-w-sm mx-auto not-prose">
       <Link href={localize(`/portfolio/${item.id}`)}>
         <div className="aspect-square relative bg-black/5">
           {item.image_url &&
             (() => {
-              const imageProps = generateImageProps(item.image_url, item.title_en, "portfolio");
+              const imageProps = generateImageProps(item.image_url, title, "portfolio");
               return imageProps ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img {...imageProps} className="w-full h-full object-cover" alt={item.title_en} />
+                <img {...imageProps} className="w-full h-full object-cover" alt={title} />
               ) : null;
             })()}
         </div>
         <div className="p-4">
-          <h4 className="font-bold text-sm">{item.title_en}</h4>
-          <p className="text-xs text-blue-500 mt-2 font-bold">View Artwork →</p>
+          <h4 className="font-bold text-sm">{title}</h4>
+          <p className="text-xs text-blue-500 mt-2 font-bold">{language === "zh" ? "查看作品 →" : "View Artwork →"}</p>
         </div>
       </Link>
     </div>

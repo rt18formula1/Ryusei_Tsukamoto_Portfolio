@@ -1,6 +1,56 @@
-export type Language = "ja" | "en";
+export type Language = "ja" | "en" | "zh";
 
-export const translations = {
+/** All supported languages, in switcher order. Add ko/es/fr/de here later. */
+export const LANGUAGES: Language[] = ["ja", "en", "zh"];
+
+/** URL prefix per language. Japanese (default) has no prefix. */
+export const LANGUAGE_PREFIX: Record<Language, string> = {
+  ja: "",
+  en: "/en",
+  zh: "/zh",
+};
+
+/** Value for <html lang> and hreflang. */
+export const HTML_LANG: Record<Language, string> = {
+  ja: "ja",
+  en: "en",
+  zh: "zh-CN",
+};
+
+/** Open Graph locale per language. */
+export const OG_LOCALE: Record<Language, string> = {
+  ja: "ja_JP",
+  en: "en_US",
+  zh: "zh_CN",
+};
+
+/** Short label shown in the language switcher. */
+export const LANGUAGE_LABEL: Record<Language, string> = {
+  ja: "JA",
+  en: "EN",
+  zh: "中文",
+};
+
+/** BCP-47 locale for date/number formatting. */
+export const FORMAT_LOCALE: Record<Language, string> = {
+  ja: "ja-JP",
+  en: "en-US",
+  zh: "zh-CN",
+};
+
+export type Localized<T> = Record<Language, T>;
+
+/** Pick the value for a language from a { ja, en, zh } object. */
+export function pick<T>(language: Language, values: Localized<T>): T {
+  return values[language];
+}
+
+/** Inline three-way string choice: tr(language, ja, en, zh). */
+export function tr(language: Language, ja: string, en: string, zh: string): string {
+  return language === "ja" ? ja : language === "en" ? en : zh;
+}
+
+export const translations: Record<Language, Record<string, string>> = {
   ja: {
     navHome: "ホーム",
     navProfile: "プロフィール",
@@ -24,7 +74,6 @@ export const translations = {
     contactBtn: "お問い合わせ",
     readMore: "続きを読む →",
     calendarSection: "Calendar",
-
   },
   en: {
     navHome: "Home",
@@ -49,14 +98,37 @@ export const translations = {
     contactBtn: "Contact",
     readMore: "Read more →",
     calendarSection: "Calendar",
-
   },
-} as const;
+  zh: {
+    navHome: "首页",
+    navProfile: "个人简介",
+    navNews: "新闻",
+    navPortfolio: "作品集",
+    navRequest: "委托",
+    navContact: "联系",
+    navCalendar: "日历",
+    languageToggle: "中文",
+    admin: "Admin",
+    newsMore: "→ 查看更多",
+    portfolioMore: "→ 查看更多",
+    newsSection: "新闻",
+    portfolioSection: "作品集",
+    profileHeading: "个人简介",
+    requestHeading: "委托",
+    requestText: "插画委托与约稿请从这里提交。",
+    requestBtn: "委托",
+    contactHeading: "联系",
+    contactText: "如有问题或咨询，请从这里联系。",
+    contactBtn: "联系我们",
+    readMore: "继续阅读 →",
+    calendarSection: "日历",
+  },
+};
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have a dedicated English version under /en. */
-const ENGLISH_EXACT_PATHS = new Set([
+/** Paths that have a dedicated localized version under /en and /zh. */
+const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/profile",
   "/links",
@@ -81,33 +153,68 @@ const ENGLISH_EXACT_PATHS = new Set([
   "/llms",
 ]);
 
-const ENGLISH_DYNAMIC_PATH =
+const LOCALIZED_DYNAMIC_PATH =
   /^\/(news|portfolio|albums|backnumber)\/[^/]+$|^\/portfolio\/dev\/[^/]+$|^\/portfolio\/developer\/[^/]+(\/[^/]+)?$|^\/disciplines\/[^/]+(\/[^/]+)?$/;
-const ENGLISH_SHOP_PRODUCT_PATH =
+const LOCALIZED_SHOP_PRODUCT_PATH =
   /^\/shop\/(?!cart$|checkout$|mypage$|commission$|inquiry$|auth$)[^/]+$/;
 
+/** Language implied by a pathname: /en/* = en, /zh/* = zh, else ja. */
+export function languageFromPathname(pathname: string): Language {
+  for (const language of LANGUAGES) {
+    const prefix = LANGUAGE_PREFIX[language];
+    if (prefix && (pathname === prefix || pathname.startsWith(`${prefix}/`))) {
+      return language;
+    }
+  }
+  return "ja";
+}
+
+/** Strip any language prefix, returning the Japanese (default) path. */
+export function stripLanguagePrefix(pathname: string): string {
+  const prefix = LANGUAGE_PREFIX[languageFromPathname(pathname)];
+  if (!prefix) return pathname;
+  const stripped = pathname.slice(prefix.length);
+  return stripped === "" ? "/" : stripped;
+}
+
+/** @deprecated Use stripLanguagePrefix. Kept for existing imports. */
 export function stripEnglishPrefix(pathname: string): string {
-  if (pathname === "/en") return "/";
-  if (pathname.startsWith("/en/")) return pathname.slice(3);
-  return pathname;
+  return stripLanguagePrefix(pathname);
 }
 
 export function isEnglishPath(pathname: string): boolean {
-  return pathname === "/en" || pathname.startsWith("/en/");
+  return languageFromPathname(pathname) === "en";
 }
 
-export function hasEnglishVersion(pathname: string): boolean {
-  const path = stripEnglishPrefix(pathname);
+export function isChinesePath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "zh";
+}
+
+/** Whether a (Japanese) path has localized versions under /en and /zh. */
+export function hasLocalizedVersion(pathname: string): boolean {
+  const path = stripLanguagePrefix(pathname);
   return (
-    ENGLISH_EXACT_PATHS.has(path) ||
-    ENGLISH_DYNAMIC_PATH.test(path) ||
-    ENGLISH_SHOP_PRODUCT_PATH.test(path)
+    LOCALIZED_EXACT_PATHS.has(path) ||
+    LOCALIZED_DYNAMIC_PATH.test(path) ||
+    LOCALIZED_SHOP_PRODUCT_PATH.test(path)
   );
+}
+
+/** @deprecated Use hasLocalizedVersion. Kept for existing imports. */
+export function hasEnglishVersion(pathname: string): boolean {
+  return hasLocalizedVersion(pathname);
+}
+
+/** Path of a Japanese base path in the given language. */
+export function pathInLanguage(basePath: string, language: Language): string {
+  const prefix = LANGUAGE_PREFIX[language];
+  if (!prefix) return basePath;
+  return basePath === "/" ? prefix : `${prefix}${basePath}`;
 }
 
 /**
  * Localize an internal href for the given language.
- * Hrefs without an English version, external URLs, mailto: and pure
+ * Hrefs without a localized version, external URLs, mailto: and pure
  * fragment links are returned unchanged.
  */
 export function localizedPath(href: string, language: Language): string {
@@ -117,15 +224,32 @@ export function localizedPath(href: string, language: Language): string {
   if (!match) return href;
   const path = match[1] || "/";
   const suffix = match[2] ?? "";
-  if (isEnglishPath(path)) return href;
-  if (!hasEnglishVersion(path)) return href;
-  return (path === "/" ? "/en" : `/en${path}`) + suffix;
+  const base = stripLanguagePrefix(path);
+  if (!hasLocalizedVersion(base)) return href;
+  return pathInLanguage(base, language) + suffix;
 }
 
 /** Counterpart URL of the current pathname in the target language, if any. */
 export function counterpartPath(pathname: string, target: Language): string | null {
-  const base = stripEnglishPrefix(pathname);
-  if (!hasEnglishVersion(base)) return null;
-  if (target === "ja") return base;
-  return base === "/" ? "/en" : `/en${base}`;
+  const base = stripLanguagePrefix(pathname);
+  if (!hasLocalizedVersion(base)) return null;
+  return pathInLanguage(base, target);
+}
+
+/** Home path for a language (fallback when no counterpart exists). */
+export function languageHome(language: Language): string {
+  return pathInLanguage("/", language);
+}
+
+/**
+ * DB content only has Japanese/English fields. English pages prefer the
+ * English field; Japanese and Chinese pages prefer Japanese (Chinese has
+ * no DB fields yet, so it falls back to the Japanese original).
+ */
+export function dbText(
+  language: Language,
+  ja: string | null | undefined,
+  en: string | null | undefined
+): string {
+  return (language === "en" ? en || ja : ja || en) ?? "";
 }

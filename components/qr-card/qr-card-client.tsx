@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { tr } from "@/lib/i18n";
 import QRCode from "react-qr-code";
 import { ArrowLeft, Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
@@ -9,7 +11,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 const cardUrl = "https://ryusei-tsukamoto.meteora-cs.com/links";
 
 export function QrCardClient() {
-  const { language, setLanguage, localize } = useLanguage();
+  const { language, localize } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   async function copyUrl() {
@@ -21,7 +23,7 @@ export function QrCardClient() {
   return (
     <main className="min-h-screen bg-[#f4f4f1] px-4 py-8 text-black sm:px-8 sm:py-12">
       <div className="mx-auto max-w-md">
-        <div className="mb-8 flex items-center justify-between"><Link href={localize("/")} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-black/50 hover:text-black"><ArrowLeft size={14} /> Back to Map</Link><button type="button" onClick={() => setLanguage(language === "ja" ? "en" : "ja")} className="rounded-full border border-black/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest transition hover:bg-black hover:text-white">{language === "ja" ? "EN" : "JA"}</button></div>
+        <div className="mb-8 flex items-center justify-between"><Link href={localize("/")} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-black/50 hover:text-black"><ArrowLeft size={14} /> Back to Map</Link><LanguageSwitcher /></div>
         <section className="overflow-hidden rounded-[2rem] bg-black p-7 text-white shadow-2xl sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -40,7 +42,7 @@ export function QrCardClient() {
             <a href={cardUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3 text-xs font-black uppercase tracking-widest transition hover:bg-white/10"><ExternalLink size={14} /> Open</a>
           </div>
         </section>
-        <p className="mt-6 text-center text-xs leading-5 text-black/50">{language === "ja" ? "Apple Walletの正式なパス（.pkpass）はApple Developer証明書で署名する必要があります。証明書設定後、このQRカードをWalletパスへ拡張できます。" : "An official Apple Wallet pass (.pkpass) must be signed with an Apple Developer certificate. Once that is set up, this QR card can be extended into a Wallet pass."}</p>
+        <p className="mt-6 text-center text-xs leading-5 text-black/50">{tr(language, "Apple Walletの正式なパス（.pkpass）はApple Developer証明書で署名する必要があります。証明書設定後、このQRカードをWalletパスへ拡張できます。", "An official Apple Wallet pass (.pkpass) must be signed with an Apple Developer certificate. Once that is set up, this QR card can be extended into a Wallet pass.", "正式的 Apple Wallet 通行证（.pkpass）需要使用 Apple Developer 证书签名。完成设置后，这张 QR 卡片即可扩展为 Wallet 通行证。")}</p>
       </div>
     </main>
   );

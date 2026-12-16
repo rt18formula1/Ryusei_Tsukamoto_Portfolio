@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { ExternalLink, Link2, QrCode } from "lucide-react";
 import type { LinktreeLink } from "@/lib/content";
 import { SiteFooter } from "@/components/site-footer";
@@ -36,19 +37,20 @@ function TrackableLink({ link }: { link: LinktreeLink }) {
 }
 
 export function LinktreePageClient({ links }: { links: LinktreeLink[] }) {
-  const { language, setLanguage, localize } = useLanguage();
-  const intro =
-    language === "ja"
-      ? "RT18が制作したF1イラストを投稿するアカウントです。フォロー、いいね、シェアをしていただけると嬉しいです。"
-      : "This account is dedicated to posting F1 illustrations created by RT18. We would greatly appreciate it if you could follow, like, and share!";
+  const { language, localize } = useLanguage();
+  const intro = {
+    ja: "RT18が制作したF1イラストを投稿するアカウントです。フォロー、いいね、シェアをしていただけると嬉しいです。",
+    en: "This account is dedicated to posting F1 illustrations created by RT18. We would greatly appreciate it if you could follow, like, and share!",
+    zh: "本账号用于发布 RT18 创作的 F1 插画。欢迎关注、点赞与分享！",
+  }[language];
   return (
     <main className="min-h-screen bg-[#dfe4e8] px-4 py-8 text-black sm:px-6 sm:py-12">
       <div className="mx-auto max-w-2xl">
         <div className="mb-6 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-black/55">
           <Link href={localize("/")} className="transition hover:text-black">← Portfolio Map</Link>
           <div className="flex items-center gap-4">
-            <button type="button" onClick={() => setLanguage(language === "ja" ? "en" : "ja")} className="rounded-full border border-black/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest transition hover:bg-black hover:text-white">{language === "ja" ? "EN" : "JA"}</button>
-            <Link href={localize("/wallet")} className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> QR Card</Link>
+            <LanguageSwitcher />
+            <Link href={localize("/wallet")} className="inline-flex items-center gap-1.5 transition hover:text-black"><QrCode size={14} /> {language === "zh" ? "QR 卡片" : "QR Card"}</Link>
           </div>
         </div>
         <section className="rounded-[2rem] bg-white/65 px-4 py-8 shadow-sm backdrop-blur sm:px-12 sm:py-12">

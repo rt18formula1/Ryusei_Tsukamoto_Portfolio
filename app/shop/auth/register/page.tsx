@@ -1,5 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { supabase } from "@/lib/supabaseClient";
@@ -108,11 +110,61 @@ const t = {
     errDuplicate: "This email is already registered. Please sign in instead.",
     prefixAt: "@",
   },
+  zh: {
+    alreadyHave: "已有账户？点此登录",
+    title: "创建账户",
+    steps: {
+      account: "账户信息",
+      profile: "个人资料",
+      address: "地址",
+      agree: "隐私政策",
+    },
+    email: "电子邮箱",
+    password: "密码",
+    passwordNote: "至少 8 个字符",
+    passwordConfirm: "确认密码",
+    passwordConfirmNote: "再次输入密码",
+    next: "下一步",
+    back: "返回",
+    lastName: "姓",
+    firstName: "名",
+    userId: "用户 ID",
+    userIdNote: "可选。留空将自动分配匿名 ID，之后可更改。",
+    postalCode: "邮政编码",
+    prefecture: "都道府县",
+    city: "市区町村",
+    address1: "地址（1）",
+    address2: "地址（2）",
+    address2Note: "可选",
+    country: "国家",
+    search: "搜索",
+    skip: "跳过（仅数字商品）",
+    privacyTitle: "隐私政策 / 服务条款",
+    privacyBody: [
+      "本商店为处理订单与配送商品，会收集您的个人信息（姓名、邮箱、地址）。",
+      "除履行订单所必需外，不会向第三方提供您的信息。",
+      "数据将被安全保管，您可随时联系我们要求删除。",
+      "创建账户即表示同意接收订单确认与发货通知邮件。",
+      "除商品存在缺陷或与描述不符外，所有购买均为最终交易。",
+      "数字商品在内容交付后不可退款。",
+      "实体商品如有问题，请在收货后 7 天内联系我们。",
+    ],
+    agreeCheck: "我已阅读并同意隐私政策与服务条款。",
+    createAccount: "创建账户",
+    creating: "创建中...",
+    doneTitle: "请查看您的邮箱",
+    doneBody1: "我们已向以下邮箱发送确认链接：",
+    backToShop: "返回商店",
+    errMismatch: "两次输入的密码不一致",
+    errShort: "密码至少需要 8 个字符",
+    errDuplicate: "该邮箱已注册，请直接登录。",
+    prefixAt: "@",
+  },
 };
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { language: lang, setLanguage: setLang, localize } = useLanguage();
+  const { language: lang, localize } = useLanguage();
   const [step, setStep] = useState<Step>("account");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -176,10 +228,7 @@ export default function RegisterPage() {
   };
 
   const LangToggle = () => (
-    <button onClick={() => setLang(lang === "ja" ? "en" : "ja")}
-      className="text-[10px] font-black uppercase tracking-widest border border-black/20 rounded-full px-3 py-1 hover:bg-black hover:text-white transition-all">
-      {lang === "ja" ? "English" : "日本語"}
-    </button>
+    <LanguageSwitcher />
   );
 
   if (step === "done") return (
@@ -188,7 +237,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>. Please click the link to verify your account.</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : ". Please click the link to verify your account."}</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -249,16 +298,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "山田" : "Yamada"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田")} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={lang === "ja" ? "太郎" : "Taro"} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎")} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({lang === "ja" ? "任意" : "optional"})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选")})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

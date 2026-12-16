@@ -42,6 +42,23 @@ const COPY = {
     noteLink: "Privacy Policy",
     noteSuffix: " for details.",
   },
+  zh: {
+    title: "关于 Cookie",
+    body: "本站使用 Google Analytics 等 Cookie 进行访问分析并提升便利性。同意后可获得最佳体验。",
+    accept: "全部同意",
+    reject: "不同意",
+    detail: "详情 →",
+    detailTitle: "Cookie 详细设置",
+    back: "← 返回",
+    essential: "必需 Cookie",
+    alwaysOn: "始终启用",
+    essentialBody: "网站基本功能（如保持登录状态）所必需。",
+    analytics: "分析 Cookie",
+    analyticsBody: "用于了解访问情况并改善服务。不会收集可识别个人身份的信息。",
+    notePrefix: "可随时更改设置。详情请查看",
+    noteLink: "隐私政策",
+    noteSuffix: "。",
+  },
 } as const;
 
 export function CookieBanner() {

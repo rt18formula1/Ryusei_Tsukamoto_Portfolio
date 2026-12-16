@@ -1,6 +1,7 @@
 "use client";
 
 import { DisciplineId } from "@/types/portfolio-map";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import {
   getDiscipline,
   buildBreadcrumbs,
@@ -16,13 +17,13 @@ interface DisciplinePageClientProps {
 }
 
 export function DisciplinePageClient({ disciplineId }: DisciplinePageClientProps) {
-  const { language, setLanguage, localize } = useLanguage();
+  const { language, localize } = useLanguage();
   const discipline = getDiscipline(disciplineId);
 
   if (!discipline) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
-        <p className="text-gray-500">Discipline not found</p>
+        <p className="text-gray-500">{language === "zh" ? "未找到该领域" : "Discipline not found"}</p>
       </div>
     );
   }
@@ -40,14 +41,7 @@ export function DisciplinePageClient({ disciplineId }: DisciplinePageClientProps
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           <HierarchyBreadcrumb items={breadcrumbs} />
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
-              aria-label={language === "ja" ? "Switch to English" : "日本語に切り替え"}
-              className="text-[10px] font-black uppercase tracking-widest border border-black/15 rounded-full px-3 py-1.5 hover:border-black hover:bg-black hover:text-white transition-all"
-            >
-              {language === "ja" ? "EN" : "JA"}
-            </button>
+            <LanguageSwitcher />
             <Link
               href={localize("/")}
               className="text-[10px] font-bold uppercase tracking-widest bg-black text-white rounded-full px-4 py-2 hover:bg-gray-800 transition-all"
@@ -75,7 +69,7 @@ export function DisciplinePageClient({ disciplineId }: DisciplinePageClientProps
 
       <div className="container mx-auto px-4 sm:px-6 py-8 md:py-12 max-w-6xl">
         <div className="text-center py-20">
-          <p className="text-gray-500">{discipline.name} content is coming soon.</p>
+          <p className="text-gray-500">{language === "zh" ? `${discipline.name} 内容即将推出。` : `${discipline.name} content is coming soon.`}</p>
         </div>
       </div>
       <SiteFooter />

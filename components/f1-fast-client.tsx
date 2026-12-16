@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { tr } from "@/lib/i18n";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -30,7 +31,7 @@ export default function F1FastClient() {
       } catch (err) {
         console.error('Error fetching race schedule:', err);
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        setError(`${language === 'ja' ? 'データの取得に失敗しました: ' : 'Failed to fetch data: '}${errorMessage}`);
+        setError(`${tr(language, "データの取得に失敗しました: ", "Failed to fetch data: ", "获取数据失败：")}${errorMessage}`);
       } finally {
         setLoading(false);
       }
@@ -61,7 +62,7 @@ export default function F1FastClient() {
         } catch (err) {
           console.error('Error fetching race details:', err);
           const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-          setError(`${language === 'ja' ? '詳細データの取得に失敗しました: ' : 'Failed to fetch race details: '}${errorMessage}`);
+          setError(`${tr(language, "詳細データの取得に失敗しました: ", "Failed to fetch race details: ", "获取比赛详情失败：")}${errorMessage}`);
         } finally {
           setLoading(false);
         }
@@ -79,7 +80,7 @@ export default function F1FastClient() {
   const formatDate = (dateString: string | null) => {
     if (!dateString) return 'TBD';
     const date = new Date(dateString);
-    return date.toLocaleDateString(language === 'ja' ? 'ja-JP' : 'en-US', {
+    return date.toLocaleDateString(tr(language, "ja-JP", "en-US", "zh-CN"), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -94,7 +95,7 @@ export default function F1FastClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
             <p className="text-gray-600">
-              {language === 'ja' ? 'F1データを読み込み中...' : 'Loading F1 data...'}
+              {tr(language, "F1データを読み込み中...", "Loading F1 data...", "正在加载 F1 数据...")}
             </p>
           </div>
         </main>
@@ -111,16 +112,13 @@ export default function F1FastClient() {
           <div className="text-center max-w-md">
             <p className="text-red-500 mb-4">{error}</p>
             <p className="text-sm text-gray-600 mb-4">
-              {language === 'ja' 
-                ? '現在静的データを表示しています。リアルタイムデータは利用できません。'
-                : 'Currently displaying static data. Real-time data is not available.'
-              }
+              {tr(language, "現在静的データを表示しています。リアルタイムデータは利用できません。", "Currently displaying static data. Real-time data is not available.", "当前显示静态数据。实时数据不可用。")}
             </p>
             <button
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
             >
-              {language === 'ja' ? '再読み込み' : 'Reload'}
+              {tr(language, "再読み込み", "Reload", "重新加载")}
             </button>
           </div>
         </main>
@@ -137,13 +135,10 @@ export default function F1FastClient() {
           {/* ヘッダー */}
           <div className="mb-8">
             <h1 className="text-3xl md:text-5xl font-black mb-4">
-              {language === 'ja' ? 'F1 DB' : 'F1 DB'}
+              {tr(language, "F1 DB", "F1 DB", "F1 数据库")}
             </h1>
             <p className="text-gray-600 text-base md:text-lg">
-              {language === 'ja' 
-                ? 'Formula 1の最新データ、ドライバー情報、レース結果（静的データ）'
-                : 'Latest Formula 1 data, driver information, and race results (static data)'
-              }
+              {tr(language, "Formula 1の最新データ、ドライバー情報、レース結果（静的データ）", "Latest Formula 1 data, driver information, and race results (static data)", "最新一级方程式数据、车手信息与比赛结果（静态数据）")}
             </p>
           </div>
 
@@ -164,10 +159,10 @@ export default function F1FastClient() {
           <div className="border-b border-black/10 mb-6">
             <div className="flex space-x-8">
               {[
-                { id: 'schedule', label: language === 'ja' ? 'スケジュール' : 'Schedule' },
-                { id: 'race', label: language === 'ja' ? 'レース詳細' : 'Race Details' },
-                { id: 'drivers', label: language === 'ja' ? 'ドライバー' : 'Drivers' },
-                { id: 'results', label: language === 'ja' ? '結果' : 'Results' },
+                { id: 'schedule', label: tr(language, "スケジュール", "Schedule", "赛程") },
+                { id: 'race', label: tr(language, "レース詳細", "Race Details", "比赛详情") },
+                { id: 'drivers', label: tr(language, "ドライバー", "Drivers", "车手") },
+                { id: 'results', label: tr(language, "結果", "Results", "结果") },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -189,7 +184,7 @@ export default function F1FastClient() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-black mb-4">
-                {selectedYear} {language === 'ja' ? 'F1シーズンスケジュール' : 'F1 Season Schedule'}
+                {selectedYear} {tr(language, "F1シーズンスケジュール", "F1 Season Schedule", "F1 赛季赛程")}
               </h2>
               <div className="grid gap-4">
                 {raceSchedule.map((race) => (
@@ -238,23 +233,23 @@ export default function F1FastClient() {
 
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-black text-lg mb-3">
-                  {language === 'ja' ? 'レース情報' : 'Race Information'}
+                  {tr(language, "レース情報", "Race Information", "比赛信息")}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '開催日' : 'Date'}</p>
+                    <p className="font-medium">{tr(language, "開催日", "Date", "举办日期")}</p>
                     <p className="text-gray-600">{formatDate(selectedRace.date)}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? 'サーキット' : 'Circuit'}</p>
+                    <p className="font-medium">{tr(language, "サーキット", "Circuit", "赛道")}</p>
                     <p className="text-gray-600">{selectedRace.circuit}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? '場所' : 'Location'}</p>
+                    <p className="font-medium">{tr(language, "場所", "Location", "地点")}</p>
                     <p className="text-gray-600">{selectedRace.location}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{language === 'ja' ? 'ラウンド' : 'Round'}</p>
+                    <p className="font-medium">{tr(language, "ラウンド", "Round", "轮次")}</p>
                     <p className="text-gray-600">{selectedRace.round}</p>
                   </div>
                 </div>
@@ -266,7 +261,7 @@ export default function F1FastClient() {
           {activeTab === 'drivers' && selectedRace && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {language === 'ja' ? '参加ドライバー' : 'Participating Drivers'}
+                {tr(language, "参加ドライバー", "Participating Drivers", "参赛车手")}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {drivers.map((driver) => (
@@ -293,7 +288,7 @@ export default function F1FastClient() {
           {activeTab === 'results' && selectedRace && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {language === 'ja' ? 'レース結果' : 'Race Results'}
+                {tr(language, "レース結果", "Race Results", "比赛结果")}
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
@@ -301,10 +296,10 @@ export default function F1FastClient() {
                     <tr className="border-b border-black/10">
                       <th className="text-left py-3 px-4 font-black text-sm">POS</th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'ドライバー' : 'Driver'}
+                        {tr(language, "ドライバー", "Driver", "车手")}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">
-                        {language === 'ja' ? 'チーム' : 'Team'}
+                        {tr(language, "チーム", "Team", "车队")}
                       </th>
                       <th className="text-left py-3 px-4 font-black text-sm">GRID</th>
                       <th className="text-right py-3 px-4 font-black text-sm">PTS</th>

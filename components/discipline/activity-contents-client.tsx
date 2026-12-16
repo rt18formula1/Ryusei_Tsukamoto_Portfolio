@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { ArrowUpRight, Camera, ExternalLink } from "lucide-react";
 import type { Activity, Discipline } from "@/types/portfolio-hierarchy";
@@ -38,7 +40,7 @@ export function ActivityContentsClient({
   projectsById = {},
   equipmentSections = [],
 }: ActivityContentsClientProps) {
-  const { language, setLanguage, localize } = useLanguage();
+  const { language, localize } = useLanguage();
   const breadcrumbs = buildBreadcrumbs({ discipline, activity });
   const [selectedProject, setSelectedProject] = useState<DeveloperProject | null>(null);
 
@@ -52,14 +54,7 @@ export function ActivityContentsClient({
           <div className="flex items-center justify-between max-w-7xl mx-auto">
             <HierarchyBreadcrumb items={breadcrumbs} />
             <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setLanguage(language === "ja" ? "en" : "ja")}
-              aria-label={language === "ja" ? "Switch to English" : "日本語に切り替え"}
-              className="text-[10px] font-black uppercase tracking-widest border border-black/15 rounded-full px-3 py-1.5 hover:border-black hover:bg-black hover:text-white transition-all"
-            >
-              {language === "ja" ? "EN" : "JA"}
-            </button>
+            <LanguageSwitcher />
             <Link
               href={localize("/")}
               className="text-[10px] font-bold uppercase tracking-widest bg-black text-white rounded-full px-4 py-2 hover:bg-gray-800 transition-all"
@@ -133,7 +128,7 @@ export function ActivityContentsClient({
                     @rt18_photo
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-black/70">
-                    {language === "ja" ? "写真撮影・ビジュアルストーリーテリングの記録。日常の瞬間、街並み、建築、モータースポーツ、光と影のグラフィックをInstagramにて公開・発信しています。" : "A record of photography and visual storytelling — everyday moments, cityscapes, architecture, motorsport, and graphics of light and shadow, published on Instagram."}
+                    {tr(language, "写真撮影・ビジュアルストーリーテリングの記録。日常の瞬間、街並み、建築、モータースポーツ、光と影のグラフィックをInstagramにて公開・発信しています。", "A record of photography and visual storytelling — everyday moments, cityscapes, architecture, motorsport, and graphics of light and shadow, published on Instagram.", "摄影与视觉叙事的记录——日常瞬间、城市风景、建筑、赛车运动，以及光影图形，均发布于 Instagram。")}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-bold text-black/50">
                     <span className="rounded-full bg-white border border-black/10 px-3 py-1">#Cityscapes</span>
@@ -151,14 +146,14 @@ export function ActivityContentsClient({
                     className="inline-flex items-center justify-center gap-2 rounded-2xl bg-black px-6 py-4 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:bg-blue-600 hover:shadow-xl"
                   >
                     <img src="/instagram-icon.png" alt="" className="h-4 w-4 invert brightness-0" />
-                    <span>{language === "ja" ? "Instagramで見る" : "View on Instagram"}</span>
+                    <span>{tr(language, "Instagramで見る", "View on Instagram", "在 Instagram 查看")}</span>
                     <ArrowUpRight size={14} />
                   </a>
                   <Link
                     href={localize("/links")}
                     className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-black/15 bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:border-black hover:bg-black/5"
                   >
-                    <span>{language === "ja" ? "Links（公式リンク一覧）" : "Links (official link list)"}</span>
+                    <span>{tr(language, "Links（公式リンク一覧）", "Links (official link list)", "链接（官方链接列表）")}</span>
                     <ArrowUpRight size={13} className="text-black/40" />
                   </Link>
                 </div>
@@ -169,7 +164,7 @@ export function ActivityContentsClient({
           {activity.contents.length === 0 ? (
             !isPhotoActivity && (
               <div className="text-center py-20">
-                <p className="text-gray-500">Contents for {activity.name} are coming soon.</p>
+                <p className="text-gray-500">{language === "zh" ? `${activity.name} 的内容即将推出。` : `Contents for ${activity.name} are coming soon.`}</p>
               </div>
             )
           ) : (
@@ -215,14 +210,14 @@ export function ActivityContentsClient({
                       )}
                       <div className="mt-3 sm:mt-4 flex items-center justify-between gap-2">
                         <span className="text-[10px] sm:text-xs font-bold text-gray-400 group-hover:text-black transition-colors">
-                          View Details →
+                          {language === "zh" ? "查看详情 →" : "View Details →"}
                         </span>
                         <Link
                           href={localize(href)}
                           onClick={(e) => e.stopPropagation()}
                           className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors"
                         >
-                          Permalink
+                          {language === "zh" ? "固定链接" : "Permalink"}
                         </Link>
                       </div>
                     </div>

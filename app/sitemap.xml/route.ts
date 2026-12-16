@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getNewsList, getPortfolioList, getAllAlbums, getEvents } from '@/lib/supabase-queries';
-import { hasEnglishVersion } from '@/lib/i18n';
+import { hasLocalizedVersion } from '@/lib/i18n';
 
 interface SitemapPage {
   url: string;
@@ -73,13 +73,15 @@ export async function GET() {
     // 全ページを結合
     const allPages = [...staticPages, ...dynamicPages];
 
-    // XMLサイトマップを生成（日本語版と /en 英語版、hreflang alternate 付き）
+    // XMLサイトマップを生成（日本語版・/en 英語版・/zh 簡体字中国語版、hreflang alternate 付き）
     const enUrl = (url: string) => (url === '/' ? '/en' : `/en${url}`);
+    const zhUrl = (url: string) => (url === '/' ? '/zh' : `/zh${url}`);
     const alternateLinks = (url: string) =>
-      hasEnglishVersion(url)
+      hasLocalizedVersion(url)
         ? `
     <xhtml:link rel="alternate" hreflang="ja" href="${baseUrl}${url}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${enUrl(url)}"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="${baseUrl}${zhUrl(url)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${url}"/>`
         : '';
     const urlEntry = (page: SitemapPage, loc: string) => `  <url>
@@ -92,8 +94,8 @@ export async function GET() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${allPages
   .flatMap(page =>
-    hasEnglishVersion(page.url)
-      ? [urlEntry(page, page.url), urlEntry(page, enUrl(page.url))]
+    hasLocalizedVersion(page.url)
+      ? [urlEntry(page, page.url), urlEntry(page, enUrl(page.url)), urlEntry(page, zhUrl(page.url))]
       : [urlEntry(page, page.url)]
   )
   .join('\n')}

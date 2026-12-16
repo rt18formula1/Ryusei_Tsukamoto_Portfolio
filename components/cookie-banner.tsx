@@ -142,6 +142,22 @@ const COPY = {
     notePrefix: "Puoi modificare questa impostazione in qualsiasi momento. Consulta la nostra ",
     noteLink: "Informativa sulla privacy",
     noteSuffix: " per maggiori dettagli.",
+  }, pt: {
+    title: "Sobre os cookies",
+    body: "Este site usa cookies como os do Google Analytics para analisar o tráfego e melhorar a sua experiência. Com o seu consentimento, podemos oferecer a melhor experiência possível.",
+    accept: "Aceitar tudo",
+    reject: "Recusar",
+    detail: "Detalhes →",
+    detailTitle: "Configurações de cookies",
+    back: "← Voltar",
+    essential: "Cookies essenciais",
+    alwaysOn: "Sempre ativos",
+    essentialBody: "Necessários para as funções básicas do site, como manter você conectado.",
+    analytics: "Cookies de análise",
+    analyticsBody: "Usados para entender o tráfego e melhorar o serviço. Nenhuma informação que identifique pessoas é coletada.",
+    notePrefix: "Você pode alterar esta configuração a qualquer momento. Consulte a nossa ",
+    noteLink: "Política de privacidade",
+    noteSuffix: " para mais detalhes.",
   }
 } as const;
 

@@ -45,6 +45,10 @@ export function SiteFooter() {
       description: "Un portfolio che abbraccia Formula 1, fotografia, musica, illustrazione e sviluppo web.",
       contact: "Contatto: ",
       explore: "Esplora", activities: "Attività", more: "Altro", privacy: "Privacy",
+    }, pt: {
+      description: "Um portfólio que abrange Formula 1, fotografia, música, ilustração e desenvolvimento web.",
+      contact: "Contato: ",
+      explore: "Explorar", activities: "Atividades", more: "Mais", privacy: "Privacidade",
     }
   }[language];
   return (
@@ -117,8 +121,15 @@ const IT_LABELS: Record<string, string> = {
   "F1 Database": "Database F1", Shop: "Shop", "QR Card": "Carta QR",
 };
 
+const PT_LABELS: Record<string, string> = {
+  "Portfolio Map": "Portfolio Map", Profile: "Perfil", Links: "Links", Portfolio: "Portfólio",
+  Developer: "Desenvolvedor", Illustrator: "Ilustrador", Photographer: "Fotógrafo", Musician: "Músico",
+  Blogger: "Blogueiro", Investor: "Investidor", News: "Notícias", Calendar: "Calendário",
+  "F1 Database": "Banco de dados F1", Shop: "Loja", "QR Card": "Cartão QR",
+};
+
 function FooterColumn({ title, links }: { title: string; links: Array<[string, string]> }) {
   const { language, localize } = useLanguage();
-  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : language === "es" ? ES_LABELS[text] ?? text : language === "fr" ? FR_LABELS[text] ?? text : language === "de" ? DE_LABELS[text] ?? text : language === "it" ? IT_LABELS[text] ?? text : text);
+  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : language === "es" ? ES_LABELS[text] ?? text : language === "fr" ? FR_LABELS[text] ?? text : language === "de" ? DE_LABELS[text] ?? text : language === "it" ? IT_LABELS[text] ?? text : language === "pt" ? PT_LABELS[text] ?? text : text);
   return <div><p className="text-[10px] font-black uppercase tracking-[0.22em] text-black/35">{title}</p><nav className="mt-4 flex flex-col items-start gap-2.5" aria-label={title}>{links.map(([labelText, href]) => <Link key={href} href={localize(href)} className="text-xs font-medium text-black/65 transition hover:text-blue-600">{label(labelText)}</Link>)}</nav></div>;
 }

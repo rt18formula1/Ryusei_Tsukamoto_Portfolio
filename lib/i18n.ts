@@ -1,7 +1,7 @@
-export type Language = "ja" | "en" | "zh" | "ko" | "es" | "fr" | "de" | "it";
+export type Language = "ja" | "en" | "zh" | "ko" | "es" | "fr" | "de" | "it" | "pt";
 
 /** All supported languages, in switcher order. */
-export const LANGUAGES: Language[] = ["ja", "en", "zh", "ko", "es", "fr", "de", "it"];
+export const LANGUAGES: Language[] = ["ja", "en", "zh", "ko", "es", "fr", "de", "it", "pt"];
 
 /** URL prefix per language. Japanese (default) has no prefix. */
 export const LANGUAGE_PREFIX: Record<Language, string> = {
@@ -11,7 +11,7 @@ export const LANGUAGE_PREFIX: Record<Language, string> = {
   ko: "/ko",
   es: "/es",
   fr: "/fr",
-  de: "/de", it: "/it",
+  de: "/de", it: "/it", pt: "/pt",
 };
 
 /** Value for <html lang> and hreflang. */
@@ -22,7 +22,7 @@ export const HTML_LANG: Record<Language, string> = {
   ko: "ko",
   es: "es",
   fr: "fr",
-  de: "de", it: "it",
+  de: "de", it: "it", pt: "pt",
 };
 
 /** Open Graph locale per language. */
@@ -33,7 +33,7 @@ export const OG_LOCALE: Record<Language, string> = {
   ko: "ko_KR",
   es: "es_ES",
   fr: "fr_FR",
-  de: "de_DE", it: "it_IT",
+  de: "de_DE", it: "it_IT", pt: "pt_BR",
 };
 
 /** Short label shown in the language switcher. */
@@ -44,7 +44,7 @@ export const LANGUAGE_LABEL: Record<Language, string> = {
   ko: "한국어",
   es: "ES",
   fr: "FR",
-  de: "DE", it: "IT",
+  de: "DE", it: "IT", pt: "PT",
 };
 
 /** BCP-47 locale for date/number formatting. */
@@ -55,19 +55,19 @@ export const FORMAT_LOCALE: Record<Language, string> = {
   ko: "ko-KR",
   es: "es-ES",
   fr: "fr-FR",
-  de: "de-DE", it: "it-IT",
+  de: "de-DE", it: "it-IT", pt: "pt-BR",
 };
 
 export type Localized<T> = Record<Language, T>;
 
-/** Pick the value for a language from a { ja, en, zh, ko, es, fr, de, it } object. */
+/** Pick the value for a language from a { ja, en, zh, ko, es, fr, de, it, pt } object. */
 export function pick<T>(language: Language, values: Localized<T>): T {
   return values[language];
 }
 
-/** Inline eight-way string choice: tr(language, ja, en, zh, ko, es, fr, de, it). */
-export function tr(language: Language, ja: string, en: string, zh: string, ko: string, es: string, fr: string, de: string, it: string): string {
-  return language === "ja" ? ja : language === "en" ? en : language === "zh" ? zh : language === "ko" ? ko : language === "es" ? es : language === "fr" ? fr : language === "de" ? de : it;
+/** Inline nine-way string choice: tr(language, ja, en, zh, ko, es, fr, de, it, pt). */
+export function tr(language: Language, ja: string, en: string, zh: string, ko: string, es: string, fr: string, de: string, it: string, pt: string): string {
+  return language === "ja" ? ja : language === "en" ? en : language === "zh" ? zh : language === "ko" ? ko : language === "es" ? es : language === "fr" ? fr : language === "de" ? de : language === "it" ? it : pt;
 }
 
 export const translations: Record<Language, Record<string, string>> = {
@@ -262,12 +262,35 @@ export const translations: Record<Language, Record<string, string>> = {
     contactBtn: "Contattaci",
     readMore: "Leggi di più →",
     calendarSection: "Calendario",
+  }, pt: {
+    navHome: "Página inicial",
+    navProfile: "Perfil",
+    navNews: "Notícias",
+    navPortfolio: "Portfólio",
+    navRequest: "Encomenda",
+    navContact: "Contato",
+    navCalendar: "Calendário",
+    languageToggle: "Português",
+    admin: "Admin",
+    newsMore: "→ Ver mais",
+    portfolioMore: "→ Ver mais",
+    newsSection: "Notícias",
+    portfolioSection: "Portfólio",
+    profileHeading: "Perfil",
+    requestHeading: "Encomenda",
+    requestText: "Envie as suas encomendas e pedidos de ilustração por aqui.",
+    requestBtn: "Encomendar",
+    contactHeading: "Contato",
+    contactText: "Envie as suas perguntas e dúvidas por aqui.",
+    contactBtn: "Fale conosco",
+    readMore: "Leia mais →",
+    calendarSection: "Calendário",
   },
 };
 
 export type TranslationKey = keyof (typeof translations)["ja"];
 
-/** Paths that have a dedicated localized version under /en, /zh, /ko, /es, /fr, /de and /it. */
+/** Paths that have a dedicated localized version under /en, /zh, /ko, /es, /fr, /de, /it and /pt. */
 const LOCALIZED_EXACT_PATHS = new Set([
   "/",
   "/profile",
@@ -298,7 +321,7 @@ const LOCALIZED_DYNAMIC_PATH =
 const LOCALIZED_SHOP_PRODUCT_PATH =
   /^\/shop\/(?!cart$|checkout$|mypage$|commission$|inquiry$|auth$)[^/]+$/;
 
-/** Language implied by a pathname: /en/* = en, /zh/* = zh, /ko/* = ko, /es/* = es, /fr/* = fr, /de/* = de, /it/* = it, else ja. */
+/** Language implied by a pathname: /en/* = en, /zh/* = zh, /ko/* = ko, /es/* = es, /fr/* = fr, /de/* = de, /it/* = it, /pt/* = pt, else ja. */
 export function languageFromPathname(pathname: string): Language {
   for (const language of LANGUAGES) {
     const prefix = LANGUAGE_PREFIX[language];
@@ -350,7 +373,11 @@ export function isItalianPath(pathname: string): boolean {
   return languageFromPathname(pathname) === "it";
 }
 
-/** Whether a (Japanese) path has localized versions under /en, /zh, /ko, /es, /fr, /de and /it. */
+export function isPortuguesePath(pathname: string): boolean {
+  return languageFromPathname(pathname) === "pt";
+}
+
+/** Whether a (Japanese) path has localized versions under /en, /zh, /ko, /es, /fr, /de, /it and /pt. */
 export function hasLocalizedVersion(pathname: string): boolean {
   const path = stripLanguagePrefix(pathname);
   return (
@@ -403,9 +430,10 @@ export function languageHome(language: Language): string {
 
 /**
  * DB content only has Japanese/English fields. English pages prefer the
- * English field; Japanese, Chinese, Korean, Spanish, French, German and Italian pages
- * prefer Japanese (Chinese, Korean, Spanish, French, German and Italian have no DB
- * fields yet, so they fall back to the Japanese original).
+ * English field; Japanese, Chinese, Korean, Spanish, French, German, Italian and
+ * Portuguese pages prefer Japanese (Chinese, Korean, Spanish, French, German,
+ * Italian and Portuguese have no DB fields yet, so they fall back to the
+ * Japanese original).
  */
 export function dbText(
   language: Language,

@@ -637,10 +637,89 @@ const it = {
   ],
 };
 
+const pt = {
+  lang: "pt" as const,
+  title: "Política de privacidade / Cookies",
+  updated: "Última atualização: 17 de julho de 2026",
+  intro: "rt18_formula1 (doravante “este site”) respeita a privacidade dos usuários e se compromete a tratar as informações pessoais de forma adequada. Esta política explica como este site coleta, usa e gerencia as informações.",
+  tocTitle: "Índice",
+  switchLabel: "Português",
+  backHome: "← Voltar à página inicial",
+  contact: "Contato →",
+  sections: [
+    { id: "s1", title: "1. Informações coletadas", body: [
+      "Este site pode coletar as seguintes informações:",
+      "● Registros de acesso (endereço IP, tipo de navegador, páginas visitadas, URL de referência e informações do dispositivo): coletados de forma anonimizada pelo Google Analytics, sem informações que identifiquem pessoas.",
+      "● Formulários de contato e de pedido de encomenda: nome, e-mail e conteúdo enviado pelo formulário.",
+      "● Ao usar a loja: nome e endereço para entrega, e-mail e detalhes do pedido. As informações de pagamento (como números de cartão de crédito) são processadas com segurança pela Stripe e não são armazenadas nos servidores deste site.",
+      "● Cookies e armazenamento local: usados, entre outras coisas, para guardar as configurações de idioma, o conteúdo do carrinho e o estado do consentimento de cookies.",
+    ]},
+    { id: "s2", title: "2. Finalidade do uso das informações", body: [
+      "As informações coletadas são usadas apenas para as seguintes finalidades:",
+      "● Fornecimento, melhoria e personalização dos serviços",
+      "● Resposta a dúvidas e encomendas",
+      "● Processamento de pedidos e organização da entrega",
+      "● Análise do tráfego do site e melhoria do conteúdo",
+      "● Cumprimento de obrigações legais",
+    ]},
+    { id: "s3", title: "3. Cookies", body: [
+      "Este site usa cookies e armazenamento local para as seguintes finalidades:",
+      "● Análise de acessos pelo Google Analytics (veja a seção 4)",
+      "● Armazenamento das configurações de idioma (japonês / inglês / chinês simplificado / coreano / espanhol / francês / alemão / italiano / português)",
+      "● Armazenamento temporário das informações do carrinho",
+      "● Gerenciamento da exibição do banner de consentimento de cookies",
+      "Se você escolher “Recusar” no banner de consentimento de cookies exibido na primeira visita, nenhum cookie de análise será definido. Você também pode desativar os cookies nas configurações do navegador, mas algumas funções podem não funcionar corretamente.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Este site usa o Google Analytics, fornecido pela Google LLC. O Google Analytics usa cookies para coletar dados de acesso, mas não coleta informações que identifiquem pessoas.",
+      "Os dados coletados são enviados aos servidores do Google, onde são armazenados e tratados de acordo com a política de privacidade do Google.",
+      "Para recusar a coleta de dados, use o complemento do navegador para desativação do Google Analytics (https://tools.google.com/dlpage/gaoptout).",
+      "Política de privacidade do Google: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Compartilhamento de informações com terceiros", body: [
+      "Este site não compartilha as informações pessoais dos usuários com terceiros, exceto nos seguintes casos:",
+      "● Quando o próprio usuário deu o seu consentimento",
+      "● Quando a divulgação é exigida por lei",
+      "● Compartilhamento com prestadores de serviços necessários para o fornecimento do serviço (empresas de entrega, serviços de pagamento como a Stripe, etc.). Essas empresas não podem usar as informações pessoais deste site para finalidades diferentes das previstas.",
+      "Principais serviços de terceiros atualmente usados por este site:",
+      "  · Supabase (banco de dados e autenticação) / Vercel (hospedagem) / Stripe (pagamentos) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Segurança", body: [
+      "Este site adota medidas de segurança técnicas e organizacionais adequadas para prevenir acesso não autorizado, perda, destruição, alteração e divulgação de informações pessoais.",
+      "· Todas as comunicações são protegidas por HTTPS (criptografia TLS).",
+      "· A autenticação é gerenciada pelo Supabase Auth.",
+      "· As informações de pagamento são processadas pela Stripe e nunca são armazenadas no banco de dados deste site.",
+      "No entanto, não podemos garantir a segurança absoluta da transmissão de informações pela Internet.",
+    ]},
+    { id: "s7", title: "7. Links externos", body: [
+      "Este site contém links para serviços externos como Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub e Suzuri.",
+      "Este site não é responsável pelo tratamento de informações pessoais nesses serviços. Consulte a política de privacidade de cada serviço.",
+    ]},
+    { id: "s8", title: "8. Privacidade de menores", body: [
+      "Este site não coleta intencionalmente informações pessoais de crianças menores de 13 anos. Se uma criança menor de 13 anos enviar informações pessoais pelo formulário de contato, nós as excluiremos prontamente após a verificação.",
+    ]},
+    { id: "s9", title: "9. Direitos dos usuários", body: [
+      "Você pode exercer os seguintes direitos em relação às informações pessoais que forneceu a este site:",
+      "● Solicitação de divulgação e confirmação",
+      "● Solicitação de correção, complementação ou exclusão",
+      "● Solicitação de suspensão do uso ou exclusão",
+      "Envie a sua solicitação pelo formulário de contato do site. Responderemos após a verificação de identidade, dentro dos limites previstos em lei.",
+    ]},
+    { id: "s10", title: "10. Contato", body: [
+      "Para perguntas sobre esta política ou solicitações de divulgação, correção ou exclusão de informações pessoais, entre em contato conosco pelo formulário de contato do site ou pelo e-mail contact@meteora-cs.com.",
+      "Salvo obrigações legais em contrário, responderemos após a verificação de identidade.",
+    ]},
+    { id: "s11", title: "11. Alterações a esta política", body: [
+      "Esta política pode ser revisada quando necessário. Alterações importantes serão anunciadas nesta página.",
+      "A política de privacidade mais recente estará sempre publicada nesta página.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es, fr, de, it }[lang];
+  const c = { ja, en, zh, ko, es, fr, de, it, pt }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

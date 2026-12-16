@@ -44,7 +44,7 @@ export default function F1OfficialClient() {
       } catch (err) {
         console.error('Error fetching F1 Official race schedule:', err);
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        setError(`${tr(language, "データの取得に失敗しました: ", "Failed to fetch data: ", "获取数据失败：", "데이터 취득에 실패했습니다: ", "No se pudieron obtener los datos: ", "Échec de la récupération des données : ", "Datenabruf fehlgeschlagen: ", "Recupero dei dati non riuscito: ")}${errorMessage}`);
+        setError(`${tr(language, "データの取得に失敗しました: ", "Failed to fetch data: ", "获取数据失败：", "데이터 취득에 실패했습니다: ", "No se pudieron obtener los datos: ", "Échec de la récupération des données : ", "Datenabruf fehlgeschlagen: ", "Recupero dei dati non riuscito: ", "Falha ao buscar dados: ")}${errorMessage}`);
       } finally {
         setLoading(false);
       }
@@ -61,7 +61,7 @@ export default function F1OfficialClient() {
   const formatDate = (dateString: string) => {
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString(tr(language, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES", "fr-FR", "de-DE", "it-IT"), {
+      return date.toLocaleDateString(tr(language, "ja-JP", "en-US", "zh-CN", "ko-KR", "es-ES", "fr-FR", "de-DE", "it-IT", "pt-BR"), {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -74,13 +74,13 @@ export default function F1OfficialClient() {
   const getRaceStatus = (race: F1OfficialRace) => {
     if (race.results && race.results.length > 0) {
       return {
-        status: tr(language, "完了", "Completed", "已完成", "완료", "Completado", "Terminé", "Abgeschlossen", "Completato"),
+        status: tr(language, "完了", "Completed", "已完成", "완료", "Completado", "Terminé", "Abgeschlossen", "Completato", "Concluído"),
         color: 'text-green-600',
         icon: '✓'
       };
     } else {
       return {
-        status: tr(language, "予定", "Scheduled", "已排期", "예정", "Programado", "Programmé", "Geplant", "Programmato"),
+        status: tr(language, "予定", "Scheduled", "已排期", "예정", "Programado", "Programmé", "Geplant", "Programmato", "Agendado"),
         color: 'text-blue-600',
         icon: '○'
       };
@@ -95,7 +95,7 @@ export default function F1OfficialClient() {
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
             <p className="text-gray-600">
-              {tr(language, "F1公式サイトデータを読み込み中...", "Loading F1 Official data...", "正在加载 F1 官方网站数据...", "F1 공식 사이트 데이터를 불러오는 중...", "Cargando datos del sitio oficial de F1...", "Chargement des données du site officiel F1...", "Daten der offiziellen F1-Website werden geladen...", "Caricamento dei dati del sito ufficiale di F1...")}
+              {tr(language, "F1公式サイトデータを読み込み中...", "Loading F1 Official data...", "正在加载 F1 官方网站数据...", "F1 공식 사이트 데이터를 불러오는 중...", "Cargando datos del sitio oficial de F1...", "Chargement des données du site officiel F1...", "Daten der offiziellen F1-Website werden geladen...", "Caricamento dei dati del sito ufficiale di F1...", "Carregando dados do site oficial da F1...")}
             </p>
           </div>
         </main>
@@ -112,13 +112,13 @@ export default function F1OfficialClient() {
           <div className="text-center max-w-md">
             <p className="text-red-500 mb-4">{error}</p>
             <p className="text-sm text-gray-600 mb-4">
-              {tr(language, "F1公式サイトデータを表示しています。安定性のため静的データを使用しています。", "Displaying F1 Official website data. Using static data for stability.", "正在显示 F1 官方网站数据。为保证稳定性，使用静态数据。", "F1 공식 사이트 데이터를 표시하고 있습니다. 안정성을 위해 정적 데이터를 사용하고 있습니다.", "Mostrando datos del sitio oficial de F1. Se usan datos estáticos por estabilidad.", "Affichage des données du site officiel F1. Des données statiques sont utilisées pour la stabilité.", "Daten der offiziellen F1-Website werden angezeigt. Zur Stabilität werden statische Daten verwendet.", "Vengono mostrati i dati del sito ufficiale di F1. Per stabilità si usano dati statici.")}
+              {tr(language, "F1公式サイトデータを表示しています。安定性のため静的データを使用しています。", "Displaying F1 Official website data. Using static data for stability.", "正在显示 F1 官方网站数据。为保证稳定性，使用静态数据。", "F1 공식 사이트 데이터를 표시하고 있습니다. 안정성을 위해 정적 데이터를 사용하고 있습니다.", "Mostrando datos del sitio oficial de F1. Se usan datos estáticos por estabilidad.", "Affichage des données du site officiel F1. Des données statiques sont utilisées pour la stabilité.", "Daten der offiziellen F1-Website werden angezeigt. Zur Stabilität werden statische Daten verwendet.", "Vengono mostrati i dati del sito ufficiale di F1. Per stabilità si usano dati statici.", "Exibindo dados do site oficial da F1. Usando dados estáticos para maior estabilidade.")}
             </p>
             <button
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-black text-white rounded hover:bg-gray-800"
             >
-              {tr(language, "再読み込み", "Reload", "重新加载", "다시 불러오기", "Recargar", "Recharger", "Neu laden", "Ricarica")}
+              {tr(language, "再読み込み", "Reload", "重新加载", "다시 불러오기", "Recargar", "Recharger", "Neu laden", "Ricarica", "Recarregar")}
             </button>
           </div>
         </main>
@@ -135,10 +135,10 @@ export default function F1OfficialClient() {
           {/* ヘッダー */}
           <div className="mb-8">
             <h1 className="text-3xl md:text-5xl font-black mb-4">
-              {tr(language, "F1 DB", "F1 DB", "F1 数据库", "F1 DB", "Base de datos F1", "Base de données F1", "F1-Datenbank", "Database F1")}
+              {tr(language, "F1 DB", "F1 DB", "F1 数据库", "F1 DB", "Base de datos F1", "Base de données F1", "F1-Datenbank", "Database F1", "Banco de dados F1")}
             </h1>
             <p className="text-gray-600 text-base md:text-lg">
-              {tr(language, "Formula 1公式サイトから取得した最新データ、レース情報、結果", "Latest Formula 1 data, race information, and results from official F1 website", "来自 F1 官方网站的最新数据、比赛信息与结果", "Formula 1 공식 사이트에서 취득한 최신 데이터, 레이스 정보, 결과", "Datos más recientes, información de carreras y resultados del sitio oficial de Formula 1", "Données les plus récentes, informations de course et résultats du site officiel Formula 1", "Aktuellste Daten, Renninformationen und Ergebnisse der offiziellen Formula-1-Website", "Dati più recenti, informazioni sulle gare e risultati dal sito ufficiale della Formula 1")}
+              {tr(language, "Formula 1公式サイトから取得した最新データ、レース情報、結果", "Latest Formula 1 data, race information, and results from official F1 website", "来自 F1 官方网站的最新数据、比赛信息与结果", "Formula 1 공식 사이트에서 취득한 최신 데이터, 레이스 정보, 결과", "Datos más recientes, información de carreras y resultados del sitio oficial de Formula 1", "Données les plus récentes, informations de course et résultats du site officiel Formula 1", "Aktuellste Daten, Renninformationen und Ergebnisse der offiziellen Formula-1-Website", "Dati più recenti, informazioni sulle gare e risultati dal sito ufficiale della Formula 1", "Dados mais recentes da Fórmula 1, informações das corridas e resultados do site oficial da F1")}
             </p>
           </div>
 
@@ -159,9 +159,9 @@ export default function F1OfficialClient() {
           <div className="border-b border-black/10 mb-6">
             <div className="flex space-x-8">
               {[
-                { id: 'schedule', label: tr(language, "スケジュール", "Schedule", "赛程", "스케줄", "Calendario", "Calendrier", "Kalender", "Calendario") },
-                { id: 'race', label: tr(language, "レース詳細", "Race Details", "比赛详情", "레이스 상세", "Detalles de la carrera", "Détails de la course", "Renndetails", "Dettagli della gara") },
-                { id: 'results', label: tr(language, "結果", "Results", "结果", "결과", "Resultados", "Résultats", "Ergebnisse", "Risultati") },
+                { id: 'schedule', label: tr(language, "スケジュール", "Schedule", "赛程", "스케줄", "Calendario", "Calendrier", "Kalender", "Calendario", "Calendário") },
+                { id: 'race', label: tr(language, "レース詳細", "Race Details", "比赛详情", "레이스 상세", "Detalles de la carrera", "Détails de la course", "Renndetails", "Dettagli della gara", "Detalhes da corrida") },
+                { id: 'results', label: tr(language, "結果", "Results", "结果", "결과", "Resultados", "Résultats", "Ergebnisse", "Risultati", "Resultados") },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -183,7 +183,7 @@ export default function F1OfficialClient() {
           {activeTab === 'schedule' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-black mb-4">
-                {selectedYear} {tr(language, "F1シーズンスケジュール", "F1 Season Schedule", "F1 赛季赛程", "F1 시즌 스케줄", "Calendario de la temporada de F1", "Calendrier de la saison de F1", "F1-Saisonkalender", "Calendario della stagione F1")}
+                {selectedYear} {tr(language, "F1シーズンスケジュール", "F1 Season Schedule", "F1 赛季赛程", "F1 시즌 스케줄", "Calendario de la temporada de F1", "Calendrier de la saison de F1", "F1-Saisonkalender", "Calendario della stagione F1", "Calendário da temporada de F1")}
               </h2>
               <div className="grid gap-4">
                 {raceSchedule.map((race) => {
@@ -210,7 +210,7 @@ export default function F1OfficialClient() {
                           </p>
                           {race.results && race.results.length > 0 && (
                             <p className="text-sm text-gray-500">
-                              {tr(language, "優勝: ", "Winner: ", "冠军：", "우승: ", "Ganador: ", "Vainqueur : ", "Sieger: ", "Vincitore: ")}
+                              {tr(language, "優勝: ", "Winner: ", "冠军：", "우승: ", "Ganador: ", "Vainqueur : ", "Sieger: ", "Vincitore: ", "Vencedor: ")}
                               {race.results[0].name} ({race.results[0].code})
                             </p>
                           )}
@@ -249,30 +249,30 @@ export default function F1OfficialClient() {
                     rel="noopener noreferrer"
                     className="text-blue-600 hover:text-blue-800 text-sm underline"
                   >
-                    {tr(language, "公式サイトで見る", "View on Official Site", "在官方网站查看", "공식 사이트에서 보기", "Ver en el sitio oficial", "Voir sur le site officiel", "Auf der offiziellen Website ansehen", "Vedi sul sito ufficiale")}
+                    {tr(language, "公式サイトで見る", "View on Official Site", "在官方网站查看", "공식 사이트에서 보기", "Ver en el sitio oficial", "Voir sur le site officiel", "Auf der offiziellen Website ansehen", "Vedi sul sito ufficiale", "Ver no site oficial")}
                   </a>
                 </div>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-black text-lg mb-3">
-                  {tr(language, "レース情報", "Race Information", "比赛信息", "레이스 정보", "Información de la carrera", "Informations sur la course", "Renninformationen", "Informazioni sulle gare")}
+                  {tr(language, "レース情報", "Race Information", "比赛信息", "레이스 정보", "Información de la carrera", "Informations sur la course", "Renninformationen", "Informazioni sulle gare", "Informações da corrida")}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="font-medium">{tr(language, "開催日", "Date", "举办日期", "개최일", "Fecha", "Date", "Datum", "Data")}</p>
+                    <p className="font-medium">{tr(language, "開催日", "Date", "举办日期", "개최일", "Fecha", "Date", "Datum", "Data", "Data")}</p>
                     <p className="text-gray-600">{formatDate(selectedRace.date)}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{tr(language, "場所", "Location", "地点", "장소", "Lugar", "Lieu", "Ort", "Luogo")}</p>
+                    <p className="font-medium">{tr(language, "場所", "Location", "地点", "장소", "Lugar", "Lieu", "Ort", "Luogo", "Local")}</p>
                     <p className="text-gray-600">{selectedRace.location}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{tr(language, "国", "Country", "国家", "국가", "País", "Pays", "Land", "Paese")}</p>
+                    <p className="font-medium">{tr(language, "国", "Country", "国家", "국가", "País", "Pays", "Land", "Paese", "País")}</p>
                     <p className="text-gray-600">{selectedRace.country}</p>
                   </div>
                   <div>
-                    <p className="font-medium">{tr(language, "ラウンド", "Round", "轮次", "라운드", "Ronda", "Manche", "Lauf", "Round")}</p>
+                    <p className="font-medium">{tr(language, "ラウンド", "Round", "轮次", "라운드", "Ronda", "Manche", "Lauf", "Round", "Etapa")}</p>
                     <p className="text-gray-600">{selectedRace.round}</p>
                   </div>
                 </div>
@@ -284,7 +284,7 @@ export default function F1OfficialClient() {
           {activeTab === 'results' && selectedRace && (
             <div className="space-y-6">
               <h2 className="text-2xl font-black">
-                {tr(language, "レース結果", "Race Results", "比赛结果", "레이스 결과", "Resultados de la carrera", "Résultats de la course", "Rennergebnisse", "Risultati delle gare")}
+                {tr(language, "レース結果", "Race Results", "比赛结果", "레이스 결과", "Resultados de la carrera", "Résultats de la course", "Rennergebnisse", "Risultati delle gare", "Resultados da corrida")}
               </h2>
               
               {selectedRace.results && selectedRace.results.length > 0 ? (
@@ -292,7 +292,7 @@ export default function F1OfficialClient() {
                   {/* 表彰台 */}
                   <div className="bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-lg">
                     <h3 className="font-black text-lg mb-4">
-                      {tr(language, "表彰台", "Podium", "领奖台", "포디움", "Podio", "Podium", "Podium", "Podio")}
+                      {tr(language, "表彰台", "Podium", "领奖台", "포디움", "Podio", "Podium", "Podium", "Podio", "Pódio")}
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* 1位 */}
@@ -334,7 +334,7 @@ export default function F1OfficialClient() {
                   {/* 完全な結果リスト */}
                   <div className="bg-gray-50 p-6 rounded-lg">
                     <h3 className="font-black text-lg mb-4">
-                      {tr(language, "完全な結果", "Full Results", "完整结果", "전체 결과", "Resultados completos", "Résultats complets", "Vollständige Ergebnisse", "Risultati completi")}
+                      {tr(language, "完全な結果", "Full Results", "完整结果", "전체 결과", "Resultados completos", "Résultats complets", "Vollständige Ergebnisse", "Risultati completi", "Resultados completos")}
                     </h3>
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm">
@@ -370,7 +370,7 @@ export default function F1OfficialClient() {
               ) : (
                 <div className="text-center py-8">
                   <p className="text-gray-500">
-                    {tr(language, "このレースはまだ開催されていません", "This race has not been held yet", "这场比赛尚未举行", "이 레이스는 아직 개최되지 않았습니다", "Esta carrera aún no se ha celebrado", "Cette course n'a pas encore eu lieu", "Dieses Rennen hat noch nicht stattgefunden", "Questa gara non si è ancora svolta")}
+                    {tr(language, "このレースはまだ開催されていません", "This race has not been held yet", "这场比赛尚未举行", "이 레이스는 아직 개최되지 않았습니다", "Esta carrera aún no se ha celebrado", "Cette course n'a pas encore eu lieu", "Dieses Rennen hat noch nicht stattgefunden", "Questa gara non si è ancora svolta", "Esta corrida ainda não foi realizada")}
                   </p>
                 </div>
               )}

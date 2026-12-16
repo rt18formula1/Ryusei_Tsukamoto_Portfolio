@@ -166,6 +166,25 @@ const t = {
     send: "Invia il link di reimpostazione",
     sending: "Invio in corso...",
     errCredentials: "Indirizzo e-mail o password errati.",
+  }, pt: {
+    back: "Voltar à loja",
+    title: "Entrar",
+    sub: "Entre na sua conta",
+    email: "E-mail",
+    password: "Senha",
+    forgot: "Esqueceu a senha?",
+    signIn: "Entrar",
+    signingIn: "Entrando...",
+    noAccount: "Ainda não tem uma conta?",
+    createOne: "Crie uma",
+    resetTitle: "Redefinir a senha",
+    resetSub: "Digite o seu e-mail para receber um link de redefinição",
+    backToLogin: "Voltar ao login",
+    resetSent: "Link de redefinição enviado!",
+    checkInbox: "Verifique a sua caixa de entrada.",
+    send: "Enviar o link de redefinição",
+    sending: "Enviando...",
+    errCredentials: "E-mail ou senha incorretos.",
   }
 };
 

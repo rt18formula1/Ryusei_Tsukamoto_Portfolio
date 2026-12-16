@@ -128,7 +128,7 @@ export function ActivityContentsClient({
                     @rt18_photo
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-black/70">
-                    {tr(language, "写真撮影・ビジュアルストーリーテリングの記録。日常の瞬間、街並み、建築、モータースポーツ、光と影のグラフィックをInstagramにて公開・発信しています。", "A record of photography and visual storytelling — everyday moments, cityscapes, architecture, motorsport, and graphics of light and shadow, published on Instagram.", "摄影与视觉叙事的记录——日常瞬间、城市风景、建筑、赛车运动，以及光影图形，均发布于 Instagram。", "사진 촬영·비주얼 스토리텔링의 기록. 일상의 순간, 거리 풍경, 건축, 모터스포츠, 빛과 그림자의 그래픽을 Instagram에 공개·발신하고 있습니다.", "Un registro de fotografía y narración visual: momentos cotidianos, paisajes urbanos, arquitectura, automovilismo y gráficos de luz y sombra, publicado en Instagram.", "Un journal de photographie et de narration visuelle : moments du quotidien, paysages urbains, architecture, sport automobile et graphismes d'ombre et de lumière, publié sur Instagram.", "Ein Tagebuch der Fotografie und des visuellen Storytellings: Alltagsmomente, Stadtlandschaften, Architektur, Motorsport und Licht-und-Schatten-Grafiken, veröffentlicht auf Instagram.", "Un diario di fotografia e narrazione visiva: momenti quotidiani, paesaggi urbani, architettura, motorsport e grafiche di luce e ombra, pubblicato su Instagram.")}
+                    {tr(language, "写真撮影・ビジュアルストーリーテリングの記録。日常の瞬間、街並み、建築、モータースポーツ、光と影のグラフィックをInstagramにて公開・発信しています。", "A record of photography and visual storytelling — everyday moments, cityscapes, architecture, motorsport, and graphics of light and shadow, published on Instagram.", "摄影与视觉叙事的记录——日常瞬间、城市风景、建筑、赛车运动，以及光影图形，均发布于 Instagram。", "사진 촬영·비주얼 스토리텔링의 기록. 일상의 순간, 거리 풍경, 건축, 모터스포츠, 빛과 그림자의 그래픽을 Instagram에 공개·발신하고 있습니다.", "Un registro de fotografía y narración visual: momentos cotidianos, paisajes urbanos, arquitectura, automovilismo y gráficos de luz y sombra, publicado en Instagram.", "Un journal de photographie et de narration visuelle : moments du quotidien, paysages urbains, architecture, sport automobile et graphismes d'ombre et de lumière, publié sur Instagram.", "Ein Tagebuch der Fotografie und des visuellen Storytellings: Alltagsmomente, Stadtlandschaften, Architektur, Motorsport und Licht-und-Schatten-Grafiken, veröffentlicht auf Instagram.", "Un diario di fotografia e narrazione visiva: momenti quotidiani, paesaggi urbani, architettura, motorsport e grafiche di luce e ombra, pubblicato su Instagram.", "Um registro de fotografia e narrativa visual — momentos do dia a dia, paisagens urbanas, arquitetura, automobilismo e grafismos de luz e sombra, publicado no Instagram.")}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-bold text-black/50">
                     <span className="rounded-full bg-white border border-black/10 px-3 py-1">#Cityscapes</span>
@@ -146,14 +146,14 @@ export function ActivityContentsClient({
                     className="inline-flex items-center justify-center gap-2 rounded-2xl bg-black px-6 py-4 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:bg-blue-600 hover:shadow-xl"
                   >
                     <img src="/instagram-icon.png" alt="" className="h-4 w-4 invert brightness-0" />
-                    <span>{tr(language, "Instagramで見る", "View on Instagram", "在 Instagram 查看", "Instagram에서 보기", "Ver en Instagram", "Voir sur Instagram", "Auf Instagram ansehen", "Vedi su Instagram")}</span>
+                    <span>{tr(language, "Instagramで見る", "View on Instagram", "在 Instagram 查看", "Instagram에서 보기", "Ver en Instagram", "Voir sur Instagram", "Auf Instagram ansehen", "Vedi su Instagram", "Ver no Instagram")}</span>
                     <ArrowUpRight size={14} />
                   </a>
                   <Link
                     href={localize("/links")}
                     className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-black/15 bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:border-black hover:bg-black/5"
                   >
-                    <span>{tr(language, "Links（公式リンク一覧）", "Links (official link list)", "链接（官方链接列表）", "Links(공식 링크 목록)", "Enlaces (lista oficial de enlaces)", "Liens (liste officielle de liens)", "Links (offizielle Linkliste)", "Link (elenco ufficiale dei link)")}</span>
+                    <span>{tr(language, "Links（公式リンク一覧）", "Links (official link list)", "链接（官方链接列表）", "Links(공식 링크 목록)", "Enlaces (lista oficial de enlaces)", "Liens (liste officielle de liens)", "Links (offizielle Linkliste)", "Link (elenco ufficiale dei link)", "Links (lista oficial de links)")}</span>
                     <ArrowUpRight size={13} className="text-black/40" />
                   </Link>
                 </div>
@@ -164,7 +164,7 @@ export function ActivityContentsClient({
           {activity.contents.length === 0 ? (
             !isPhotoActivity && (
               <div className="text-center py-20">
-                <p className="text-gray-500">{language === "zh" ? `${activity.name} 的内容即将推出。` : language === "ko" ? `${activity.name} 콘텐츠는 준비 중입니다.` : language === "es" ? `El contenido de ${activity.name} estará disponible próximamente.` : language === "fr" ? `Le contenu de ${activity.name} sera bientôt disponible.` : language === "de" ? `Inhalte zu ${activity.name} sind bald verfügbar.` : language === "it" ? `I contenuti di ${activity.name} saranno presto disponibili.` : `Contents for ${activity.name} are coming soon.`}</p>
+                <p className="text-gray-500">{language === "zh" ? `${activity.name} 的内容即将推出。` : language === "ko" ? `${activity.name} 콘텐츠는 준비 중입니다.` : language === "es" ? `El contenido de ${activity.name} estará disponible próximamente.` : language === "fr" ? `Le contenu de ${activity.name} sera bientôt disponible.` : language === "de" ? `Inhalte zu ${activity.name} sind bald verfügbar.` : language === "it" ? `I contenuti di ${activity.name} saranno presto disponibili.` : language === "pt" ? `Os conteúdos de ${activity.name} estarão disponíveis em breve.` : `Contents for ${activity.name} are coming soon.`}</p>
               </div>
             )
           ) : (
@@ -210,14 +210,14 @@ export function ActivityContentsClient({
                       )}
                       <div className="mt-3 sm:mt-4 flex items-center justify-between gap-2">
                         <span className="text-[10px] sm:text-xs font-bold text-gray-400 group-hover:text-black transition-colors">
-                          {language === "zh" ? "查看详情 →" : language === "ko" ? "자세히 보기 →" : language === "es" ? "Ver detalles →" : language === "fr" ? "Voir les détails →" : language === "de" ? "Details ansehen →" : language === "it" ? "Vedi i dettagli →" : "View Details →"}
+                          {language === "zh" ? "查看详情 →" : language === "ko" ? "자세히 보기 →" : language === "es" ? "Ver detalles →" : language === "fr" ? "Voir les détails →" : language === "de" ? "Details ansehen →" : language === "it" ? "Vedi i dettagli →" : language === "pt" ? "Ver detalhes →" : "View Details →"}
                         </span>
                         <Link
                           href={localize(href)}
                           onClick={(e) => e.stopPropagation()}
                           className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors"
                         >
-                          {language === "zh" ? "固定链接" : language === "ko" ? "고정 링크" : language === "es" ? "Enlace permanente" : language === "fr" ? "Lien permanent" : language === "de" ? "Permalink" : language === "it" ? "Link permanente" : "Permalink"}
+                          {language === "zh" ? "固定链接" : language === "ko" ? "고정 링크" : language === "es" ? "Enlace permanente" : language === "fr" ? "Lien permanent" : language === "de" ? "Permalink" : language === "it" ? "Link permanente" : language === "pt" ? "Link permanente" : "Permalink"}
                         </Link>
                       </div>
                     </div>

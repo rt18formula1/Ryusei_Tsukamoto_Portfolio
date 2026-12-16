@@ -20,7 +20,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   // The URL is the source of truth: /en/* is English, /zh/* is Simplified
   // Chinese, /ko/* is Korean, /ar/* is Arabic (RTL), /ru/* is Russian,
-  // /tr/* is Turkish,
+  // /tr/* is Turkish, /pl/* is Polish,
   // everything else is Japanese.
   // No localStorage preference
   // overrides the URL.

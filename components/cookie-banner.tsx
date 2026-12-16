@@ -223,6 +223,22 @@ const COPY = {
     notePrefix: "Bu ayarı her zaman değiştirebilirsiniz. Ayrıntılar için ",
     noteLink: "Gizlilik Politikası",
     noteSuffix: " sayfamıza bakın.",
+  }, pl: {
+    title: "O plikach cookie",
+    body: "Ta strona używa plików cookie, takich jak Google Analytics, do analizy ruchu i poprawy Twoich doświadczeń. Wyrażając zgodę, pozwalasz nam zapewnić jak najlepsze doświadczenia.",
+    accept: "Akceptuj wszystkie",
+    reject: "Odrzuć",
+    detail: "Szczegóły →",
+    detailTitle: "Ustawienia plików cookie",
+    back: "← Wstecz",
+    essential: "Niezbędne pliki cookie",
+    alwaysOn: "Zawsze włączone",
+    essentialBody: "Wymagane do podstawowych funkcji strony, takich jak utrzymanie zalogowania.",
+    analytics: "Analityczne pliki cookie",
+    analyticsBody: "Służą do zrozumienia ruchu i ulepszania usługi. Nie są zbierane żadne informacje identyfikujące osoby.",
+    notePrefix: "Możesz zmienić to ustawienie w każdej chwili. Zobacz naszą ",
+    noteLink: "Politykę prywatności",
+    noteSuffix: " aby uzyskać szczegółowe informacje.",
   }} as const;
 
 export function CookieBanner() {

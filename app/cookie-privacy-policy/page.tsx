@@ -1030,10 +1030,88 @@ const tr = {
   ],
 };
 
+const pl = {
+  lang: "pl" as const,
+  title: "Polityka prywatności i polityka plików cookie",
+  updated: "Ostatnia aktualizacja: 17 lipca 2026 r.",
+  intro: "rt18_formula1 („Strona”) dba o ochronę Twojej prywatności. Niniejsza polityka wyjaśnia, jak zbieramy, wykorzystujemy i zarządzamy informacjami podczas korzystania z tej Strony.",
+  tocTitle: "Spis treści",
+  switchLabel: "Polski",
+  backHome: "← Powrót do strony głównej",
+  contact: "Kontakt →",
+  sections: [
+    { id: "s1", title: "1. Informacje, które zbieramy", body: [
+      "Możemy zbierać następujące informacje:",
+      "● Dzienniki dostępu (adres IP, typ przeglądarki, odwiedzane strony, adres URL strony odsyłającej, informacje o urządzeniu): zbierane anonimowo za pośrednictwem Google Analytics.",
+      "● Formularze kontaktowe / zamówień: imię i nazwisko, adres e-mail oraz treść, którą przesyłasz.",
+      "● Zakupy w sklepie: imię i nazwisko odbiorcy, adres, adres e-mail i szczegóły zamówienia. Informacje o płatności są przetwarzane przez Stripe i nigdy nie są przechowywane na naszych serwerach.",
+      "● Pliki cookie i pamięć lokalna: służą do przechowywania preferencji językowych, zawartości koszyka i stanu zgody na pliki cookie.",
+    ]},
+    { id: "s2", title: "2. Jak wykorzystujemy Twoje informacje", body: [
+      "Zebrane informacje są wykorzystywane wyłącznie do:",
+      "● Świadczenia, utrzymywania i ulepszania usług",
+      "● Odpowiadania na zapytania i zamówienia",
+      "● Realizacji zamówień i organizowania dostawy",
+      "● Analizowania ruchu na stronie i ulepszania treści",
+      "● Wywiązywania się z obowiązków prawnych",
+    ]},
+    { id: "s3", title: "3. Pliki cookie", body: [
+      "Używamy plików cookie i pamięci lokalnej do:",
+      "● Google Analytics do analizy dostępu (zob. sekcja 4)",
+      "● Zapisywania preferencji językowych (japoński / angielski)",
+      "● Tymczasowego przechowywania zawartości koszyka",
+      "● Zarządzania banerem zgody na pliki cookie",
+      "Jeśli odmówisz w banerze zgody na pliki cookie, analityczne pliki cookie nie zostaną ustawione. Możesz także wyłączyć pliki cookie w ustawieniach przeglądarki, choć niektóre funkcje mogą nie działać prawidłowo.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Ta Strona korzysta z Google Analytics firmy Google LLC. Usługa zbiera dane anonimowo za pośrednictwem plików cookie i nie identyfikuje osób.",
+      "Dane są wysyłane na serwery Google i przetwarzane zgodnie z Polityką prywatności Google.",
+      "Aby zrezygnować: https://tools.google.com/dlpage/gaoptout",
+      "Polityka prywatności Google: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Udostępnianie osobom trzecim", body: [
+      "Nie udostępniamy Twoich danych osobowych, z wyjątkiem:",
+      "● Za Twoją wyraźną zgodą",
+      "● Gdy wymaga tego prawo",
+      "● Dostawcom usług niezbędnym do działania Strony (przewoźnikom, Stripe itp.).",
+      "Kluczowe usługi zewnętrzne: Supabase (baza danych i uwierzytelnianie) / Vercel (hosting) / Stripe (płatności) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Bezpieczeństwo", body: [
+      "Wdrażamy odpowiednie środki bezpieczeństwa w celu ochrony danych osobowych.",
+      "· Cała komunikacja odbywa się przez HTTPS (szyfrowanie TLS).",
+      "· Uwierzytelnianie jest zarządzane przez Supabase Auth.",
+      "· Informacje o płatności są przetwarzane przez Stripe i nigdy nie są przechowywane w naszej bazie danych.",
+      "Nie możemy jednak zagwarantować pełnego bezpieczeństwa w internecie.",
+    ]},
+    { id: "s7", title: "7. Linki zewnętrzne", body: [
+      "Ta Strona zawiera linki do Instagrama, X (Twittera), YouTube, TikToka, Tumblra, Bluesky, note, Threads, LINE, GitHuba i Suzuri.",
+      "Nie ponosimy odpowiedzialności za ich praktyki dotyczące prywatności. Zapoznaj się z polityką prywatności każdej usługi.",
+    ]},
+    { id: "s8", title: "8. Prywatność dzieci", body: [
+      "Nie zbieramy świadomie danych osobowych dzieci poniżej 13 lat. Jeśli dowiemy się, że dziecko poniżej 13 lat przesłało informacje za pośrednictwem naszych formularzy, niezwłocznie je usuniemy.",
+    ]},
+    { id: "s9", title: "9. Twoje prawa", body: [
+      "Możesz poprosić o:",
+      "● Dostęp i potwierdzenie",
+      "● Sprostowanie, uzupełnienie lub usunięcie",
+      "● Zawieszenie wykorzystywania lub wymazanie",
+      "Skontaktuj się z nami za pośrednictwem formularza kontaktowego. Odpowiemy po zweryfikowaniu Twojej tożsamości.",
+    ]},
+    { id: "s10", title: "10. Kontakt", body: [
+      "W przypadku pytań lub wniosków dotyczących Twoich danych osobowych skorzystaj z formularza kontaktowego na Stronie lub napisz na contact@meteora-cs.com.",
+      "Odpowiemy po zweryfikowaniu Twojej tożsamości, z wyjątkiem sytuacji wymaganych prawem.",
+    ]},
+    { id: "s11", title: "11. Zmiany niniejszej polityki", body: [
+      "Niniejsza polityka może być w razie potrzeby aktualizowana. Istotne zmiany będą ogłaszane na tej stronie.",
+      "Najnowsza wersja jest zawsze dostępna na tej stronie.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es, fr, de, it, pt, nl, ar, ru, tr }[lang];
+  const c = { ja, en, zh, ko, es, fr, de, it, pt, nl, ar, ru, tr, pl }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

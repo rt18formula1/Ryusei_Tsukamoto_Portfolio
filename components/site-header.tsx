@@ -24,9 +24,9 @@ export function SiteHeader() {
     { href: "/disciplines/musician",      label: "Musician" },
     { href: "/disciplines/blogger",       label: "Blogger" },
     { href: "/disciplines/investor",      label: "Investor" },
-    { href: "/portfolio",                 label: tr(language, "ポートフォリオ全一覧", "All Portfolio", "全部作品", "포트폴리오 전체 목록", "Todo el portafolio", "Tout le portfolio", "Gesamtes Portfolio", "Portfolio completo", "Portfólio completo", "Volledig portfolio", "معرض الأعمال كاملًا", "Всё портфолио", "Tüm Portföy") },
-    { href: "/profile",                   label: tr(language, "プロフィール", "Profile", "个人简介", "프로필", "Perfil", "Profil", "Profil", "Profilo", "Perfil", "Profiel", "الملف الشخصي", "Профиль", "Profil") },
-    { href: "/links",                     label: tr(language, "リンク一覧", "Links", "链接列表", "링크 목록", "Enlaces", "Liens", "Links", "Link", "Links", "Links", "الروابط", "Ссылки", "Bağlantılar") },
+    { href: "/portfolio",                 label: tr(language, "ポートフォリオ全一覧", "All Portfolio", "全部作品", "포트폴리오 전체 목록", "Todo el portafolio", "Tout le portfolio", "Gesamtes Portfolio", "Portfolio completo", "Portfólio completo", "Volledig portfolio", "معرض الأعمال كاملًا", "Всё портфолио", "Tüm Portföy", "Całe portfolio") },
+    { href: "/profile",                   label: tr(language, "プロフィール", "Profile", "个人简介", "프로필", "Perfil", "Profil", "Profil", "Profilo", "Perfil", "Profiel", "الملف الشخصي", "Профиль", "Profil", "Profil") },
+    { href: "/links",                     label: tr(language, "リンク一覧", "Links", "链接列表", "링크 목록", "Enlaces", "Liens", "Links", "Link", "Links", "Links", "الروابط", "Ссылки", "Bağlantılar", "Linki") },
   ];
 
   return (
@@ -63,7 +63,7 @@ export function SiteHeader() {
             Investor
           </Link>
           <Link href={localize("/portfolio")} className="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black transition-colors border-s border-black/10 ps-6">
-            {language === "zh" ? "全部作品 →" : language === "ko" ? "전체 작품 →" : language === "es" ? "Todas las obras →" : language === "fr" ? "Toutes les œuvres →" : language === "de" ? "Alle Werke →" : language === "it" ? "Tutte le opere →" : language === "pt" ? "Todas as obras →" : language === "nl" ? "Alle werken →" : language === "ar" ? "جميع الأعمال ←" : language === "ru" ? "Все работы →"  : language === "tr" ? "Tüm çalışmalar →": "All Works →"}
+            {language === "zh" ? "全部作品 →" : language === "ko" ? "전체 작품 →" : language === "es" ? "Todas las obras →" : language === "fr" ? "Toutes les œuvres →" : language === "de" ? "Alle Werke →" : language === "it" ? "Tutte le opere →" : language === "pt" ? "Todas as obras →" : language === "nl" ? "Alle werken →" : language === "ar" ? "جميع الأعمال ←" : language === "ru" ? "Все работы →"  : language === "tr" ? "Tüm çalışmalar →" : language === "pl" ? "Wszystkie prace →": "All Works →"}
           </Link>
         </nav>
 

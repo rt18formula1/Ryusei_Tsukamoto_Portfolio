@@ -479,10 +479,89 @@ const fr = {
   ],
 };
 
+const de = {
+  lang: "de" as const,
+  title: "Datenschutzerklärung / Cookie-Richtlinie",
+  updated: "Zuletzt aktualisiert: 17. Juli 2026",
+  intro: "rt18_formula1 (im Folgenden „diese Website“) respektiert die Privatsphäre der Nutzer und bemüht sich um einen angemessenen Umgang mit personenbezogenen Informationen. Diese Richtlinie erklärt, wie diese Website Informationen erhebt, nutzt und verwaltet.",
+  tocTitle: "Inhaltsverzeichnis",
+  switchLabel: "Deutsch",
+  backHome: "← Zurück zur Startseite",
+  contact: "Kontakt →",
+  sections: [
+    { id: "s1", title: "1. Erhobene Informationen", body: [
+      "Diese Website kann die folgenden Informationen erheben:",
+      "● Zugriffsprotokolle (IP-Adresse, Browsertyp, besuchte Seiten, Referrer-URL und Geräteinformationen): werden über Google Analytics anonymisiert erhoben, ohne personenidentifizierende Informationen.",
+      "● Kontakt- und Auftragsanfrageformulare: Name, E-Mail-Adresse und der über das Formular gesendete Inhalt.",
+      "● Bei Nutzung des Shops: Name und Adresse für die Lieferung, E-Mail-Adresse und Bestelldetails. Zahlungsinformationen (wie Kreditkartennummern) werden sicher von Stripe verarbeitet und nicht auf den Servern dieser Website gespeichert.",
+      "● Cookies und lokaler Speicher: werden unter anderem zum Speichern von Spracheinstellungen, Warenkorbinhalt und Cookie-Einwilligungsstatus verwendet.",
+    ]},
+    { id: "s2", title: "2. Zweck der Informationsnutzung", body: [
+      "Die erhobenen Informationen werden nur für die folgenden Zwecke verwendet:",
+      "● Bereitstellung, Verbesserung und Personalisierung der Dienste",
+      "● Beantwortung von Anfragen und Aufträgen",
+      "● Bearbeitung von Bestellungen und Organisation der Lieferung",
+      "● Analyse des Website-Traffics und Verbesserung der Inhalte",
+      "● Einhaltung gesetzlicher Pflichten",
+    ]},
+    { id: "s3", title: "3. Über Cookies", body: [
+      "Diese Website verwendet Cookies und lokalen Speicher für die folgenden Zwecke:",
+      "● Zugriffsanalyse über Google Analytics (siehe Abschnitt 4)",
+      "● Speicherung der Spracheinstellungen (Japanisch / Englisch / vereinfachtes Chinesisch / Koreanisch / Spanisch / Französisch / Deutsch)",
+      "● Vorübergehende Speicherung der Warenkorbinformationen",
+      "● Verwaltung der Anzeige des Cookie-Einwilligungsbanners",
+      "Wenn Sie im beim ersten Besuch angezeigten Cookie-Einwilligungsbanner „Ablehnen“ wählen, werden keine Analyse-Cookies gesetzt. Sie können Cookies auch in den Browsereinstellungen deaktivieren, einige Funktionen funktionieren dann jedoch möglicherweise nicht korrekt.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Diese Website nutzt Google Analytics, bereitgestellt von Google LLC. Google Analytics verwendet Cookies, um Zugriffsdaten zu erheben, erhebt jedoch keine personenidentifizierenden Informationen.",
+      "Die erhobenen Daten werden an die Server von Google gesendet, dort gespeichert und gemäß der Datenschutzerklärung von Google behandelt.",
+      "Um die Datenerhebung abzulehnen, nutzen Sie das Browser-Add-on zur Deaktivierung von Google Analytics (https://tools.google.com/dlpage/gaoptout).",
+      "Datenschutzerklärung von Google: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Weitergabe von Informationen an Dritte", body: [
+      "Diese Website gibt personenbezogene Informationen der Nutzer nicht an Dritte weiter, außer in den folgenden Fällen:",
+      "● Wenn der Nutzer selbst seine Einwilligung gegeben hat",
+      "● Wenn die Offenlegung gesetzlich erforderlich ist",
+      "● Weitergabe an Dienstleister, die für die Bereitstellung des Dienstes erforderlich sind (Lieferunternehmen, Zahlungsdienste wie Stripe usw.). Diese Unternehmen dürfen die personenbezogenen Informationen dieser Website nicht für andere als die vorgesehenen Zwecke verwenden.",
+      "Wichtigste derzeit von dieser Website genutzte Drittanbieter-Dienste:",
+      "  · Supabase (Datenbank und Authentifizierung) / Vercel (Hosting) / Stripe (Zahlungen) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Sicherheit", body: [
+      "Diese Website setzt angemessene technische und organisatorische Sicherheitsmaßnahmen ein, um unbefugten Zugriff, Verlust, Zerstörung, Veränderung und Weitergabe personenbezogener Informationen zu verhindern.",
+      "· Alle Kommunikation ist durch HTTPS (TLS-Verschlüsselung) geschützt.",
+      "· Die Authentifizierung wird von Supabase Auth verwaltet.",
+      "· Zahlungsinformationen werden von Stripe verarbeitet und niemals in der Datenbank dieser Website gespeichert.",
+      "Wir können jedoch die absolute Sicherheit der Informationsübertragung über das Internet nicht garantieren.",
+    ]},
+    { id: "s7", title: "7. Externe Links", body: [
+      "Diese Website enthält Links zu externen Diensten wie Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub und Suzuri.",
+      "Diese Website ist nicht für den Umgang mit personenbezogenen Informationen bei diesen Diensten verantwortlich. Bitte prüfen Sie die Datenschutzerklärung jedes Dienstes.",
+    ]},
+    { id: "s8", title: "8. Privatsphäre von Minderjährigen", body: [
+      "Diese Website erhebt nicht absichtlich personenbezogene Informationen von Kindern unter 13 Jahren. Wenn ein Kind unter 13 Jahren über das Kontaktformular personenbezogene Informationen sendet, löschen wir diese nach Prüfung umgehend.",
+    ]},
+    { id: "s9", title: "9. Rechte der Nutzer", body: [
+      "Sie können die folgenden Rechte in Bezug auf die personenbezogenen Informationen ausüben, die Sie dieser Website bereitgestellt haben:",
+      "● Antrag auf Offenlegung und Bestätigung",
+      "● Antrag auf Korrektur, Ergänzung oder Löschung",
+      "● Antrag auf Aussetzung der Nutzung oder Löschung",
+      "Stellen Sie Ihren Antrag über das Kontaktformular der Website. Wir antworten nach Identitätsprüfung im gesetzlichen Rahmen.",
+    ]},
+    { id: "s10", title: "10. Kontakt", body: [
+      "Bei Fragen zu dieser Richtlinie oder Anträgen auf Offenlegung, Korrektur oder Löschung personenbezogener Informationen kontaktieren Sie uns über das Kontaktformular der Website oder unter contact@meteora-cs.com.",
+      "Sofern keine gesetzliche Pflicht entgegensteht, antworten wir nach Identitätsprüfung.",
+    ]},
+    { id: "s11", title: "11. Änderungen dieser Richtlinie", body: [
+      "Diese Richtlinie kann bei Bedarf überarbeitet werden. Wichtige Änderungen werden auf dieser Seite bekannt gegeben.",
+      "Die aktuellste Datenschutzerklärung wird immer auf dieser Seite veröffentlicht.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es, fr }[lang];
+  const c = { ja, en, zh, ko, es, fr, de }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

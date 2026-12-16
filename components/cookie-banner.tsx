@@ -110,6 +110,23 @@ const COPY = {
     noteLink: "Politique de confidentialité",
     noteSuffix: " pour plus de détails.",
   },
+  de: {
+    title: "Über Cookies",
+    body: "Diese Website nutzt Cookies wie Google Analytics, um den Traffic zu analysieren und Ihr Erlebnis zu verbessern. Mit Ihrer Einwilligung können wir Ihnen das bestmögliche Erlebnis bieten.",
+    accept: "Alle akzeptieren",
+    reject: "Ablehnen",
+    detail: "Details →",
+    detailTitle: "Cookie-Einstellungen",
+    back: "← Zurück",
+    essential: "Essenzielle Cookies",
+    alwaysOn: "Immer aktiv",
+    essentialBody: "Erforderlich für grundlegende Website-Funktionen, etwa um Ihre Anmeldung aufrechtzuerhalten.",
+    analytics: "Analyse-Cookies",
+    analyticsBody: "Werden verwendet, um den Traffic zu verstehen und den Service zu verbessern. Es werden keine personenidentifizierenden Informationen erhoben.",
+    notePrefix: "Sie können diese Einstellung jederzeit ändern. Siehe unsere ",
+    noteLink: "Datenschutzerklärung",
+    noteSuffix: " für weitere Details.",
+  }
 } as const;
 
 export function CookieBanner() {

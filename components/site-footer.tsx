@@ -37,6 +37,11 @@ export function SiteFooter() {
       contact: "Contact : ",
       explore: "Explorer", activities: "Activités", more: "Plus", privacy: "Confidentialité",
     },
+    de: {
+      description: "Ein Portfolio, das Formula 1, Fotografie, Musik, Illustration und Webentwicklung umfasst.",
+      contact: "Kontakt: ",
+      explore: "Entdecken", activities: "Aktivitäten", more: "Mehr", privacy: "Datenschutz",
+    }
   }[language];
   return (
     <footer className="border-t border-black/10 bg-white px-5 py-12 sm:px-8 sm:py-16">
@@ -94,8 +99,15 @@ const FR_LABELS: Record<string, string> = {
   "F1 Database": "Base de données F1", Shop: "Boutique", "QR Card": "Carte QR",
 };
 
+const DE_LABELS: Record<string, string> = {
+  "Portfolio Map": "Portfolio Map", Profile: "Profil", Links: "Links", Portfolio: "Portfolio",
+  Developer: "Entwickler", Illustrator: "Illustrator", Photographer: "Fotograf", Musician: "Musiker",
+  Blogger: "Blogger", Investor: "Investor", News: "Neuigkeiten", Calendar: "Kalender",
+  "F1 Database": "F1-Datenbank", Shop: "Shop", "QR Card": "QR-Karte",
+};
+
 function FooterColumn({ title, links }: { title: string; links: Array<[string, string]> }) {
   const { language, localize } = useLanguage();
-  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : language === "es" ? ES_LABELS[text] ?? text : language === "fr" ? FR_LABELS[text] ?? text : text);
+  const label = (text: string) => (language === "zh" ? ZH_LABELS[text] ?? text : language === "ko" ? KO_LABELS[text] ?? text : language === "es" ? ES_LABELS[text] ?? text : language === "fr" ? FR_LABELS[text] ?? text : language === "de" ? DE_LABELS[text] ?? text : text);
   return <div><p className="text-[10px] font-black uppercase tracking-[0.22em] text-black/35">{title}</p><nav className="mt-4 flex flex-col items-start gap-2.5" aria-label={title}>{links.map(([labelText, href]) => <Link key={href} href={localize(href)} className="text-xs font-medium text-black/65 transition hover:text-blue-600">{label(labelText)}</Link>)}</nav></div>;
 }

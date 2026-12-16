@@ -128,6 +128,26 @@ const t = {
     sending: "Envoi en cours...",
     errCredentials: "Adresse e-mail ou mot de passe incorrect.",
   },
+  de: {
+    back: "Zurück zum Shop",
+    title: "Anmelden",
+    sub: "Melden Sie sich bei Ihrem Konto an",
+    email: "E-Mail-Adresse",
+    password: "Passwort",
+    forgot: "Passwort vergessen?",
+    signIn: "Anmelden",
+    signingIn: "Anmeldung läuft...",
+    noAccount: "Noch kein Konto?",
+    createOne: "Eines erstellen",
+    resetTitle: "Passwort zurücksetzen",
+    resetSub: "Geben Sie Ihre E-Mail-Adresse ein, um einen Link zum Zurücksetzen zu erhalten",
+    backToLogin: "Zurück zur Anmeldung",
+    resetSent: "Link zum Zurücksetzen gesendet!",
+    checkInbox: "Prüfen Sie Ihr Postfach.",
+    send: "Link zum Zurücksetzen senden",
+    sending: "Wird gesendet...",
+    errCredentials: "E-Mail-Adresse oder Passwort falsch.",
+  }
 };
 
 function LoginForm() {

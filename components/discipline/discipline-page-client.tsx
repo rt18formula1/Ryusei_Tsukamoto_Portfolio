@@ -23,7 +23,7 @@ export function DisciplinePageClient({ disciplineId }: DisciplinePageClientProps
   if (!discipline) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
-        <p className="text-gray-500">{language === "zh" ? "未找到该领域" : language === "ko" ? "분야를 찾을 수 없습니다" : language === "es" ? "Disciplina no encontrada" : language === "fr" ? "Discipline introuvable" : "Discipline not found"}</p>
+        <p className="text-gray-500">{language === "zh" ? "未找到该领域" : language === "ko" ? "분야를 찾을 수 없습니다" : language === "es" ? "Disciplina no encontrada" : language === "fr" ? "Discipline introuvable" : language === "de" ? "Disziplin nicht gefunden" : "Discipline not found"}</p>
       </div>
     );
   }
@@ -69,7 +69,7 @@ export function DisciplinePageClient({ disciplineId }: DisciplinePageClientProps
 
       <div className="container mx-auto px-4 sm:px-6 py-8 md:py-12 max-w-6xl">
         <div className="text-center py-20">
-          <p className="text-gray-500">{language === "zh" ? `${discipline.name} 内容即将推出。` : language === "ko" ? `${discipline.name} 콘텐츠는 준비 중입니다.` : language === "es" ? `El contenido de ${discipline.name} estará disponible próximamente.` : language === "fr" ? `Le contenu de ${discipline.name} sera bientôt disponible.` : `${discipline.name} content is coming soon.`}</p>
+          <p className="text-gray-500">{language === "zh" ? `${discipline.name} 内容即将推出。` : language === "ko" ? `${discipline.name} 콘텐츠는 준비 중입니다.` : language === "es" ? `El contenido de ${discipline.name} estará disponible próximamente.` : language === "fr" ? `Le contenu de ${discipline.name} sera bientôt disponible.` : language === "de" ? `Inhalte zu ${discipline.name} sind bald verfügbar.` : `${discipline.name} content is coming soon.`}</p>
         </div>
       </div>
       <SiteFooter />

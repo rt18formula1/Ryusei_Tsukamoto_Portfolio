@@ -716,10 +716,89 @@ const pt = {
   ],
 };
 
+const nl = {
+  lang: "nl" as const,
+  title: "Privacybeleid / Cookiebeleid",
+  updated: "Laatst bijgewerkt: 17 juli 2026",
+  intro: "rt18_formula1 (hierna “deze website”) respecteert de privacy van gebruikers en zet zich in voor een zorgvuldige omgang met persoonsgegevens. Dit beleid legt uit hoe deze website informatie verzamelt, gebruikt en beheert.",
+  tocTitle: "Inhoudsopgave",
+  switchLabel: "Nederlands",
+  backHome: "← Terug naar home",
+  contact: "Contact →",
+  sections: [
+    { id: "s1", title: "1. Verzamelde informatie", body: [
+      "Deze website kan de volgende informatie verzamelen:",
+      "● Toegangslogboeken (IP-adres, browsertype, bezochte pagina's, verwijzende URL en apparaatinformatie): geanonimiseerd verzameld door Google Analytics, zonder informatie die personen identificeert.",
+      "● Contact- en opdrachtformulieren: naam, e-mailadres en de inhoud die via het formulier is verzonden.",
+      "● Bij gebruik van de winkel: naam en adres voor levering, e-mailadres en bestelgegevens. Betalingsinformatie (zoals creditcardnummers) wordt veilig verwerkt door Stripe en niet opgeslagen op de servers van deze website.",
+      "● Cookies en lokale opslag: onder meer gebruikt om taalinstellingen, inhoud van de winkelwagen en de status van cookietoestemming te bewaren.",
+    ]},
+    { id: "s2", title: "2. Doel van het gebruik van informatie", body: [
+      "De verzamelde informatie wordt alleen voor de volgende doeleinden gebruikt:",
+      "● Levering, verbetering en personalisatie van diensten",
+      "● Beantwoorden van vragen en opdrachten",
+      "● Verwerking van bestellingen en organisatie van levering",
+      "● Analyse van websiteverkeer en verbetering van inhoud",
+      "● Nakoming van wettelijke verplichtingen",
+    ]},
+    { id: "s3", title: "3. Cookies", body: [
+      "Deze website gebruikt cookies en lokale opslag voor de volgende doeleinden:",
+      "● Toegangsanalyse door Google Analytics (zie sectie 4)",
+      "● Bewaren van taalinstellingen (Japans / Engels / vereenvoudigd Chinees / Koreaans / Spaans / Frans / Duits / Italiaans / Portugees / Nederlands)",
+      "● Tijdelijke opslag van winkelwageninformatie",
+      "● Beheer van de weergave van de cookietoestemmingsbanner",
+      "Als je “Weigeren” kiest in de cookietoestemmingsbanner die bij het eerste bezoek wordt getoond, worden er geen analytische cookies geplaatst. Je kunt cookies ook uitschakelen in je browserinstellingen, maar sommige functies werken dan mogelijk niet correct.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Deze website gebruikt Google Analytics, aangeboden door Google LLC. Google Analytics gebruikt cookies om toegangsgegevens te verzamelen, maar verzamelt geen informatie die personen identificeert.",
+      "De verzamelde gegevens worden naar de servers van Google gestuurd, waar ze worden opgeslagen en behandeld volgens het privacybeleid van Google.",
+      "Gebruik de browseradd-on voor het uitschakelen van Google Analytics (https://tools.google.com/dlpage/gaoptout) om gegevensverzameling te weigeren.",
+      "Privacybeleid van Google: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Delen van informatie met derden", body: [
+      "Deze website deelt persoonsgegevens van gebruikers niet met derden, behalve in de volgende gevallen:",
+      "● Wanneer de gebruiker zelf toestemming heeft gegeven",
+      "● Wanneer openbaarmaking wettelijk vereist is",
+      "● Delen met dienstverleners die nodig zijn voor het leveren van de dienst (bezorgbedrijven, betaaldiensten zoals Stripe, enz.). Deze bedrijven mogen de persoonsgegevens van deze website niet voor andere doeleinden gebruiken dan voorzien.",
+      "Belangrijkste diensten van derden die deze website momenteel gebruikt:",
+      "  · Supabase (database en authenticatie) / Vercel (hosting) / Stripe (betalingen) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Beveiliging", body: [
+      "Deze website neemt passende technische en organisatorische beveiligingsmaatregelen om ongeautoriseerde toegang, verlies, vernietiging, wijziging en openbaarmaking van persoonsgegevens te voorkomen.",
+      "· Alle communicatie wordt beschermd door HTTPS (TLS-versleuteling).",
+      "· Authenticatie wordt beheerd door Supabase Auth.",
+      "· Betalingsinformatie wordt verwerkt door Stripe en nooit opgeslagen in de database van deze website.",
+      "We kunnen de absolute veiligheid van informatieoverdracht via internet echter niet garanderen.",
+    ]},
+    { id: "s7", title: "7. Externe links", body: [
+      "Deze website bevat links naar externe diensten zoals Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub en Suzuri.",
+      "Deze website is niet verantwoordelijk voor de omgang met persoonsgegevens bij die diensten. Raadpleeg het privacybeleid van elke dienst.",
+    ]},
+    { id: "s8", title: "8. Privacy van minderjarigen", body: [
+      "Deze website verzamelt niet bewust persoonsgegevens van kinderen jonger dan 13 jaar. Als een kind jonger dan 13 jaar persoonsgegevens verzendt via het contactformulier, verwijderen we deze onmiddellijk na verificatie.",
+    ]},
+    { id: "s9", title: "9. Rechten van gebruikers", body: [
+      "Je kunt de volgende rechten uitoefenen met betrekking tot de persoonsgegevens die je aan deze website hebt verstrekt:",
+      "● Verzoek tot openbaarmaking en bevestiging",
+      "● Verzoek tot correctie, aanvulling of verwijdering",
+      "● Verzoek tot stopzetting van gebruik of verwijdering",
+      "Stuur je verzoek via het contactformulier van de website. We reageren na identiteitsverificatie, binnen de grenzen van de wet.",
+    ]},
+    { id: "s10", title: "10. Contact", body: [
+      "Neem voor vragen over dit beleid of verzoeken tot openbaarmaking, correctie of verwijdering van persoonsgegevens contact met ons op via het contactformulier van de website of per e-mail op contact@meteora-cs.com.",
+      "Tenzij wettelijke verplichtingen anders bepalen, reageren we na identiteitsverificatie.",
+    ]},
+    { id: "s11", title: "11. Wijzigingen in dit beleid", body: [
+      "Dit beleid kan indien nodig worden herzien. Belangrijke wijzigingen worden op deze pagina aangekondigd.",
+      "Het meest recente privacybeleid wordt altijd op deze pagina gepubliceerd.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es, fr, de, it, pt }[lang];
+  const c = { ja, en, zh, ko, es, fr, de, it, pt, nl }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

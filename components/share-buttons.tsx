@@ -44,7 +44,7 @@ export function ShareButtons({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-8 border-y border-black/5">
-      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-2">{language === "zh" ? "分享" : language === "ko" ? "공유" : language === "es" ? "Compartir" : language === "fr" ? "Partager" : language === "de" ? "Teilen" : language === "it" ? "Condividi" : language === "pt" ? "Compartilhar" : "Share"}</span>
+      <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 mr-2">{language === "zh" ? "分享" : language === "ko" ? "공유" : language === "es" ? "Compartir" : language === "fr" ? "Partager" : language === "de" ? "Teilen" : language === "it" ? "Condividi" : language === "pt" ? "Compartilhar" : language === "nl" ? "Delen" : "Share"}</span>
       
       {/* X (Twitter) */}
       <a
@@ -57,7 +57,7 @@ export function ShareButtons({ title }: { title: string }) {
         X
       </a>
 
-      {/* {language === "zh" ? "复制链接" : language === "ko" ? "링크 복사" : language === "es" ? "Copiar enlace" : language === "fr" ? "Copier le lien" : language === "de" ? "Link kopieren" : language === "it" ? "Copia il link" : language === "pt" ? "Copiar o link" : "Copy Link"} */}
+      {/* {language === "zh" ? "复制链接" : language === "ko" ? "링크 복사" : language === "es" ? "Copiar enlace" : language === "fr" ? "Copier le lien" : language === "de" ? "Link kopieren" : language === "it" ? "Copia il link" : language === "pt" ? "Copiar o link" : language === "nl" ? "Link kopiëren" : "Copy Link"} */}
       <button
         onClick={handleCopyLink}
         className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all ${
@@ -69,12 +69,12 @@ export function ShareButtons({ title }: { title: string }) {
         {copied ? (
           <>
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current stroke-[3]"><path d="M5 13l4 4L19 7"/></svg>
-            {language === "zh" ? "已复制！" : language === "ko" ? "복사했습니다!" : language === "es" ? "¡Copiado!" : language === "fr" ? "Copié !" : language === "de" ? "Kopiert!" : language === "it" ? "Copiato!" : language === "pt" ? "Copiado!" : "Copied!"}
+            {language === "zh" ? "已复制！" : language === "ko" ? "복사했습니다!" : language === "es" ? "¡Copiado!" : language === "fr" ? "Copié !" : language === "de" ? "Kopiert!" : language === "it" ? "Copiato!" : language === "pt" ? "Copiado!" : language === "nl" ? "Gekopieerd!" : "Copied!"}
           </>
         ) : (
           <>
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current stroke-2"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-            {language === "zh" ? "复制链接" : language === "ko" ? "링크 복사" : language === "es" ? "Copiar enlace" : language === "fr" ? "Copier le lien" : language === "de" ? "Link kopieren" : language === "it" ? "Copia il link" : language === "pt" ? "Copiar o link" : "Copy Link"}
+            {language === "zh" ? "复制链接" : language === "ko" ? "링크 복사" : language === "es" ? "Copiar enlace" : language === "fr" ? "Copier le lien" : language === "de" ? "Link kopieren" : language === "it" ? "Copia il link" : language === "pt" ? "Copiar o link" : language === "nl" ? "Link kopiëren" : "Copy Link"}
           </>
         )}
       </button>

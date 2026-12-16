@@ -159,7 +159,23 @@ const COPY = {
     noteLink: "Política de privacidade",
     noteSuffix: " para mais detalhes.",
   }
-} as const;
+, nl: {
+    title: "Over cookies",
+    body: "Deze website gebruikt cookies, zoals die van Google Analytics, om verkeer te analyseren en je ervaring te verbeteren. Met je toestemming kunnen we de best mogelijke ervaring bieden.",
+    accept: "Alles accepteren",
+    reject: "Weigeren",
+    detail: "Details →",
+    detailTitle: "Cookie-instellingen",
+    back: "← Terug",
+    essential: "Essentiële cookies",
+    alwaysOn: "Altijd actief",
+    essentialBody: "Noodzakelijk voor basisfuncties van de website, zoals ingelogd blijven.",
+    analytics: "Analytische cookies",
+    analyticsBody: "Worden gebruikt om verkeer te begrijpen en de dienst te verbeteren. Er wordt geen informatie verzameld die personen identificeert.",
+    notePrefix: "Je kunt deze instelling op elk moment wijzigen. Zie ons ",
+    noteLink: "Privacybeleid",
+    noteSuffix: " voor meer details.",
+  }} as const;
 
 export function CookieBanner() {
   const { language, localize } = useLanguage();

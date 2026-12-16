@@ -195,7 +195,27 @@ const t = {
     backToShop: "Voltar à loja",
     newRequest: "Enviar outra encomenda",
   }
-};
+, nl: {
+    back: "Terug naar winkel",
+    title: "Illustratieopdracht",
+    subtitle: "Originele F1-illustraties op maat",
+    howTitle: "Hoe het werkt",
+    steps: ["Aanvraag","Beoordeling","Offerte","Goedkeuring","Overeenkomst","Productie","Controle","Betaling","Levering"],
+    loginPrompt: "Log in om een opdrachtverzoek te versturen.",
+    loginBtn: "Log in om verder te gaan",
+    detailLabel: "Details van de opdracht *",
+    detailPlaceholder: "Beschrijf je opdracht: coureur, race, stijl, enz.",
+    budgetLabel: "Budget (JPY)",
+    budgetNote: "optioneel",
+    budgetPlaceholder: "bijv. 5000",
+    submit: "Verzoek versturen",
+    submitting: "Versturen...",
+    successTitle: "Verzoek verzonden!",
+    successBody: "Bedankt voor je opdrachtverzoek. We beoordelen het en reageren binnen enkele dagen.",
+    mypage: "Mijn pagina bekijken",
+    backToShop: "Terug naar winkel",
+    newRequest: "Nog een opdracht versturen",
+  }};
 
 export default function CommissionPage() {
   const router = useRouter();
@@ -223,7 +243,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor", "Veuillez décrire votre commande", "Bitte beschreiben Sie Ihren Auftrag", "Descrivi la tua commissione", "Descreva o seu pedido")); return; }
+    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor", "Veuillez décrire votre commande", "Bitte beschreiben Sie Ihren Auftrag", "Descrivi la tua commissione", "Descreva o seu pedido", "Beschrijf je aanvraag")); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

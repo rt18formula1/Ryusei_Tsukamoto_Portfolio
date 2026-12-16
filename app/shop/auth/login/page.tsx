@@ -186,7 +186,26 @@ const t = {
     sending: "Enviando...",
     errCredentials: "E-mail ou senha incorretos.",
   }
-};
+, nl: {
+    back: "Terug naar winkel",
+    title: "Inloggen",
+    sub: "Log in op je account",
+    email: "E-mailadres",
+    password: "Wachtwoord",
+    forgot: "Wachtwoord vergeten?",
+    signIn: "Inloggen",
+    signingIn: "Inloggen...",
+    noAccount: "Nog geen account?",
+    createOne: "Maak er een aan",
+    resetTitle: "Wachtwoord opnieuw instellen",
+    resetSub: "Voer je e-mailadres in om een resetlink te ontvangen",
+    backToLogin: "Terug naar inloggen",
+    resetSent: "Resetlink verzonden!",
+    checkInbox: "Controleer je inbox.",
+    send: "Resetlink versturen",
+    sending: "Versturen...",
+    errCredentials: "Onjuist e-mailadres of wachtwoord.",
+  }};
 
 function LoginForm() {
   const router = useRouter();

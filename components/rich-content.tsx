@@ -31,7 +31,7 @@ function PortfolioEmbed({ item }: { item: DbPortfolio }) {
         </div>
         <div className="p-4">
           <h4 className="font-bold text-sm">{title}</h4>
-          <p className="text-xs text-blue-500 mt-2 font-bold">{language === "zh" ? "查看作品 →" : language === "ko" ? "작품 보기 →" : language === "es" ? "Ver obra →" : language === "fr" ? "Voir l'œuvre →" : language === "de" ? "Werk ansehen →" : language === "it" ? "Vedi l'opera →" : language === "pt" ? "Ver a obra →" : "View Artwork →"}</p>
+          <p className="text-xs text-blue-500 mt-2 font-bold">{language === "zh" ? "查看作品 →" : language === "ko" ? "작품 보기 →" : language === "es" ? "Ver obra →" : language === "fr" ? "Voir l'œuvre →" : language === "de" ? "Werk ansehen →" : language === "it" ? "Vedi l'opera →" : language === "pt" ? "Ver a obra →" : language === "nl" ? "Bekijk het werk →" : "View Artwork →"}</p>
         </div>
       </Link>
     </div>

@@ -703,6 +703,55 @@ const t = {
     errShort: "Hasło musi mieć co najmniej 8 znaków",
     errDuplicate: "Ten adres e-mail jest już zarejestrowany. Zaloguj się zamiast tego.",
     prefixAt: "@",
+  }, sv: {
+    alreadyHave: "Har du redan ett konto? Logga in",
+    title: "Skapa konto",
+    steps: {
+      account: "Kontoinformation",
+      profile: "Profil",
+      address: "Adress",
+      agree: "Integritetspolicy",
+    },
+    email: "E-postadress",
+    password: "Lösenord",
+    passwordNote: "Minst 8 tecken",
+    passwordConfirm: "Bekräfta lösenord",
+    passwordConfirmNote: "bekräfta lösenordet",
+    next: "Nästa",
+    back: "Tillbaka",
+    lastName: "Efternamn",
+    firstName: "Förnamn",
+    userId: "Användar-ID",
+    userIdNote: "Valfritt. Om fältet lämnas tomt tilldelas ett anonymt ID. Det kan ändras senare.",
+    postalCode: "Postnummer",
+    prefecture: "Prefektur",
+    city: "Stad / ort",
+    address1: "Adressrad 1",
+    address2: "Adressrad 2",
+    address2Note: "valfritt",
+    country: "Land",
+    search: "Sök",
+    skip: "Hoppa över (endast digitala produkter)",
+    privacyTitle: "Integritetspolicy / Villkor",
+    privacyBody: [
+      "Den här butiken samlar in dina personuppgifter (namn, e-postadress, adress) för att behandla beställningar och leverera produkter.",
+      "Dina uppgifter delas inte med tredje part, utom när det är nödvändigt för att fullfölja beställningen.",
+      "Dina uppgifter lagras säkert och du kan när som helst begära att de raderas genom att kontakta oss.",
+      "Genom att skapa ett konto godkänner du att få e-post med orderbekräftelser och fraktaviseringar.",
+      "Alla köp är slutgiltiga, såvida inte produkten är defekt eller inte stämmer med beskrivningen.",
+      "För digitala produkter är återbetalning inte möjlig efter att innehållet har levererats.",
+      "För fysiska produkter, kontakta oss inom 7 dagar efter mottagandet om det uppstår ett problem.",
+    ],
+    agreeCheck: "Jag har läst och godkänner integritetspolicyn och villkoren.",
+    createAccount: "Skapa konto",
+    creating: "Skapar konto...",
+    doneTitle: "Kontrollera din e-postinkorg",
+    doneBody1: "Vi har skickat en bekräftelselänk till",
+    backToShop: "Tillbaka till butiken",
+    errMismatch: "Lösenorden stämmer inte överens",
+    errShort: "Lösenordet måste vara minst 8 tecken",
+    errDuplicate: "Den här e-postadressen är redan registrerad. Logga in i stället.",
+    prefixAt: "@",
   }};
 
 export default function RegisterPage() {
@@ -780,7 +829,7 @@ export default function RegisterPage() {
         <div className="text-5xl mb-6">&#10003;</div>
         <h1 className="text-2xl font-black mb-4">{c.doneTitle}</h1>
         <p className="text-gray-500 text-sm mb-8">
-          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : lang === "ko" ? ". 링크를 클릭해 계정을 활성화해 주세요." : lang === "es" ? ". Haz clic en el enlace para verificar tu cuenta." : lang === "fr" ? ". Cliquez sur le lien pour vérifier votre compte." : lang === "de" ? ". Klicken Sie auf den Link, um Ihr Konto zu bestätigen." : lang === "it" ? ". Fai clic sul link per verificare il tuo account." : lang === "pt" ? ". Clique no link para verificar a sua conta." : lang === "nl" ? ". Klik op de link om je account te verifiëren." : lang === "ar" ? ". انقر على الرابط للتحقق من حسابك." : lang === "ru" ? ". Перейдите по ссылке, чтобы подтвердить аккаунт."  : lang === "tr" ? ". Hesabınızı doğrulamak için bağlantıya tıklayın." : lang === "pl" ? ". Kliknij link, aby potwierdzić konto.": ". Please click the link to verify your account."}</>}
+          {lang === "ja" ? <><strong>{email}</strong> {c.doneBody1}</> : <>{c.doneBody1} <strong>{email}</strong>{lang === "zh" ? "。请点击链接验证您的账户。" : lang === "ko" ? ". 링크를 클릭해 계정을 활성화해 주세요." : lang === "es" ? ". Haz clic en el enlace para verificar tu cuenta." : lang === "fr" ? ". Cliquez sur le lien pour vérifier votre compte." : lang === "de" ? ". Klicken Sie auf den Link, um Ihr Konto zu bestätigen." : lang === "it" ? ". Fai clic sul link per verificare il tuo account." : lang === "pt" ? ". Clique no link para verificar a sua conta." : lang === "nl" ? ". Klik op de link om je account te verifiëren." : lang === "ar" ? ". انقر على الرابط للتحقق من حسابك." : lang === "ru" ? ". Перейдите по ссылке, чтобы подтвердить аккаунт."  : lang === "tr" ? ". Hesabınızı doğrulamak için bağlantıya tıklayın." : lang === "pl" ? ". Kliknij link, aby potwierdzić konto." : lang === "sv" ? ". Klicka på länken för att bekräfta ditt konto.": ". Please click the link to verify your account."}</>}
         </p>
         <Link href={localize("/shop")} className="inline-block px-6 py-3 bg-black text-white rounded-xl text-sm font-bold hover:bg-gray-900 transition-colors">{c.backToShop}</Link>
       </div>
@@ -841,16 +890,16 @@ export default function RegisterPage() {
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.lastName} *</label>
                 <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田", "야마다", "Yamada", "Yamada", "Yamada", "Yamada", "Yamada", "Yamada", "Yamada", "Иванов", "Yılmaz", "Kowalski")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "山田", "Yamada", "山田", "야마다", "Yamada", "Yamada", "Yamada", "Yamada", "Yamada", "Yamada", "Yamada", "Иванов", "Yılmaz", "Kowalski", "Svensson")} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.firstName} *</label>
                 <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎", "다로", "Taro", "Taro", "Taro", "Taro", "Taro", "Taro", "Taro", "Иван", "Ahmet", "Jan")} />
+                  className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" placeholder={tr(lang, "太郎", "Taro", "太郎", "다로", "Taro", "Taro", "Taro", "Taro", "Taro", "Taro", "Taro", "Иван", "Ahmet", "Jan", "Erik")} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选", "선택", "opcional", "facultatif", "optional", "facoltativo", "opcional", "optioneel", "اختياري", "необязательно", "isteğe bağlı", "opcjonalnie")})</span></label>
+              <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">{c.userId} <span className="normal-case font-normal text-gray-400">({tr(lang, "任意", "optional", "可选", "선택", "opcional", "facultatif", "optional", "facoltativo", "opcional", "optioneel", "اختياري", "необязательно", "isteğe bağlı", "opcjonalnie", "valfritt")})</span></label>
               <div className="flex items-center border border-black/20 rounded-xl overflow-hidden focus-within:border-black">
                 <span className="px-3 text-gray-400 text-sm">{c.prefixAt}</span>
                 <input type="text" value={displayId} onChange={(e) => setDisplayId(e.target.value.replace(/[^a-zA-Z0-9_]/g, ""))}

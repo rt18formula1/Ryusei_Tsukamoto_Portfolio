@@ -35,9 +35,9 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
       <div className="flex-1 max-w-6xl mx-auto w-full px-4 py-12">
         <header className="mb-12 border-b border-black/10 pb-12">
           <nav className="flex items-center gap-3 text-sm font-black uppercase tracking-widest text-gray-400 mb-8">
-            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "ニュース", "News", "新闻", "뉴스", "Noticias", "Actualités", "Neuigkeiten", "Notizie", "Notícias", "Nieuws", "الأخبار", "Новости", "Haberler", "Aktualności")}</Link>
+            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "ニュース", "News", "新闻", "뉴스", "Noticias", "Actualités", "Neuigkeiten", "Notizie", "Notícias", "Nieuws", "الأخبار", "Новости", "Haberler", "Aktualności", "Nyheter")}</Link>
             <span className="opacity-30">/</span>
-            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버", "Números anteriores", "Archives", "Archiv", "Archivio", "Arquivo", "Archief", "الأعداد السابقة", "Предыдущие выпуски", "Geçmiş Sayılar", "Archiwum")}</Link>
+            <Link href="/news" className="hover:text-black transition-colors">{tr(language, "バックナンバー", "Backnumbers", "往期内容", "백넘버", "Números anteriores", "Archives", "Archiv", "Archivio", "Arquivo", "Archief", "الأعداد السابقة", "Предыдущие выпуски", "Geçmiş Sayılar", "Archiwum", "Arkiv")}</Link>
             {breadcrumbs.map((crumb) => (
               <div key={crumb.id} className="flex items-center gap-3">
                 <span className="opacity-30">/</span>
@@ -60,7 +60,7 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
         <div className="space-y-20 mb-20">
           {childAlbums.length > 0 && (
             <section>
-              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "サブコレクション", "Subcollections", "子合集", "서브 컬렉션", "Subcolecciones", "Sous-collections", "Unter-Sammlungen", "Sotto-raccolte", "Subcoleções", "Subcollecties", "المجموعات الفرعية", "Подколлекции", "Alt Koleksiyonlar", "Podkolekcje")}</h2>
+              <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "サブコレクション", "Subcollections", "子合集", "서브 컬렉션", "Subcolecciones", "Sous-collections", "Unter-Sammlungen", "Sotto-raccolte", "Subcoleções", "Subcollecties", "المجموعات الفرعية", "Подколлекции", "Alt Koleksiyonlar", "Podkolekcje", "Underkollektioner")}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {childAlbums.map((child) => (
                   <Link
@@ -90,10 +90,10 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
           )}
 
           <section>
-            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "記事", "Articles", "文章", "기사", "Artículos", "Articles", "Artikel", "Articoli", "Artigos", "Artikelen", "المقالات", "Статьи", "Yazılar", "Artykuły")}</h2>
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-10">{tr(language, "記事", "Articles", "文章", "기사", "Artículos", "Articles", "Artikel", "Articoli", "Artigos", "Artikelen", "المقالات", "Статьи", "Yazılar", "Artykuły", "Artiklar")}</h2>
             <div className="grid grid-cols-1 gap-8">
               {newsList.length === 0 ? (
-                <p className="text-gray-400 font-bold italic">{tr(language, "このコレクションに記事はありません。", "No articles found in this collection.", "该合集中暂无文章。", "이 컬렉션에는 기사가 없습니다.", "No hay artículos en esta colección.", "Aucun article dans cette collection.", "Keine Artikel in dieser Sammlung.", "Nessun articolo in questa raccolta.", "Nenhum artigo encontrado nesta coleção.", "Geen artikelen gevonden in deze collectie.", "لا توجد مقالات في هذه المجموعة.", "В этой коллекции нет статей.", "Bu koleksiyonda yazı bulunamadı.", "W tej kolekcji nie ma artykułów.")}</p>
+                <p className="text-gray-400 font-bold italic">{tr(language, "このコレクションに記事はありません。", "No articles found in this collection.", "该合集中暂无文章。", "이 컬렉션에는 기사가 없습니다.", "No hay artículos en esta colección.", "Aucun article dans cette collection.", "Keine Artikel in dieser Sammlung.", "Nessun articolo in questa raccolta.", "Nenhum artigo encontrado nesta coleção.", "Geen artikelen gevonden in deze collectie.", "لا توجد مقالات في هذه المجموعة.", "В этой коллекции нет статей.", "Bu koleksiyonda yazı bulunamadı.", "W tej kolekcji nie ma artykułów.", "Det finns inga artiklar i den här kollektionen.")}</p>
               ) : (
                 newsList.map((newsItem) => (
                   <Link
@@ -111,7 +111,7 @@ export default async function BacknumberAlbumPage({ params }: { params: Promise<
                     <div className="flex flex-col justify-center">
                       <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">{newsItem.published_at.split("T")[0]}</p>
                       <h3 className="text-3xl font-black mb-4 group-hover:text-blue-600 transition-colors leading-tight">{dbText(language, newsItem.title_ja, newsItem.title_en)}</h3>
-                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{tr(language, "記事を読む →", "Read full article →", "阅读全文 →", "기사 읽기 →", "Leer el artículo completo →", "Lire l'article complet →", "Gesamten Artikel lesen →", "Leggi l'articolo completo →", "Ler o artigo completo →", "Lees het volledige artikel →", "قراءة المقال كاملًا ←", "Читать статью полностью →", "Yazının tamamını oku →", "Czytaj cały artykuł →")}</p>
+                      <p className="text-sm font-bold text-black group-hover:translate-x-2 transition-transform">{tr(language, "記事を読む →", "Read full article →", "阅读全文 →", "기사 읽기 →", "Leer el artículo completo →", "Lire l'article complet →", "Gesamten Artikel lesen →", "Leggi l'articolo completo →", "Ler o artigo completo →", "Lees het volledige artikel →", "قراءة المقال كاملًا ←", "Читать статью полностью →", "Yazının tamamını oku →", "Czytaj cały artykuł →", "Läs hela artikeln →")}</p>
                     </div>
                   </Link>
                 ))

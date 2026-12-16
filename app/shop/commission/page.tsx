@@ -295,6 +295,26 @@ const t = {
     mypage: "Zobacz moje konto",
     backToShop: "Powrót do sklepu",
     newRequest: "Wyślij kolejne zamówienie",
+  }, sv: {
+    back: "Tillbaka till butiken",
+    title: "Illustrationsbeställning",
+    subtitle: "Skräddarsydda F1-illustrationer på beställning",
+    howTitle: "Så fungerar det",
+    steps: ["Beställning","Granskning","Offert","Godkännande","Avtal","Produktion","Kontroll","Betalning","Leverans"],
+    loginPrompt: "Logga in för att skicka en specialbeställning.",
+    loginBtn: "Logga in för att fortsätta",
+    detailLabel: "Beställningsdetaljer *",
+    detailPlaceholder: "Beskriv din beställning: förare, tävling, stil osv.",
+    budgetLabel: "Budget (JPY)",
+    budgetNote: "valfritt",
+    budgetPlaceholder: "t.ex. 5000",
+    submit: "Skicka beställning",
+    submitting: "Skickar...",
+    successTitle: "Beställningen har skickats!",
+    successBody: "Tack för din specialbeställning. Vi granskar den och återkommer inom några dagar.",
+    mypage: "Visa mitt konto",
+    backToShop: "Tillbaka till butiken",
+    newRequest: "Skicka en ny beställning",
   }};
 
 export default function CommissionPage() {
@@ -323,7 +343,7 @@ export default function CommissionPage() {
   const handleSubmit = async () => {
     if (!supabase) return;
     if (!user) { router.push(localize("/shop/auth/login")); return; }
-    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor", "Veuillez décrire votre commande", "Bitte beschreiben Sie Ihren Auftrag", "Descrivi la tua commissione", "Descreva o seu pedido", "Beschrijf je aanvraag", "يرجى وصف طلبك", "Опишите ваш запрос", "Lütfen talebinizi açıklayın", "Opisz swoje zamówienie")); return; }
+    if (!detail.trim()) { setError(tr(lang, "依頼内容を入力してください", "Please describe your request", "请填写委托内容", "의뢰 내용을 입력해 주세요", "Describe tu encargo, por favor", "Veuillez décrire votre commande", "Bitte beschreiben Sie Ihren Auftrag", "Descrivi la tua commissione", "Descreva o seu pedido", "Beschrijf je aanvraag", "يرجى وصف طلبك", "Опишите ваш запрос", "Lütfen talebinizi açıklayın", "Opisz swoje zamówienie", "Beskriv din beställning")); return; }
     setSubmitting(true);
     setError("");
     const { error: dbError } = await supabase.from("commissions").insert({

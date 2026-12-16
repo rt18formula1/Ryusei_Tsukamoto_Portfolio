@@ -1108,10 +1108,88 @@ const pl = {
   ],
 };
 
+const sv = {
+  lang: "sv" as const,
+  title: "Integritetspolicy och cookiepolicy",
+  updated: "Senast uppdaterad: 17 juli 2026",
+  intro: "rt18_formula1 (\"Webbplatsen\") värnar om din integritet. Den här policyn förklarar hur vi samlar in, använder och hanterar information när du använder den här webbplatsen.",
+  tocTitle: "Innehållsförteckning",
+  switchLabel: "Svenska",
+  backHome: "← Tillbaka till startsidan",
+  contact: "Kontakt →",
+  sections: [
+    { id: "s1", title: "1. Information vi samlar in", body: [
+      "Vi kan samla in följande information:",
+      "● Åtkomstloggar (IP-adress, webbläsartyp, besökta sidor, hänvisande URL, enhetsinformation): samlas in anonymt via Google Analytics.",
+      "● Kontakt- / beställningsformulär: namn, e-postadress och innehållet du skickar in.",
+      "● Köp i butiken: leveransnamn, adress, e-post och orderdetaljer. Betalningsinformation behandlas av Stripe och lagras aldrig på våra servrar.",
+      "● Cookies och lokal lagring: används för att lagra språkpreferens, varukorgens innehåll och cookie-samtyckets status.",
+    ]},
+    { id: "s2", title: "2. Hur vi använder din information", body: [
+      "Insamlad information används enbart för att:",
+      "● Tillhandahålla, underhålla och förbättra tjänster",
+      "● Svara på förfrågningar och beställningar",
+      "● Behandla beställningar och ordna leverans",
+      "● Analysera webbplatstrafik och förbättra innehållet",
+      "● Uppfylla rättsliga skyldigheter",
+    ]},
+    { id: "s3", title: "3. Cookies", body: [
+      "Vi använder cookies och lokal lagring för:",
+      "● Google Analytics för åtkomstanalys (se avsnitt 4)",
+      "● Att spara språkpreferenser (japanska / engelska)",
+      "● Att tillfälligt lagra varukorgens innehåll",
+      "● Att hantera bannern för cookie-samtycke",
+      "Om du avvisar i bannern för cookie-samtycke sätts inga analyscookies. Du kan också inaktivera cookies i webbläsarens inställningar, även om vissa funktioner då kanske inte fungerar korrekt.",
+    ]},
+    { id: "s4", title: "4. Google Analytics", body: [
+      "Den här webbplatsen använder Google Analytics från Google LLC. Tjänsten samlar in data anonymt via cookies och identifierar inte individer.",
+      "Data skickas till Googles servrar och hanteras enligt Googles integritetspolicy.",
+      "För att välja bort: https://tools.google.com/dlpage/gaoptout",
+      "Googles integritetspolicy: https://policies.google.com/privacy",
+    ]},
+    { id: "s5", title: "5. Delning med tredje part", body: [
+      "Vi delar inte dina personuppgifter, förutom:",
+      "● Med ditt uttryckliga samtycke",
+      "● När det krävs enligt lag",
+      "● Med tjänsteleverantörer som är nödvändiga för att driva webbplatsen (transportörer, Stripe osv.).",
+      "Viktiga tredjepartstjänster: Supabase (databas och autentisering) / Vercel (hosting) / Stripe (betalningar) / Google Analytics / Google Forms",
+    ]},
+    { id: "s6", title: "6. Säkerhet", body: [
+      "Vi vidtar lämpliga säkerhetsåtgärder för att skydda personuppgifter.",
+      "· All kommunikation sker via HTTPS (TLS-kryptering).",
+      "· Autentiseringen hanteras av Supabase Auth.",
+      "· Betalningsinformation behandlas av Stripe och lagras aldrig i vår databas.",
+      "Vi kan dock inte garantera fullständig säkerhet på internet.",
+    ]},
+    { id: "s7", title: "7. Externa länkar", body: [
+      "Den här webbplatsen länkar till Instagram, X (Twitter), YouTube, TikTok, Tumblr, Bluesky, note, Threads, LINE, GitHub och Suzuri.",
+      "Vi ansvarar inte för deras integritetspraxis. Läs varje tjänsts integritetspolicy.",
+    ]},
+    { id: "s8", title: "8. Barns integritet", body: [
+      "Vi samlar inte medvetet in personuppgifter från barn under 13 år. Om vi får veta att ett barn under 13 år har skickat information via våra formulär raderar vi den omgående.",
+    ]},
+    { id: "s9", title: "9. Dina rättigheter", body: [
+      "Du kan begära:",
+      "● Åtkomst och bekräftelse",
+      "● Rättelse, tillägg eller radering",
+      "● Avbrytande av användning eller utplåning",
+      "Kontakta oss via kontaktformuläret. Vi svarar efter att ha verifierat din identitet.",
+    ]},
+    { id: "s10", title: "10. Kontakt", body: [
+      "För frågor eller förfrågningar om dina personuppgifter, använd kontaktformuläret på webbplatsen eller skriv till contact@meteora-cs.com.",
+      "Vi svarar efter att ha verifierat din identitet, förutom när det krävs enligt lag.",
+    ]},
+    { id: "s11", title: "11. Ändringar av den här policyn", body: [
+      "Den här policyn kan revideras vid behov. Viktiga ändringar meddelas på den här sidan.",
+      "Den senaste versionen finns alltid tillgänglig på den här sidan.",
+    ]},
+  ],
+};
+
 function PrivacyContent() {
   const { language: lang, localize } = useLanguage();
 
-  const c = { ja, en, zh, ko, es, fr, de, it, pt, nl, ar, ru, tr, pl }[lang];
+  const c = { ja, en, zh, ko, es, fr, de, it, pt, nl, ar, ru, tr, pl, sv }[lang];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">

@@ -28,7 +28,7 @@ export default async function PortfolioAlbumPage({ params }: { params: Promise<{
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="mb-8">
           <Link href="/portfolio" className="text-gray-500 hover:underline mb-4 inline-block">
-            ← {tr(language, "ポートフォリオに戻る", "Back to Portfolio", "返回作品集", "포트폴리오로 돌아가기", "Volver al portafolio", "Retour au portfolio", "Zurück zum Portfolio", "Torna al portfolio", "Voltar ao portfólio", "Terug naar portfolio", "العودة إلى معرض الأعمال", "Назад к портфолио", "Portföye Dön", "Powrót do portfolio")}
+            ← {tr(language, "ポートフォリオに戻る", "Back to Portfolio", "返回作品集", "포트폴리오로 돌아가기", "Volver al portafolio", "Retour au portfolio", "Zurück zum Portfolio", "Torna al portfolio", "Voltar ao portfólio", "Terug naar portfolio", "العودة إلى معرض الأعمال", "Назад к портфолио", "Portföye Dön", "Powrót do portfolio", "Tillbaka till portfolion")}
           </Link>
           <h1 className="text-4xl font-bold mb-2">
             {dbText(language, album.name_ja, album.name_en)}
@@ -39,7 +39,7 @@ export default async function PortfolioAlbumPage({ params }: { params: Promise<{
         </div>
 
         {portfolioList.length === 0 ? (
-          <p className="text-gray-500">{tr(language, "このアルバムには作品がありません。", "No works in this album.", "该相册暂无作品。", "이 앨범에는 작품이 없습니다.", "No hay obras en este álbum.", "Aucune œuvre dans cet album.", "Keine Werke in diesem Album.", "Nessuna opera in questo album.", "Nenhuma obra neste álbum.", "Geen werken in dit album.", "لا توجد أعمال في هذا الألبوم.", "В этом альбоме нет работ.", "Bu albümde hiç çalışma yok.", "W tym albumie nie ma żadnych prac.")}</p>
+          <p className="text-gray-500">{tr(language, "このアルバムには作品がありません。", "No works in this album.", "该相册暂无作品。", "이 앨범에는 작품이 없습니다.", "No hay obras en este álbum.", "Aucune œuvre dans cet album.", "Keine Werke in diesem Album.", "Nessuna opera in questo album.", "Nenhuma obra neste álbum.", "Geen werken in dit album.", "لا توجد أعمال في هذا الألبوم.", "В этом альбоме нет работ.", "Bu albümde hiç çalışma yok.", "W tym albumie nie ma żadnych prac.", "Det finns inga verk i det här albumet.")}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {portfolioList.map((work) => (

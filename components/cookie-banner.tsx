@@ -239,6 +239,22 @@ const COPY = {
     notePrefix: "Możesz zmienić to ustawienie w każdej chwili. Zobacz naszą ",
     noteLink: "Politykę prywatności",
     noteSuffix: " aby uzyskać szczegółowe informacje.",
+  }, sv: {
+    title: "Om cookies",
+    body: "Den här webbplatsen använder cookies, såsom Google Analytics, för att analysera trafiken och förbättra din upplevelse. Genom att ge ditt samtycke låter du oss ge dig bästa möjliga upplevelse.",
+    accept: "Acceptera alla",
+    reject: "Avvisa",
+    detail: "Detaljer →",
+    detailTitle: "Cookieinställningar",
+    back: "← Tillbaka",
+    essential: "Nödvändiga cookies",
+    alwaysOn: "Alltid på",
+    essentialBody: "Krävs för grundläggande funktioner på webbplatsen, till exempel för att hålla dig inloggad.",
+    analytics: "Analyscookies",
+    analyticsBody: "Används för att förstå trafiken och förbättra tjänsten. Ingen personidentifierande information samlas in.",
+    notePrefix: "Du kan ändra den här inställningen när som helst. Se vår ",
+    noteLink: "integritetspolicy",
+    noteSuffix: " för mer information.",
   }} as const;
 
 export function CookieBanner() {

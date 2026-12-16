@@ -281,6 +281,25 @@ const t = {
     send: "Wyślij link do resetowania",
     sending: "Wysyłanie...",
     errCredentials: "Nieprawidłowy adres e-mail lub hasło.",
+  }, sv: {
+    back: "Tillbaka till butiken",
+    title: "Logga in",
+    sub: "Logga in på ditt konto",
+    email: "E-postadress",
+    password: "Lösenord",
+    forgot: "Glömt lösenordet?",
+    signIn: "Logga in",
+    signingIn: "Loggar in...",
+    noAccount: "Har du inget konto?",
+    createOne: "Skapa ett",
+    resetTitle: "Återställ lösenord",
+    resetSub: "Ange din e-postadress för att få en återställningslänk",
+    backToLogin: "Tillbaka till inloggningen",
+    resetSent: "Återställningslänken har skickats!",
+    checkInbox: "Kontrollera din inkorg.",
+    send: "Skicka återställningslänk",
+    sending: "Skickar...",
+    errCredentials: "Ogiltig e-postadress eller ogiltigt lösenord.",
   }};
 
 function LoginForm() {
